@@ -1271,6 +1271,17 @@ body:has(.sheet.open) #toast.toast.show{transform:translate(-50%,0) scale(1)}
 .sheet:not(.pres) .art img{width:100%;height:100%;object-fit:cover}
 .hero{margin-bottom:14px}
 .hero-tx b,.hero-tx span,.mini-txt b,.mini-txt small{unicode-bidi:plaintext;text-align:right}
+
+/* patch20 */
+.ctrl{gap:12px}
+.ctrl .sk10{width:44px;height:44px;color:rgba(255,255,255,.82)}
+.sheet[data-pt="soft"] .ctrl{gap:.5em}
+.sheet[data-pt="soft"] .ctrl .sk10{color:rgba(244,234,210,.75)}
+.sheet[data-pt="soft"] .ctrl .sk10 svg{display:block;width:1.5em;height:1.5em}
+.eq3 .br{grid-template-columns:repeat(3,5.4em)}
+.eq3 .ln{width:33.3334%}
+.extra #bSave,.extra #bQueue,.extra #bEq,.extra #bTheme{grid-column:span 3;padding:0 4px;font-size:12.5px}
+.extra #bTheme #themeV{display:none}
 </style>
 <script>
 /* ===== تنظیمات کاظمیون مدیا =====
@@ -1428,9 +1439,11 @@ window.KZM_MEDIA = {
           <div class="times"><span id="tCur">۰:۰۰</span><span id="tDur">۰:۰۰</span></div>
         </div>
         <div class="ctrl">
+          <button type="button" class="cbtn sk10" id="bBack" aria-label="۱۰ ثانیه عقب"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="width:30px;height:30px;fill:none;stroke:currentColor"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 4v4.4h4.4"/><text x="12" y="15.6" text-anchor="middle" font-size="8.4" font-weight="800" fill="currentColor" stroke="none" font-family="sans-serif">10</text></svg></button>
           <button type="button" class="cbtn" id="bPrev" aria-label="آهنگ قبلی"></button>
           <button type="button" class="cbtn big" id="bPlay" aria-label="پخش / توقف"></button>
           <button type="button" class="cbtn" id="bNext" aria-label="آهنگ بعدی"></button>
+          <button type="button" class="cbtn sk10" id="bFwd" aria-label="۱۰ ثانیه جلو"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="width:30px;height:30px;fill:none;stroke:currentColor"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v4.4h-4.4"/><text x="12" y="15.6" text-anchor="middle" font-size="8.4" font-weight="800" fill="currentColor" stroke="none" font-family="sans-serif">10</text></svg></button>
         </div>
         <div class="volrow">
           <label class="uvr03-eq" id="eq"><input type="checkbox" role="switch" id="muteSw" checked aria-label="صدا"><svg aria-hidden="true" viewBox="0 0 24 24"><path class="sk" d="M4.5 9.3h3.3l4.7-3.9v13.2l-4.7-3.9H4.5z"/><path class="sl" d="M3 4.5l12.5 15" pathLength="1"/></svg><span class="bs" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i></span><span>صدا</span></label>
@@ -1448,6 +1461,7 @@ window.KZM_MEDIA = {
         <button type="button" class="chipx" id="bSleep" aria-label="زمان‌سنج خاموشی"><svg viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg><b id="sleepV">خاموشی</b></button>
         <button type="button" class="chipx" id="bSave" aria-pressed="false" aria-label="ذخیره در لیست ذخیره‌شده‌ها"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h12a1 1 0 0 1 1 1V21l-7-4.5L5 21V4.5a1 1 0 0 1 1-1z"/></svg><span>ذخیره</span></button>
         <button type="button" class="chipx" id="bQueue" aria-label="صف پخش">صف <b id="qN">۰</b></button>
+        <button type="button" class="chipx" id="bEq" aria-label="اکولایزر صدا">اکولایزر</button>
         <button type="button" class="chipx" id="bTheme" aria-label="تغییر ظاهر پلیر">ظاهر <b id="themeV">شیشه‌ای</b></button>
       </div>
     </div>
@@ -1532,7 +1546,7 @@ function icon(name){ return I[name]; }
 var audio = $('#audio');
 var S = {
   tab:'main', cat:'all', sub:'all', q:{ main:'', mine:'' }, mine:[], queue:[], idx:-1, ctx:null,
-  shuffle:false, repeat:0, rate:1, url:null, hist:[], sleepMin:0, sleepT:0, seeking:false, dbOk:true, vol:1, pt:'glass', view:'list', favOnly:{ main:false, mine:false }, up:[], plOpen:null, lim:{ main:50, mine:50, pl:50 }, seekOnce:0
+  shuffle:false, repeat:0, rate:1, eq:'normal', url:null, hist:[], sleepMin:0, sleepT:0, seeking:false, dbOk:true, vol:1, pt:'glass', view:'list', favOnly:{ main:false, mine:false }, up:[], plOpen:null, lim:{ main:50, mine:50, pl:50 }, seekOnce:0
 };
 var MAIN = (CFG.tracks || []).map(function(t){ var o = {}; for(var k in t) o[k] = t[k]; o.kind = 'main'; return o; });
 var RATES = [0.75, 1, 1.25, 1.5, 2];
@@ -1541,11 +1555,11 @@ var SLEEPS = [0, 5, 10, 15, 30, 45, 60, 120];
 (function loadPrefs(){
   try{
     var p = JSON.parse(lsGet('kzm-media-prefs') || '{}');
-    S.shuffle = !!p.shuffle; S.repeat = [0, 1, 2].indexOf(p.repeat) > -1 ? p.repeat : 0;
+    S.shuffle = !!p.shuffle; S.eq = (p.eq === 'voice' || p.eq === 'bass') ? p.eq : 'normal'; S.repeat = [0, 1, 2].indexOf(p.repeat) > -1 ? p.repeat : 0;
     S.rate = RATES.indexOf(p.rate) > -1 ? p.rate : 1; S.pt = p.pt === 'soft' ? 'soft' : 'glass'; S.vol = typeof p.vol === 'number' ? Math.max(0, Math.min(1, p.vol)) : 1; if(p.view === 'grid' || p.view === 'compact') S.view = p.view;
   }catch(e){}
 })();
-function savePrefs(){ lsSet('kzm-media-prefs', JSON.stringify({ shuffle:S.shuffle, repeat:S.repeat, rate:S.rate, vol:S.vol, pt:S.pt, tab:S.tab, view:S.view })); }
+function savePrefs(){ lsSet('kzm-media-prefs', JSON.stringify({ shuffle:S.shuffle, repeat:S.repeat, rate:S.rate, eq:S.eq, vol:S.vol, pt:S.pt, tab:S.tab, view:S.view })); }
 
 /* ---------- پیام ---------- */
 var toastEl = $('#toast'), toastT = 0;
@@ -2353,9 +2367,12 @@ function showCard(t, label, at){
 function hideCard(){ rsEl.hidden = true; rsT = null; }
 $('#rsX').onclick = function(){ hideCard(); };
 $('#rsGo').onclick = function(){
-  var t = rsT; if(!t) return; var at = rsAt; hideCard();
+  var t0 = rsT; if(!t0) return; var at = rsAt; hideCard();
+  var t = byKey(keyOf(t0)) || t0;   /* لیست ممکن است بعد از نمایش کارت دوباره ساخته شده باشد */
   var arr = t.kind === 'mine' ? S.mine : MAIN; S.queue = arr.slice(); S.ctx = t.kind; S.hist = []; S.seekOnce = at > 1 ? at : 0;
-  load(S.queue.indexOf(t), true);
+  var ix = S.queue.indexOf(t); if(ix < 0) ix = S.queue.findIndex(function(x){ return keyOf(x) === keyOf(t); });
+  if(ix < 0){ toast('این آهنگ دیگر در کتابخانه نیست', { s:'err' }); return; }
+  load(ix, true);
 };
 function saveLast(){
   lastSave = Date.now(); var c = cur(); if(!c) return;
@@ -2697,7 +2714,15 @@ function enrich(list){
 }
 function applyList(arr){
   var extra = (CFG.tracks || []).filter(function(t){ return !arr.some(function(a){ return a.src === t.src; }); }).map(function(t){ var o = {}; for(var k in t) o[k] = t[k]; o.kind = 'main'; return o; });
-  MAIN.length = 0; arr.concat(extra).forEach(function(t){ MAIN.push(t); });
+  var all = arr.concat(extra), bySha = {};
+  all.forEach(function(t){ if(t.sha){ (bySha[t.sha] = bySha[t.sha] || []).push(t); } });
+  /* فایل یکسان (هم‌محتوا): نسخه‌ی بیرون از پوشه‌ها حذف می‌شود، و تکراری در یک پوشه یک‌بار می‌ماند */
+  all = all.filter(function(t){
+    var g = t.sha && bySha[t.sha]; if(!g || g.length < 2) return true;
+    if(!t.cat && g.some(function(o){ return o !== t && o.cat; })) return false;
+    var k = (t.cat || '') + '/' + (t.sub || ''); return g.find(function(o){ return (o.cat || '') + '/' + (o.sub || '') === k; }) === t;
+  });
+  MAIN.length = 0; all.forEach(function(t){ MAIN.push(t); });
   MAIN.forEach(function(t){ if(!t.cat) t.cat = 'دعاها'; });
   MAIN.sort(natCmp);
   renderChips(); renderList('main'); renderPl(); checkIncoming(); tryResume(); checkNew();
@@ -2833,6 +2858,55 @@ function openThemePop(a){
   inp.addEventListener('change', function(){ S.pt = inp.checked ? 'soft' : 'glass'; applyPT(); savePrefs(); wvQ(); setTimeout(popClose, 700); });
   popOpen(a, l);
 }
+
+/* ---------- پرش ۱۰ ثانیه ---------- */
+function seekBy(d){
+  if(!audio.duration || !isFinite(audio.duration)) return;
+  audio.currentTime = clamp(audio.currentTime + d, 0, audio.duration);
+  try{ if(navigator.vibrate) navigator.vibrate(8); }catch(e){}
+}
+$('#bBack').onclick = function(){ seekBy(-10); }; $('#bFwd').onclick = function(){ seekBy(10); };
+try{ navigator.mediaSession.setActionHandler('seekbackward', function(){ seekBy(-10); }); navigator.mediaSession.setActionHandler('seekforward', function(){ seekBy(10); }); }catch(e){}
+
+/* ---------- اکولایزر ساده ---------- */
+var EQP = { normal:{ n:'معمولی', g:[0, 0, 0, 0] }, voice:{ n:'صدای مداح', g:[-4, 3.5, 3, -1.5] }, bass:{ n:'بیس', g:[7, -1, -1.5, -4] } };
+var eqG = null;
+function eqBuild(){
+  if(eqG) return eqG;
+  var AC = window.AudioContext || window.webkitAudioContext; if(!AC) return null;
+  try{
+    var c = new AC(), src = c.createMediaElementSource(audio);
+    var lo = c.createBiquadFilter(); lo.type = 'lowshelf'; lo.frequency.value = 180;
+    var mid = c.createBiquadFilter(); mid.type = 'peaking'; mid.frequency.value = 2200; mid.Q.value = .9;
+    var hi = c.createBiquadFilter(); hi.type = 'highshelf'; hi.frequency.value = 6500;
+    var pre = c.createGain();
+    src.connect(lo); lo.connect(mid); mid.connect(hi); hi.connect(pre); pre.connect(c.destination);
+    eqG = { c:c, lo:lo, mid:mid, hi:hi, pre:pre };
+  }catch(e){ eqG = null; }
+  return eqG;
+}
+function eqApply(){
+  var P = EQP[S.eq] || EQP.normal;
+  $('#bEq').classList.toggle('active', S.eq !== 'normal');
+  if(!eqG){ if(S.eq === 'normal') return; if(!eqBuild()) return; }
+  var t = eqG.c.currentTime, g = P.g, mx = Math.max(0, g[0], g[1], g[3]);
+  if(eqG.c.state === 'suspended') eqG.c.resume().catch(function(){});
+  eqG.lo.gain.setTargetAtTime(g[0], t, .06); eqG.mid.gain.setTargetAtTime(g[1], t, .06); eqG.hi.gain.setTargetAtTime(g[3], t, .06);
+  eqG.pre.gain.setTargetAtTime(Math.pow(10, -mx / 20 * .9), t, .06);
+}
+function openEqPop(a){
+  var ks = ['voice', 'normal', 'bass'], i0 = ks.indexOf(S.eq);
+  var fs = h('fieldset', 'uvr04-spt kc eq3');
+  fs.innerHTML = '<legend>اکولایزر صدا</legend><div class="br"><span class="ln" aria-hidden="true"></span>' + ks.map(function(k, i){ return '<label><input type="radio" name="keq" value="' + i + '"' + (i === i0 ? ' checked' : '') + '><span>' + EQP[k].n + '</span></label>'; }).join('') + '</div>';
+  fs.style.setProperty('--i', i0);
+  var br = fs.querySelector('.br');
+  br.addEventListener('pointermove', function(e){ var r = br.getBoundingClientRect(); br.style.setProperty('--x', (e.clientX - r.left) / r.width * 100 + '%'); br.style.setProperty('--y', (e.clientY - r.top) / r.height * 100 + '%'); });
+  [].forEach.call(fs.querySelectorAll('input'), function(inp, i){ inp.addEventListener('change', function(){ fs.style.setProperty('--i', i); S.eq = ks[i]; eqApply(); savePrefs(); toast(EQP[S.eq].n, { ms:1400 }); setTimeout(popClose, 420); }); });
+  popOpen(a, fs);
+}
+$('#bEq').onclick = function(){ openEqPop(this); };
+audio.addEventListener('play', function(){ if(S.eq !== 'normal') eqApply(); });
+eqApply();
 $('#bRate').onclick = function(){ openRatePop(this); };
 $('#bSleep').onclick = function(){ openSleepPop(this); };
 $('#bTheme').onclick = function(){ openThemePop(this); };
