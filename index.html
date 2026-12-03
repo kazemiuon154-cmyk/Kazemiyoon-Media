@@ -484,7 +484,7 @@ body::after{content:'';position:fixed;z-index:-1;pointer-events:none;width:70vma
 .sec-h h2{font-size:14px;font-weight:800;color:var(--gold2);white-space:nowrap}
 .sec-h::before{content:'';width:4px;height:16px;border-radius:4px;background:linear-gradient(180deg,var(--gold2),var(--red))}
 .sec-h i{flex:1;height:1px;background:linear-gradient(90deg,var(--line2),transparent)}
-.sec-h span{font-size:11.5px;font-weight:700;color:var(--gold2);padding:3px 11px;border-radius:99px;background:rgba(217,164,65,.1);border:1px solid var(--line)}
+.sec-h>span:not(.vtools){font-size:11.5px;font-weight:700;color:var(--gold2);padding:3px 11px;border-radius:99px;background:rgba(217,164,65,.1);border:1px solid var(--line)}
 .sec-h + .list{margin-top:12px}
 
 /* جستجو و دسته‌ها */
@@ -518,6 +518,7 @@ body::after{content:'';position:fixed;z-index:-1;pointer-events:none;width:70vma
   mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 18V5l12-2v13'/%3E%3Ccircle cx='6' cy='18' r='3'/%3E%3Ccircle cx='18' cy='16' r='3'/%3E%3C/svg%3E") center/contain no-repeat;
   animation:float 3.2s ease-in-out infinite}
 @keyframes float{50%{transform:translateY(-6px)}}
+.empty{background-image:radial-gradient(80% 100% at 50% 0%,rgba(217,164,65,.08),transparent 70%)!important;background-size:auto!important}
 
 /* پایان صفحه */
 .foot{display:flex;align-items:center;gap:12px;margin:34px 0 4px;color:var(--gold-dim);font-size:11.5px;font-weight:600;letter-spacing:.02em}
@@ -608,7 +609,7 @@ body.onc-open .onc-pn{transform:none;opacity:1;visibility:visible;transition:tra
   background:linear-gradient(180deg,#201b12,#110e09);box-shadow:0 1px 2px rgba(0,0,0,.4),0 10px 32px rgba(0,0,0,.45),inset 0 0 0 1px var(--line2)}
 .crumbs li{display:flex;min-width:0;align-items:center}
 .crumbs .sep{padding:0 2px;font-size:16px;font-weight:300;color:rgba(217,164,65,.32);user-select:none}
-.cr{display:flex;align-items:center;justify-content:center;height:36px;min-width:36px;padding:0 8px;border-radius:999px;color:var(--dim);transition:background-color .2s,color .2s,opacity .2s,transform .2s}
+.cr{display:flex;align-items:center;justify-content:center;height:36px;min-width:36px;padding:0 12px;border-radius:999px;color:var(--dim);transition:background-color .2s,color .2s,opacity .2s,transform .2s}
 .cr svg{width:16px;height:16px;flex:none;stroke-width:1.5;transition:color .2s}
 .cr[aria-selected="true"]{font-weight:600;color:var(--text)}
 .cr[aria-selected="true"] svg{color:var(--gold)}
@@ -618,7 +619,7 @@ body.onc-open .onc-pn{transform:none;opacity:1;visibility:visible;transition:tra
 .cr:active{transform:scale(.96)}
 .cr .lb{display:block;overflow:hidden;white-space:nowrap;width:0;opacity:0;filter:blur(3px);transition:width .5s cubic-bezier(.34,1.3,.5,1),opacity .35s,filter .35s}
 .cr.named .lb{width:var(--w,auto);opacity:1;filter:blur(0)}
-.cr .lb span{display:inline-block;max-width:8.5rem;padding-inline-start:6px;overflow:hidden;text-overflow:ellipsis;vertical-align:middle}
+.cr .lb span{display:inline-block;max-width:8.5rem;padding-inline:6px 4px;overflow:hidden;text-overflow:ellipsis;vertical-align:middle}
 
 /* دکمه‌ی بستن + راهنمای تأخیری */
 .tipw{position:relative;align-self:flex-start;flex:none}
@@ -700,6 +701,574 @@ body.onc-open .onc-pn{transform:none;opacity:1;visibility:visible;transition:tra
 .lg-glass{-webkit-backdrop-filter:blur(14px) saturate(150%);backdrop-filter:blur(14px) saturate(150%)}
 .blobs i{animation-duration:28s}
 .sheet:not(.open) .lg-glass{-webkit-backdrop-filter:none;backdrop-filter:none}
+
+/* =====================  نسخه‌ی ۷: کاور، کاشی، علاقه‌مندی، بنر  ===================== */
+button:active{scale:.96}
+.row-main:active,.row:active{scale:1}
+.cv{overflow:hidden;--tc:217,164,65}
+.cv .im{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s;border-radius:inherit}
+.cv.has-img .im{opacity:1}
+.cv.has-img>svg{opacity:0;transition:opacity .2s}
+.cv .eq{position:relative;z-index:1}
+.row.playing .cv.has-img::after{content:'';position:absolute;inset:0;background:rgba(0,0,0,.45)}
+.row.playing .cv.has-img .eq{z-index:2}
+.row.playing .cv.has-img .eq i{background:#fff}
+.act.fav{color:var(--dim)}
+.act.fav svg{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s var(--spring),fill .2s}
+.act.fav[aria-pressed=true]{color:#ff6b78}
+.act.fav[aria-pressed=true] svg{fill:currentColor;transform:scale(1.12)}
+.act.fav.pop svg{animation:favpop .45s var(--spring)}
+@keyframes favpop{0%{transform:scale(.6)}60%{transform:scale(1.35)}100%{transform:scale(1.12)}}
+.vtools{display:inline-flex;gap:6px}
+.sec-h .vt{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;color:var(--dim);background:rgba(255,255,255,.04);border:1px solid var(--line);transition:color .2s,background .2s,border-color .2s}
+.sec-h .vt svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.sec-h .vt[aria-pressed=true]{color:#ff6b78;border-color:rgba(255,107,120,.5);background:rgba(255,107,120,.1)}
+.sec-h .vt[aria-pressed=true] svg{fill:currentColor}
+@media (hover:hover){.sec-h .vt:hover{color:var(--gold2);border-color:var(--line2)}}
+.sec-h .vtools+span,.sec-h>span:not(.vtools){order:3}
+/* بنر */
+.hero{position:relative;margin-top:2px;border-radius:24px;overflow:hidden;isolation:isolate;border:1px solid var(--line2);background:linear-gradient(135deg,#241d11,#0e0b07);box-shadow:0 22px 44px -26px rgba(0,0,0,.9)}
+.hero::before{content:'';position:absolute;inset:0;z-index:-1;opacity:.1;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56' fill='none' stroke='%23d9a441' stroke-width='1' opacity='.5'%3E%3Cpath d='M28 4l7 17 17 7-17 7-7 17-7-17-17-7 17-7z'/%3E%3Ccircle cx='28' cy='28' r='5'/%3E%3C/svg%3E");background-size:56px 56px}
+.hero-bg{position:absolute;inset:-20%;width:140%;height:140%;object-fit:cover;z-index:-2;opacity:0;transition:opacity .5s;filter:blur(26px) saturate(1.3);transform:translateZ(0)}
+.hero.has-img .hero-bg{opacity:.38}
+.hero::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(7,6,5,.15),rgba(7,6,5,.72))}
+.hero-in{display:flex;align-items:center;gap:14px;padding:14px}
+.hero-cv{flex:none;width:78px;height:78px;border-radius:20px;object-fit:cover;background:#1c160c;box-shadow:0 14px 30px -12px rgba(0,0,0,.9),0 0 0 1px var(--line2)}
+.hero-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.hero-tx small{font-size:11px;font-weight:700;color:var(--gold);letter-spacing:.02em}
+.hero-tx b{font-size:17px;font-weight:800;line-height:1.5;color:var(--gold2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hero-tx span{font-size:12px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hero-go{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;color:#1a1206;background:linear-gradient(135deg,var(--gold2),var(--gold) 60%,#b9851f);box-shadow:0 10px 24px -8px rgba(217,164,65,.8),inset 0 1px 0 rgba(255,255,255,.45)}
+.hero-go svg{width:22px;height:22px;fill:currentColor}
+.hero[hidden]{display:none}
+/* نمای کاشی */
+.list.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.list.grid .row{flex-direction:column;align-items:stretch;gap:0;padding:8px 8px 10px;border-radius:22px}
+.list.grid .row-main{flex-direction:column;align-items:stretch;gap:9px;padding:0}
+.list.grid .cv{width:100%;height:auto;aspect-ratio:1;border-radius:16px}
+.list.grid .cv svg{width:34px;height:34px}
+.list.grid .meta{padding:0 4px;gap:2px}
+.list.grid .meta b{font-size:13.5px}
+.list.grid .row .dur{position:absolute;top:14px;inset-inline-start:14px;background:rgba(0,0,0,.55);color:var(--gold2);font-size:10.5px;padding:2px 8px}
+.list.grid .row .act.fav{position:absolute;top:12px;inset-inline-end:12px;width:32px;height:32px;background:rgba(0,0,0,.5);color:#fff}
+.list.grid .row .act.fav[aria-pressed=true]{color:#ff6b78}
+.list.grid .acts{justify-content:center;margin-top:2px}
+.list.grid .empty,.list .empty{grid-column:1/-1}
+.list.grid .row.playing::before{display:none}
+.empty{background-image:radial-gradient(80% 100% at 50% 0%,rgba(217,164,65,.08),transparent 70%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56' fill='none' stroke='%23d9a441' stroke-width='1' opacity='.5'%3E%3Cpath d='M28 4l7 17 17 7-17 7-7 17-7-17-17-7 17-7z'/%3E%3Ccircle cx='28' cy='28' r='5'/%3E%3C/svg%3E");background-size:auto,56px 56px}
+@media (prefers-reduced-motion:reduce){.act.fav.pop svg{animation:none}}
+
+/* =====================  نسخه‌ی ۹: لیست پخش، صف، ادامه، موج، ارائه  ===================== */
+.act.more svg{fill:currentColor;stroke:none;width:20px;height:20px}
+.act.rm svg{stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
+.list.grid .row .acts{position:absolute;top:12px;inset-inline-start:12px}
+.list.grid .row .act.more{width:32px;height:32px;background:rgba(0,0,0,.5);color:#fff}
+.list.grid .row .dur{top:auto;bottom:62px;inset-inline-start:14px}
+.list li.more{grid-column:1/-1;list-style:none}
+.list li.more button{display:block;width:100%;padding:12px;border-radius:16px;color:var(--gold2);font-weight:700;font-size:13px;background:rgba(217,164,65,.08);border:1px solid var(--line)}
+.list:not(.grid) .row{content-visibility:auto;contain-intrinsic-size:auto 74px}
+.list.grid .row{content-visibility:auto;contain-intrinsic-size:auto 230px}
+/* ادامه‌ی پخش */
+.resume{display:flex;align-items:center;gap:12px;margin:0 0 14px;padding:10px 10px 10px 12px;border-radius:22px;background:linear-gradient(135deg,rgba(217,164,65,.18),rgba(179,38,43,.08));border:1px solid var(--line2);box-shadow:0 18px 36px -24px rgba(217,164,65,.6);animation:fup .5s cubic-bezier(.22,1,.36,1) both}
+.resume[hidden]{display:none}
+.resume img{flex:none;width:52px;height:52px;border-radius:15px;object-fit:cover;background:#1c160c;box-shadow:0 0 0 1px var(--line2)}
+.rs-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.rs-t small{font-size:10.5px;font-weight:700;color:var(--gold)}
+.rs-t b{font-size:14.5px;font-weight:800;color:var(--gold2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rs-t span{font-size:11.5px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rs-go{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#1a1206;background:linear-gradient(135deg,var(--gold2),var(--gold) 60%,#b9851f);box-shadow:0 8px 18px -8px rgba(217,164,65,.8)}
+.rs-go svg{width:19px;height:19px;fill:currentColor}
+.rs-x{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:var(--dim)}
+.rs-x svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+/* لیست‌های پخش */
+.pl-grid{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.pl-grid .empty{grid-column:1/-1}
+.plc-main{display:flex;flex-direction:column;gap:8px;width:100%;padding:8px 8px 12px;border-radius:22px;text-align:start;background:linear-gradient(180deg,rgba(27,23,16,.85),rgba(18,15,10,.85));border:1px solid rgba(217,164,65,.1);transition:border-color .25s,transform .25s}
+@media (hover:hover){.plc-main:hover{border-color:var(--line2);transform:translateY(-2px)}}
+.plc-cv{position:relative;display:grid;place-items:center;aspect-ratio:1;border-radius:16px;overflow:hidden;color:var(--gold2);background:radial-gradient(circle at 30% 25%,rgba(240,207,134,.28),transparent 55%),linear-gradient(145deg,#2a2112,#0f0c07);box-shadow:inset 0 0 0 1px var(--line)}
+.plc-cv svg{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.plc-cv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.plc-main b{padding:0 4px;font-size:14px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.plc-main small{padding:0 4px;margin-top:-4px;font-size:11.5px;color:var(--dim)}
+.pl-new{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:50px;margin-top:14px;border-radius:18px;font-weight:800;font-size:14px;color:var(--gold2);background:rgba(217,164,65,.08);outline:1.5px dashed var(--line2);outline-offset:-1.5px}
+.pl-new svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.pl-head{display:flex;flex-direction:column;gap:10px;margin-bottom:4px}
+.pl-bk{align-self:flex-start;display:inline-flex;align-items:center;gap:2px;padding:4px 8px 4px 2px;font-size:13px;font-weight:700;color:var(--gold)}
+.pl-bk svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.pl-head h2{font-size:20px;font-weight:800;color:var(--gold2);line-height:1.5}
+.pl-acts{display:flex;flex-wrap:wrap;gap:8px}
+/* منوی عملیات */
+.mn{position:fixed;inset:0;z-index:71;display:flex;align-items:flex-end;justify-content:center;padding:0 12px calc(12px + env(safe-area-inset-bottom,0px))}
+.mn[hidden]{display:none}
+.mn-bg{position:absolute;inset:0;background:rgba(0,0,0,.66);opacity:0;transition:opacity .3s cubic-bezier(.25,.1,.25,1)}
+.mn-box{position:relative;width:min(26em,100%);max-height:80dvh;overflow:auto;scrollbar-width:none;padding:14px 12px 12px;border-radius:26px;font-size:16px;background:linear-gradient(180deg,#201b12,#0f0c08);box-shadow:0 0 0 1px var(--line2),0 2em 4em -1.5em #000;transform:translateY(40px);opacity:0;transition:transform .42s cubic-bezier(.22,1,.36,1),opacity .3s}
+.mn-box::-webkit-scrollbar{display:none}
+.mn.on .mn-bg{opacity:1}.mn.on .mn-box{transform:none;opacity:1}
+.mn-h{display:flex;align-items:center;gap:6px;padding:2px 6px 10px}
+.mn-h b{flex:1;font-size:15px;font-weight:800;color:var(--gold2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mn-bk{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;color:var(--gold)}
+.mn-bk svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.mn-ls{list-style:none;margin:0;padding:0;border-radius:18px;overflow:hidden;background:rgba(255,255,255,.05)}
+.mn-o{position:relative;display:flex;align-items:center;gap:12px;width:100%;padding:12px;text-align:start;color:var(--text);transition:background .15s}
+.mn-ls li+li .mn-o::before{content:"";position:absolute;top:0;left:0;right:54px;height:1px;background:rgba(255,255,255,.09)}
+@media (hover:hover){.mn-o:hover{background:rgba(255,255,255,.05)}}
+.mn-o:active{background:rgba(255,255,255,.1)}
+.mn-o .ic{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:11px;color:#1a1206;background:linear-gradient(135deg,var(--gold2),var(--gold))}
+.mn-o.danger .ic{color:#fff;background:linear-gradient(135deg,#d6454a,#a31f24)}
+.mn-o .ic svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.mn-o .t{flex:1;display:grid;gap:1px;min-width:0}
+.mn-o .t b{font-size:14.5px;font-weight:700}.mn-o.danger .t b{color:#ff8f93}
+.mn-o .t small{font-size:11.5px;color:var(--dim)}
+.mn-o>svg{flex:none;width:14px;height:14px;fill:none;stroke:rgba(255,255,255,.35);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+/* صف پخش */
+.qp{position:absolute;inset:0;z-index:8;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top,0px) + 8px) 16px 0;background:#0b0907;transform:translateY(100%);visibility:hidden;transition:transform .4s cubic-bezier(.22,1,.36,1),visibility 0s .4s}
+.qp.open{transform:none;visibility:visible;transition:transform .4s cubic-bezier(.22,1,.36,1)}
+.qp-h{display:flex;align-items:center;gap:10px;padding:0 0 12px}
+.qp-h b{flex:1;font-size:17px;font-weight:800;color:var(--gold2)}
+.qp-bk{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;background:rgba(255,255,255,.1)}
+.qp-bk svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.qp-b{flex:1;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;padding-bottom:calc(var(--safe-b,0px) + 24px)}
+.qp-b::-webkit-scrollbar{display:none}
+.qp-b h4{margin:14px 4px 8px;font-size:12px;font-weight:800;color:var(--gold)}
+.qp-b ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.qi{display:flex;align-items:center;gap:6px;border-radius:16px;background:rgba(255,255,255,.05)}
+.qi.now{background:linear-gradient(135deg,rgba(217,164,65,.2),rgba(217,164,65,.05));box-shadow:inset 0 0 0 1px var(--line2)}
+.qi-m{display:flex;align-items:center;gap:10px;flex:1;min-width:0;padding:7px;text-align:start}
+.qi-m img{flex:none;width:42px;height:42px;border-radius:12px;object-fit:cover;background:#1c160c}
+.qi-m span{display:grid;min-width:0}
+.qi-m b{font-size:13.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff}
+.qi-m small{font-size:11.5px;color:rgba(255,255,255,.55);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qi-x{flex:none;width:34px;height:34px;margin-inline-end:4px;border-radius:50%;display:grid;place-items:center;color:rgba(255,255,255,.5)}
+.qi-x svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.qp-note{padding:8px 4px;font-size:12px;color:rgba(255,255,255,.55);line-height:1.9}
+#bQueue b{font-weight:800}
+/* موج صدا */
+.seekw.wave{position:relative}
+.seekw .wv{position:relative;height:46px;pointer-events:none}
+.seekw .wv canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.seekw .wv #wvB{clip-path:inset(0 calc(100% - var(--p,0%)) 0 0)}
+.seekw.wave .lgr{position:absolute;top:0;left:0;height:46px}
+.seekw.wave .lgr::-webkit-slider-runnable-track{height:46px;background:none!important;border-radius:0}
+.seekw.wave .lgr::-moz-range-track{height:46px;background:none!important}
+.seekw.wave .lgr::-moz-range-progress{background:none!important}
+.seekw.wave .lgr::-webkit-slider-thumb{margin-top:10px}
+.seekw.wave .lgr:hover::-webkit-slider-runnable-track,.seekw.wave .lgr:active::-webkit-slider-runnable-track{height:46px!important}
+.seekw.wave .times{margin-top:2px}
+/* پرواز کاور و حالت ارائه */
+.sheet.fly .sheet-body{transform:none;transition:none}
+.sheet.fly.open .sheet-body{animation:sfade .4s cubic-bezier(.25,.1,.25,1) both}
+.sheet.fly:not(.open) .sheet-body{animation:sfadeo .3s cubic-bezier(.25,.1,.25,1) both}
+@keyframes sfade{from{opacity:0}}
+@keyframes sfadeo{to{opacity:0}}
+.flyc{position:fixed;z-index:60;pointer-events:none;background-size:cover;background-position:center;will-change:transform;box-shadow:0 20px 50px rgba(0,0,0,.5);transform-origin:0 0}
+.sheet-pres{position:absolute;top:calc(env(safe-area-inset-top,0px) + 8px);inset-inline-end:16px;z-index:6;align-self:auto}
+.sheet-pres svg{width:18px;height:18px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.sheet-pres[aria-pressed=true]{color:var(--gold2)}
+.sheet.pres .extra,.sheet.pres .volrow,.sheet.pres .bars{display:none}
+.sheet.pres .art{width:min(100%,max(90px,calc(100dvh - 350px)))}
+.sheet.pres .card{width:min(520px,100%)}
+.sheet.pres .np h2{font-size:26px}.sheet.pres .np p{font-size:18px}
+@media (prefers-reduced-motion:reduce){.sheet.fly .sheet-body{animation:none!important}.resume{animation:none}}
+
+/* ===================== کامپوننت‌های تازه (kc) ===================== */
+.kc{--fg:#f4ead2;--bg:#14110c;--c1:#d9a441;--c2:#f0cf86;--k:1;--sf:#1e1910;color:var(--fg);font-size:16px}
+.kc,.kc *{-webkit-tap-highlight-color:transparent}
+.kc label{cursor:pointer}
+
+/* ---- پیام (toast) ---- */
+#toast.toast{display:flex;align-items:center;gap:.75em;width:min(20em,calc(100% - 32px));max-width:none;padding:.8em .9em;border-radius:18px!important;font-size:15px;font-weight:400;text-align:start;
+  background:linear-gradient(180deg,#201a10,#120f09)!important;border:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  box-shadow:0 0 0 1px rgba(217,164,65,.3),0 1.2em 2.4em -1em rgba(0,0,0,.85),0 0 28px -12px rgba(217,164,65,.45)!important;
+  transform:translate(-50%,130%) scale(.9);opacity:0;filter:blur(4px);pointer-events:none;
+  transition:transform .55s cubic-bezier(.22,1,.36,1),opacity .3s cubic-bezier(.25,.1,.25,1),filter .3s cubic-bezier(.25,.1,.25,1)}
+#toast.toast.show{transform:translate(-50%,0) scale(1);opacity:1;filter:none}
+#toast.act{pointer-events:auto}
+#toast .ic{flex:none;display:grid;place-items:center;width:2.4em;height:2.4em;border-radius:.8em;color:var(--gold2);background:rgba(217,164,65,.14);transition:all .3s}
+#toast .ic svg{width:1.3em;height:1.3em}
+#toast[data-v=warn] .ic{color:#ff7a80;background:rgba(214,69,74,.17)}
+#toast .tx{flex:1;min-width:0;display:grid;gap:.1em}
+#toast b{font-weight:700;font-size:.9em;color:var(--text)}
+#toast small{font-size:.72em;color:var(--dim)}
+#toast .ta{flex:none;padding:.55em .95em;border-radius:.7em;font-size:.82em;font-weight:800;color:#1a1206;background:linear-gradient(135deg,var(--gold2),var(--gold));transition:transform .2s}
+#toast .ta:active{transform:scale(.94)}
+#rateV{direction:ltr;unicode-bidi:isolate}
+
+/* ---- راهنمای شناور (tooltip) ---- */
+.gtip{position:fixed;z-index:90;left:0;top:0;max-width:240px;padding:7px 11px;border-radius:10px;font-size:12px;font-weight:600;line-height:1.5;color:var(--text);background:#1e1910;
+  box-shadow:0 0 0 1px rgba(217,164,65,.35),0 12px 26px -8px rgba(0,0,0,.9);opacity:0;transform:translateY(4px) scale(.96);pointer-events:none;visibility:hidden;transition:opacity .16s,transform .22s cubic-bezier(.22,1,.36,1),visibility .16s}
+.gtip.on{opacity:1;transform:none;visibility:visible}
+.gtip::after{content:'';position:absolute;left:var(--ax,50%);bottom:-4px;width:8px;height:8px;margin-left:-4px;background:#1e1910;transform:rotate(45deg);box-shadow:1px 1px 0 rgba(217,164,65,.35)}
+.gtip.dn::after{bottom:auto;top:-4px;box-shadow:-1px -1px 0 rgba(217,164,65,.35)}
+
+/* ---- پاپ‌اور لنگردار ---- */
+.kpop{position:fixed;inset:0;z-index:75}
+.kp-bg{position:absolute;inset:0}
+.kp-b{position:fixed;padding:14px;border-radius:22px;background:linear-gradient(180deg,#1d1810,#100d08);box-shadow:0 0 0 1px rgba(217,164,65,.34),0 26px 60px -14px #000,0 0 40px -18px rgba(217,164,65,.5);
+  opacity:0;transform:scale(.86) translateY(8px);transition:opacity .2s,transform .38s cubic-bezier(.22,1,.36,1)}
+.kpop.on .kp-b{opacity:1;transform:none}
+
+/* ---- ۳حالته‌ی نما (uvr05-vi) ---- */
+.uvr05-vi{--fg:#f4ead2;--c1:#f0cf86;--k:1;font-size:9.5px;flex:none;display:inline-flex;align-items:center;direction:ltr;color:var(--fg)}
+.uvr05-vi .sg{position:relative;display:flex;padding:.22em;border-radius:.95em;background:color-mix(in srgb,var(--fg) 9%,transparent);box-shadow:inset 0 0 0 1px rgba(217,164,65,.16)}
+.uvr05-vi label{position:relative;display:grid;place-items:center;width:3.2em;height:2.5em;border-radius:.75em;cursor:pointer}
+.uvr05-vi input{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
+.uvr05-vi .g{position:relative;display:block;width:1.15em;height:1.15em;color:color-mix(in srgb,var(--fg) 55%,transparent);transition:color calc(.2s/var(--k)) cubic-bezier(.25,.1,.25,1)}
+.uvr05-vi .g i{position:absolute;border-radius:.13em;background:currentColor}
+@media (hover:hover){.uvr05-vi label:hover .g{color:var(--fg)}}
+.uvr05-vi .g0 i:nth-child(1){left:0;top:0;width:43%;height:43%}.uvr05-vi .g0 i:nth-child(2){left:57%;top:0;width:43%;height:43%}.uvr05-vi .g0 i:nth-child(3){left:0;top:57%;width:43%;height:43%}.uvr05-vi .g0 i:nth-child(4){left:57%;top:57%;width:43%;height:43%}
+.uvr05-vi .g1 i:nth-child(1){left:0;top:3%;width:100%;height:16%}.uvr05-vi .g1 i:nth-child(2){left:0;top:29%;width:100%;height:16%}.uvr05-vi .g1 i:nth-child(3){left:0;top:55%;width:100%;height:16%}.uvr05-vi .g1 i:nth-child(4){left:0;top:81%;width:100%;height:16%}
+.uvr05-vi .g2 i:nth-child(1){left:0;top:0;width:19%;height:100%}.uvr05-vi .g2 i:nth-child(2){left:27%;top:0;width:19%;height:64%}.uvr05-vi .g2 i:nth-child(3){left:54%;top:0;width:19%;height:84%}.uvr05-vi .g2 i:nth-child(4){left:81%;top:0;width:19%;height:46%}
+.uvr05-vi .th{position:absolute;left:.22em;top:.22em;display:grid;place-items:center;width:3.2em;height:2.5em;border-radius:.75em;background:#2c2315;box-shadow:0 .12em .35em rgba(0,0,0,.5),0 0 0 1px rgba(217,164,65,.38);pointer-events:none;
+  transition:translate calc(.45s/var(--k)) cubic-bezier(.34,1.3,.64,1),scale calc(.25s/var(--k)) cubic-bezier(.25,.1,.25,1)}
+.uvr05-vi .sg:active .th{scale:.94}
+.uvr05-vi .th .g{color:var(--c1)}
+.uvr05-vi .th i{transition:left calc(.5s/var(--k)) cubic-bezier(.34,1.3,.64,1),top calc(.5s/var(--k)) cubic-bezier(.34,1.3,.64,1),width calc(.5s/var(--k)) cubic-bezier(.34,1.3,.64,1),height calc(.5s/var(--k)) cubic-bezier(.34,1.3,.64,1)}
+.uvr05-vi .th i:nth-child(2){transition-delay:.035s}.uvr05-vi .th i:nth-child(3){transition-delay:.07s}.uvr05-vi .th i:nth-child(4){transition-delay:.105s}
+.uvr05-vi .th i:nth-child(1){left:0;top:0;width:43%;height:43%}.uvr05-vi .th i:nth-child(2){left:57%;top:0;width:43%;height:43%}.uvr05-vi .th i:nth-child(3){left:0;top:57%;width:43%;height:43%}.uvr05-vi .th i:nth-child(4){left:57%;top:57%;width:43%;height:43%}
+.uvr05-vi:has(.v1:checked) .th{translate:3.2em 0}.uvr05-vi:has(.v2:checked) .th{translate:6.4em 0}
+.uvr05-vi:has(.v1:checked) .th i:nth-child(1){left:0;top:3%;width:100%;height:16%}.uvr05-vi:has(.v1:checked) .th i:nth-child(2){left:0;top:29%;width:100%;height:16%}.uvr05-vi:has(.v1:checked) .th i:nth-child(3){left:0;top:55%;width:100%;height:16%}.uvr05-vi:has(.v1:checked) .th i:nth-child(4){left:0;top:81%;width:100%;height:16%}
+.uvr05-vi:has(.v2:checked) .th i:nth-child(1){left:0;top:0;width:19%;height:100%}.uvr05-vi:has(.v2:checked) .th i:nth-child(2){left:27%;top:0;width:19%;height:64%}.uvr05-vi:has(.v2:checked) .th i:nth-child(3){left:54%;top:0;width:19%;height:84%}.uvr05-vi:has(.v2:checked) .th i:nth-child(4){left:81%;top:0;width:19%;height:46%}
+.uvr05-vi label:has(input:focus-visible){outline:2px solid var(--c1);outline-offset:2px}
+
+/* ---- دسته‌بندی با پیمایش (uvr12-ch) ---- */
+.uvr12-ch{position:relative;width:100%;--c1:#d9a441;--fg:#f4ead2;--k:1}
+.uvr12-ch .sc{position:relative;display:flex;gap:.45em;padding:.5em .15em;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;--cl:0px;--cr:0px;
+  -webkit-mask:linear-gradient(90deg,transparent,#000 var(--cl),#000 calc(100% - var(--cr)),transparent);mask:linear-gradient(90deg,transparent,#000 var(--cl),#000 calc(100% - var(--cr)),transparent)}
+.uvr12-ch .sc::-webkit-scrollbar{display:none}
+.uvr12-ch.fl .sc{--cl:3.4em}.uvr12-ch.fr .sc{--cr:3.4em}
+.uvr12-ch .c{flex:none;padding:.65em 1.05em;border-radius:999px;color:var(--fg);font-size:.92em;font-weight:500;line-height:1;background:#1c170f;
+  box-shadow:0 0 0 .5px rgba(217,164,65,.28),0 1px 2px rgba(0,0,0,.4);transition:background calc(.25s/var(--k)) cubic-bezier(.25,.1,.25,1),color calc(.2s/var(--k)) cubic-bezier(.25,.1,.25,1),scale calc(.3s/var(--k)) cubic-bezier(.34,1.3,.64,1),box-shadow calc(.2s/var(--k)) cubic-bezier(.25,.1,.25,1)}
+@media (hover:hover){.uvr12-ch .c:hover{box-shadow:0 0 0 .5px rgba(217,164,65,.6),0 1px 2px rgba(0,0,0,.4)}}
+.uvr12-ch .c:active{scale:.94}
+.uvr12-ch .c[aria-pressed=true]{color:#1a1206;font-weight:700;background:linear-gradient(135deg,var(--gold2),var(--c1));box-shadow:0 .4em .9em -.45em var(--c1)}
+.uvr12-ch .ar{position:absolute;z-index:2;top:50%;display:grid;place-items:center;width:2.1em;height:2.1em;margin-top:-1.05em;padding:0;border-radius:50%;color:var(--fg);background:#241d12;
+  box-shadow:0 0 0 .5px rgba(217,164,65,.4),0 .3em .9em -.2em rgba(0,0,0,.7);opacity:0;scale:.6;pointer-events:none;transition:opacity calc(.2s/var(--k)) cubic-bezier(.25,.1,.25,1),scale calc(.35s/var(--k)) cubic-bezier(.34,1.3,.64,1),color calc(.2s/var(--k))}
+.uvr12-ch .ar.l{left:-.2em}.uvr12-ch .ar.r{right:-.2em}
+.uvr12-ch .ar svg{width:1em;height:1em}
+.uvr12-ch.fl .ar.l,.uvr12-ch.fr .ar.r{opacity:1;scale:1;pointer-events:auto}
+.uvr12-ch .ar:hover{color:var(--gold2)}
+.uvr12-ch button:focus-visible{outline:2px solid var(--c1);outline-offset:2px}
+
+/* ---- انتخاب سرعت (uvr04-spt) ---- */
+.uvr04-spt{--c1:#d9a441;--c2:#f0cf86;--fg:#f4ead2;--k:1;border:0;margin:0;padding:0;min-width:0;direction:ltr}
+.uvr04-spt legend{float:none;padding:0;margin:0 0 .75em;font-size:.84em;font-weight:600;color:color-mix(in srgb,var(--fg) 62%,transparent);direction:rtl;text-align:right;width:100%}
+.uvr04-spt .br{position:relative;display:grid;grid-template-columns:repeat(5,3.9em);overflow:hidden;border-radius:1em;color:#fff;background:#0c0a07;box-shadow:inset 0 0 0 1px rgba(217,164,65,.25),0 1.4em 2.6em -1.5em rgba(0,0,0,.75);isolation:isolate}
+.uvr04-spt .br::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(5.5em circle at var(--x,50%) var(--y,50%),color-mix(in srgb,var(--c2) 30%,transparent),transparent 72%);opacity:0;transition:opacity calc(.4s/var(--k)) cubic-bezier(.25,.1,.25,1)}
+.uvr04-spt .br:hover::before{opacity:1}
+.uvr04-spt .ln{position:absolute;left:0;bottom:0;width:20%;height:100%;translate:calc(var(--i,0)*100%) 0;transition:translate calc(.55s/var(--k)) cubic-bezier(.34,1.3,.64,1);pointer-events:none}
+.uvr04-spt .ln::before{content:"";position:absolute;left:22%;right:22%;bottom:0;height:2px;border-radius:2px;background:linear-gradient(110deg,var(--c1),var(--c2));box-shadow:0 0 .7em var(--c1),0 0 1.4em var(--c2)}
+.uvr04-spt .ln::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 70% at 50% 100%,color-mix(in srgb,var(--c1) 36%,transparent),transparent 75%)}
+.uvr04-spt label{position:relative;display:grid;place-items:center;height:3em;font-size:.94em;font-weight:600;color:rgba(255,255,255,.5);cursor:pointer;transition:color calc(.3s/var(--k)) cubic-bezier(.25,.1,.25,1)}
+.uvr04-spt label+label::before{content:"";position:absolute;left:0;top:32%;bottom:32%;width:1px;background:rgba(255,255,255,.09)}
+.uvr04-spt input{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
+.uvr04-spt label span{transition:translate calc(.4s/var(--k)) cubic-bezier(.34,1.3,.64,1),scale calc(.2s/var(--k)) cubic-bezier(.25,.1,.25,1)}
+@media (hover:hover){.uvr04-spt label:hover{color:rgba(255,255,255,.9)}}
+.uvr04-spt label:active span{scale:.93}
+.uvr04-spt label:has(input:checked){color:#fff}.uvr04-spt label:has(input:checked) span{translate:0 -.1em}
+.uvr04-spt label:has(input:focus-visible){outline:2px solid var(--c1);outline-offset:-3px;border-radius:.9em}
+
+/* ---- چرخ زمان (uvr04-whl) ---- */
+.uvr04-whl{--c1:#d9a441;--fg:#f4ead2;--k:1;--uvr04-sf:#1e1910;border:0;margin:0;padding:0;min-width:0}
+.uvr04-whl legend{float:none;padding:0;margin:0 0 .75em;font-size:.84em;font-weight:600;color:color-mix(in srgb,var(--fg) 62%,transparent);width:100%;text-align:center}
+.uvr04-whl .wh{position:relative;width:12.5em;max-width:100%;height:11.5em;overflow:hidden;overflow:clip;border-radius:1.15em;perspective:22em;background:var(--uvr04-sf);box-shadow:0 0 0 .5px rgba(217,164,65,.3),0 1.1em 2.2em -1.5em rgba(0,0,0,.8);touch-action:none;cursor:grab}
+.uvr04-whl .wh::before,.uvr04-whl .wh::after{content:"";position:absolute;z-index:1;left:0;right:0;height:30%;pointer-events:none}
+.uvr04-whl .wh::before{top:0;background:linear-gradient(var(--uvr04-sf),transparent)}.uvr04-whl .wh::after{bottom:0;background:linear-gradient(transparent,var(--uvr04-sf))}
+.uvr04-whl .bd{position:absolute;left:.6em;right:.6em;top:50%;height:2.3em;margin-top:-1.15em;border-radius:.6em;background:rgba(217,164,65,.13);box-shadow:inset 0 0 0 1px rgba(217,164,65,.3)}
+.uvr04-whl .ls{position:relative;display:grid;padding-top:4.6em;translate:0 calc(var(--i,3)*-2.3em);transition:translate calc(.55s/var(--k)) cubic-bezier(.22,1,.36,1);transform-style:preserve-3d}
+.uvr04-whl label{--d:max(calc(var(--n) - var(--i,3)),calc(var(--i,3) - var(--n)));display:grid;place-items:center;font-size:1.12em;height:2.0536em;font-variant-numeric:tabular-nums;cursor:pointer;opacity:calc(1 - var(--d)*.3);
+  transform:rotateX(calc((var(--n) - var(--i,3))*-17deg)) scale(calc(1 - var(--d)*.05));transition:opacity calc(.4s/var(--k)) cubic-bezier(.25,.1,.25,1),transform calc(.55s/var(--k)) cubic-bezier(.22,1,.36,1),color calc(.3s/var(--k)) cubic-bezier(.25,.1,.25,1)}
+.uvr04-whl input{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
+.uvr04-whl label span{transition:scale calc(.2s/var(--k)) cubic-bezier(.25,.1,.25,1)}
+@media (hover:hover){.uvr04-whl label:hover{color:var(--c1)}}
+.uvr04-whl label:active span{scale:.94}
+.uvr04-whl label:has(input:checked){font-weight:700;color:var(--gold2)}
+.uvr04-whl .wh:has(input:focus-visible) .bd{outline:2px solid var(--c1);outline-offset:-2px}
+
+/* ---- سوییچ ظاهر (uvr03-row) ---- */
+.uvr03-row{--c1:#c48a2c;--c2:#d9a441;--fg:#f4ead2;--k:1;position:relative;display:flex;align-items:center;gap:.8em;cursor:pointer;user-select:none;font-weight:550;width:17.5em;max-width:100%;padding:.75em .8em .75em .95em;border-radius:1.2em;background:#241d12;
+  box-shadow:0 0 0 .5px rgba(217,164,65,.3),0 1px 2px rgba(0,0,0,.3);direction:rtl}
+.uvr03-row input{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
+.uvr03-row .ic{display:grid;place-items:center;flex:none;width:2.3em;height:2.3em;border-radius:.65em;background:color-mix(in srgb,var(--fg) 22%,transparent);transition:background calc(.3s/var(--k)) cubic-bezier(.25,.1,.25,1)}
+.uvr03-row svg{width:1.25em;height:1.25em;fill:#fff}
+.uvr03-row .bd{flex:1;min-width:0;line-height:1.25}
+.uvr03-row b{display:block;font-weight:600}
+.uvr03-row .tx{display:grid;overflow:hidden;font-size:.8em;font-weight:450;color:color-mix(in srgb,var(--fg) 58%,transparent)}
+.uvr03-row .tx i{grid-area:1/1;font-style:normal;transition:translate calc(.45s/var(--k)) cubic-bezier(.22,1,.36,1),opacity calc(.3s/var(--k)) cubic-bezier(.25,.1,.25,1)}
+.uvr03-row .tx .on{translate:0 100%;opacity:0}
+.uvr03-row .tr{position:relative;flex:none;width:3.1em;height:1.9em;border-radius:999px;background:color-mix(in srgb,var(--fg) 16%,transparent);transition:background calc(.3s/var(--k)) cubic-bezier(.25,.1,.25,1);direction:ltr}
+.uvr03-row .th{position:absolute;left:.125em;top:.125em;width:1.65em;height:1.65em;border-radius:999px;background:#fff;box-shadow:0 .19em .5em rgba(0,0,0,.35),0 .06em .06em rgba(0,0,0,.3);transition:translate calc(.45s/var(--k)) cubic-bezier(.34,1.3,.64,1),width calc(.25s/var(--k)) cubic-bezier(.22,1,.36,1)}
+.uvr03-row:active .th{width:2em}
+.uvr03-row input:checked~.ic{background:var(--c1);animation:uvr03row calc(.5s/var(--k)) cubic-bezier(.25,.1,.25,1)}
+.uvr03-row input:checked~.bd .off{translate:0 -100%;opacity:0}.uvr03-row input:checked~.bd .on{translate:0 0;opacity:1}
+.uvr03-row input:checked~.tr{background:var(--c2)}.uvr03-row input:checked~.tr .th{translate:1.2em 0}
+.uvr03-row:active input:checked~.tr .th{translate:.85em 0}
+.uvr03-row input:focus-visible~.tr{outline:2px solid var(--c1);outline-offset:3px}
+@keyframes uvr03row{0%{scale:1}35%{scale:.82}70%{scale:1.1}100%{scale:1}}
+
+/* ---- نگه‌دارید تا تأیید شود (HoldToConfirm) ---- */
+.hc{position:fixed;inset:0;z-index:76;display:grid;place-items:center;padding:16px;opacity:0;transition:opacity .2s}
+.hc.on{opacity:1}
+.hc-bg{position:absolute;inset:0;background:rgba(4,3,2,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.hc-p{position:relative;width:100%;max-width:360px;padding:22px;border-radius:28px;color:var(--text);background:radial-gradient(90% 60% at 50% 0%,rgba(217,164,65,.12),transparent 70%),linear-gradient(180deg,#1d1810,#100d08);
+  box-shadow:0 0 0 1px rgba(217,164,65,.32),0 10px 30px rgba(0,0,0,.5),0 40px 100px -20px #000;transform:scale(.94) translateY(12px);transition:transform .45s cubic-bezier(.22,1.2,.36,1)}
+.hc.on .hc-p{transform:none}
+.hc-h{display:flex;align-items:center;gap:12px}
+.hc-i{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:50%;color:var(--hc,#e5484d);background:color-mix(in srgb,var(--hc,#e5484d) 14%,transparent)}
+.hc-i svg{width:18px;height:18px}
+.hc-h h2{font-size:17px;font-weight:800;line-height:1.5;letter-spacing:-.01em;color:var(--gold2)}
+.hc-p>p{margin-top:12px;font-size:13.5px;line-height:1.9;color:var(--dim)}
+.hc-hold{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:48px;margin-top:22px;border-radius:999px;overflow:hidden;font-size:14px;font-weight:700;touch-action:none;user-select:none;-webkit-user-select:none;
+  color:var(--hc,#e5484d);background:color-mix(in srgb,var(--hc,#e5484d) 12%,transparent);transition:transform .25s cubic-bezier(.22,1.3,.36,1)}
+.hc-hold.holding{transform:scale(.97)}
+.hc-l{display:flex;align-items:center;justify-content:center;gap:8px}
+.hc-l svg{width:17px;height:17px}
+.hc-f{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;background:var(--hc,#e5484d);clip-path:inset(0 0 0 calc(100% - var(--p,0)*100%) round 999px)}
+.hc-x{width:100%;height:46px;margin-top:8px;border-radius:999px;font-size:14px;font-weight:600;color:var(--text);transition:background .2s}
+@media (hover:hover){.hc-x:hover{background:rgba(255,255,255,.07)}}
+.hc-hold:focus-visible{outline:2px solid var(--hc,#e5484d);outline-offset:3px}
+
+/* ---- کشیدن برای تأیید (uv-swp) ---- */
+.uv-swp{--c1:#d6454a;--c2:#ffb3b5;--k:1;--fg:#f4ead2;position:relative;width:100%;height:3.6em;margin-top:22px;padding:.3em;border-radius:999px;background:rgba(244,234,210,.07);box-shadow:inset 0 0 0 1px rgba(244,234,210,.12);user-select:none;-webkit-user-select:none;touch-action:none;direction:rtl;--x:0px;--p:0;font-size:16px}
+.uv-swp::before{content:"";position:absolute;inset-inline-start:.3em;top:.3em;bottom:.3em;width:calc(3em + var(--x));border-radius:999px;background:linear-gradient(270deg,var(--c2),var(--c1));transition:width calc(.5s/var(--k)) cubic-bezier(.22,1,.36,1)}
+.uv-swp .tx,.uv-swp .ok{position:absolute;inset:0;display:grid;place-items:center;padding-inline-start:2.6em;font-weight:700;font-size:14px;pointer-events:none;transition:opacity calc(.3s/var(--k)) cubic-bezier(.25,.1,.25,1)}
+.uv-swp .tx{opacity:calc(1 - var(--p)*1.8);background:linear-gradient(90deg,color-mix(in srgb,var(--fg) 45%,transparent) 30%,var(--fg) 50%,color-mix(in srgb,var(--fg) 45%,transparent) 70%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:uvswp calc(2.6s/var(--k)) linear infinite}
+.uv-swp .ok{opacity:0;padding:0 0 0 3.6em;color:#fff}
+.uv-swp .kn{position:relative;z-index:1;display:grid;place-items:center;width:3em;height:3em;border-radius:50%;color:var(--c1);background:#fff;box-shadow:0 4px 12px -4px rgba(0,0,0,.6);transform:translateX(calc(var(--x)*-1));transition:transform calc(.5s/var(--k)) cubic-bezier(.22,1,.36,1);cursor:grab;touch-action:none}
+.uv-swp .kn svg{grid-area:1/1;width:1.3em;height:1.3em;transition:opacity calc(.25s/var(--k)) cubic-bezier(.25,.1,.25,1),scale calc(.35s/var(--k)) cubic-bezier(.34,1.56,.64,1)}
+.uv-swp .ck{opacity:0;scale:.4}
+.uv-swp.is-drag::before,.uv-swp.is-drag .kn{transition:none}.uv-swp.is-drag .kn{cursor:grabbing}
+.uv-swp.is-done .ok{opacity:1}.uv-swp.is-done .kn svg:first-child{opacity:0}.uv-swp.is-done .ck{opacity:1;scale:1}
+.uv-swp .kn:focus-visible{outline:2px solid var(--c1);outline-offset:3px}
+@keyframes uvswp{from{background-position:100% 0}to{background-position:-150% 0}}
+
+/* ---- کاشی‌های چندانتخابی (uv-fam) ---- */
+.uv-fam{--c1:#d9a441;--c2:rgba(217,164,65,.14);--k:1;--fg:#f4ead2;border:0;margin:0;padding:6px 4px 2px;min-width:0;width:100%;counter-reset:sel}
+.uv-fam legend{display:none}
+.uv-fam .gr{display:grid;grid-template-columns:repeat(3,1fr);gap:.5em}
+.uv-fam label,.uv-fam .nw{position:relative;cursor:pointer;display:block}
+.uv-fam input{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
+.uv-fam input:checked{counter-increment:sel}
+.uv-fam .tl{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.45em;height:5.2em;padding:0 .3em;border-radius:1em;text-align:center;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--fg) 12%,transparent);transition:all calc(.3s/var(--k)) cubic-bezier(.25,.1,.25,1)}
+.uv-fam svg{width:1.6em;height:1.6em;color:color-mix(in srgb,var(--fg) 55%,transparent);transition:color calc(.3s/var(--k)) cubic-bezier(.25,.1,.25,1),transform calc(.4s/var(--k)) cubic-bezier(.34,1.56,.64,1)}
+.uv-fam .nm{font-size:.72em;font-weight:600;line-height:1.3;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.uv-fam .nm small{display:block;font-size:.85em;font-weight:500;color:var(--dim)}
+.uv-fam b{position:absolute;inset-inline-end:.45em;top:.45em;width:1em;height:1em;border-radius:50%;background:var(--c1);transform:scale(0);transition:transform calc(.35s/var(--k)) cubic-bezier(.34,1.56,.64,1)}
+.uv-fam b::after{content:"";position:absolute;left:.36em;top:.2em;width:.22em;height:.42em;border:solid #1a1206;border-width:0 .12em .12em 0;transform:rotate(45deg)}
+@media (hover:hover){.uv-fam label:hover .tl,.uv-fam .nw:hover .tl{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--c1) 55%,transparent)}}
+.uv-fam input:checked+.tl{background:var(--c2);box-shadow:inset 0 0 0 2px var(--c1)}
+.uv-fam input:checked+.tl svg{color:var(--c1);transform:scale(1.1)}
+.uv-fam input:checked+.tl b{transform:scale(1)}
+.uv-fam input:focus-visible+.tl,.uv-fam .nw:focus-visible .tl{outline:2px solid var(--c1);outline-offset:3px}
+.uv-fam .nw .tl{border:0;box-shadow:inset 0 0 0 1.5px rgba(217,164,65,.35);background:transparent;color:var(--gold2)}
+.uv-fam .nw .tl svg{color:var(--gold2)}
+.uv-fam .ct{margin:.8em 0 .9em;font-size:.8em;color:var(--dim)}
+.uv-fam .n::before{content:counter(sel);font-weight:700;color:var(--text)}
+.uv-fam .btn{width:100%;flex:none}
+
+/* ---- دکمه‌ی پخش قرصی (uvr01-ply) ---- */
+.uvr01-ply{--c1:#f0cf86;--fg:#f4ead2;--k:1;--uvr01-ink:#d9a441;--uvr01-pap:#1a1206;position:relative;flex:none;display:inline-flex;align-items:center;justify-content:center;line-height:1;white-space:nowrap;user-select:none;gap:.8em;padding:.45em .45em .45em 1.3em;border-radius:999px;color:var(--fg);font-weight:600;font-size:13px;
+  background:rgba(244,234,210,.1);box-shadow:inset 0 0 0 1px rgba(217,164,65,.28);transition:background calc(.25s/var(--k)) cubic-bezier(.25,.1,.25,1),transform calc(.45s/var(--k)) cubic-bezier(.34,1.56,.64,1)}
+.uvr01-ply .k{position:relative;display:grid;place-items:center;width:2.8em;height:2.8em;border-radius:50%;color:var(--uvr01-pap);background:var(--uvr01-ink);transition:scale calc(.45s/var(--k)) cubic-bezier(.34,1.56,.64,1)}
+.uvr01-ply .k>svg{position:absolute;inset:-.28em;width:calc(100% + .56em);height:calc(100% + .56em);rotate:-90deg;overflow:visible}
+.uvr01-ply .pr{opacity:0;fill:none;stroke:var(--c1);stroke-width:2.6;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .5s linear}
+.uvr01-ply .ic{display:flex;width:.95em;height:1.05em;translate:.1em 0;direction:ltr;transition:translate calc(.35s/var(--k)) cubic-bezier(.22,1,.36,1),gap calc(.35s/var(--k)) cubic-bezier(.22,1,.36,1)}
+.uvr01-ply .ic i{flex:1;background:currentColor;transition:clip-path calc(.35s/var(--k)) cubic-bezier(.22,1,.36,1)}
+.uvr01-ply .ic i:first-child{clip-path:polygon(0 0,100% 25%,100% 75%,0 100%)}
+.uvr01-ply .ic i:last-child{margin-left:-.5px;clip-path:polygon(0 25%,100% 50%,100% 50%,0 75%)}
+.uvr01-ply .w{display:grid;justify-items:start}
+.uvr01-ply .t,.uvr01-ply .on{grid-area:1/1;transition:opacity calc(.2s/var(--k)) cubic-bezier(.25,.1,.25,1),translate calc(.45s/var(--k)) cubic-bezier(.22,1,.36,1),visibility calc(.2s/var(--k))}
+.uvr01-ply .on{opacity:0;visibility:hidden;translate:0 .8em}
+@media (hover:hover){.uvr01-ply:hover{background:rgba(244,234,210,.15)}.uvr01-ply:hover .k{scale:1.05}}
+.uvr01-ply:active .k{scale:.92}
+.uvr01-ply[aria-pressed="true"] .ic{translate:0 0;gap:.26em}
+.uvr01-ply[aria-pressed="true"] .ic i{margin:0;clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+.uvr01-ply[aria-pressed="true"] .t{opacity:0;visibility:hidden;translate:0 -.8em}
+.uvr01-ply[aria-pressed="true"] .on{opacity:1;visibility:visible;translate:0 0}
+.uvr01-ply:focus-visible{outline:2px solid var(--c1);outline-offset:3px}
+
+/* ---- کارت‌های اعلان (uv-qbt / uv-qup) ---- */
+.kcd{position:fixed;z-index:79;left:50%;bottom:calc(var(--mini-h) + var(--safe-b) + 24px);width:min(20em,calc(100% - 32px));display:flex;gap:.8em;padding:.85em .9em;border-radius:1.1em;font-size:15px;color:var(--text);
+  background:linear-gradient(180deg,#201a10,#120f09);box-shadow:0 0 0 1px rgba(217,164,65,.3),0 1.2em 2.4em -1em rgba(0,0,0,.9),0 0 28px -12px rgba(217,164,65,.45);
+  transform:translate(-50%,130%) scale(.9);opacity:0;filter:blur(4px);transition:transform .55s cubic-bezier(.22,1,.36,1),opacity .3s,filter .3s;--c1:#d9a441;--c2:#f0cf86;--k:1;--fg:#f4ead2}
+body.no-mini .kcd{bottom:calc(var(--safe-b) + 28px)}
+.kcd.in{transform:translate(-50%,0) scale(1);opacity:1;filter:none}
+.kcd .tx{display:grid;flex:1;min-width:0;gap:.1em}
+.kcd .tx b{font-size:.9em;font-weight:700}
+.kcd small{font-size:.72em;color:var(--dim)}
+.qbt{align-items:center}
+.qbt .bt{position:relative;flex:none;width:2.4em;height:1.25em;margin-right:.15em;border-radius:.35em;box-shadow:inset 0 0 0 .14em color-mix(in srgb,var(--fg) 45%,transparent);direction:ltr}
+.qbt .bt::after{content:"";position:absolute;right:-.28em;top:.35em;width:.16em;height:.55em;border-radius:0 .1em .1em 0;background:color-mix(in srgb,var(--fg) 45%,transparent)}
+.qbt .bt i{position:absolute;left:.24em;top:.24em;bottom:.24em;width:calc(100% - .48em);border-radius:.15em;background:#22c55e;transform-origin:left}
+.qbt.in .bt i{animation:uvqbt calc(1.6s/var(--k)) cubic-bezier(.25,.1,.25,1) calc(.3s/var(--k)) forwards}
+.qbt.in .bt{animation:uvqbtb calc(1s/var(--k)) ease-in-out calc(2s/var(--k)) 3}
+.qbt .sw{position:relative;display:flex;align-items:center;gap:.4em;font-size:.75em;font-weight:650;cursor:pointer;direction:ltr}
+.qbt .sw span{direction:rtl}
+.qbt .sw input{position:absolute;opacity:0;width:1px;height:1px}
+.qbt .sw i{position:relative;width:2.4em;height:1.4em;border-radius:1em;background:color-mix(in srgb,var(--fg) 15%,transparent);transition:background calc(.3s/var(--k)) cubic-bezier(.25,.1,.25,1)}
+.qbt .sw i::after{content:"";position:absolute;left:.15em;top:.15em;width:1.1em;height:1.1em;border-radius:50%;background:#fff;box-shadow:0 .1em .2em rgba(0,0,0,.25);transition:translate calc(.3s/var(--k)) cubic-bezier(.34,1.56,.64,1)}
+.qbt .sw input:checked+i{background:var(--c2)}.qbt .sw input:checked+i::after{translate:1em 0}
+.qbt .sw input:focus-visible+i{outline:2px solid var(--c1);outline-offset:3px}
+.qbt:has(input:checked) .bt i{background:var(--c2)}
+@keyframes uvqbt{0%{transform:scaleX(1);background:#22c55e}60%{background:#f0cf86}100%{transform:scaleX(.12);background:#d6454a}}
+@keyframes uvqbtb{50%{opacity:.35}}
+.qup{align-items:flex-start;gap:.75em}
+.qup .ic{display:grid;place-items:center;flex:none;width:2.4em;height:2.4em;border-radius:.8em;color:var(--c2);background:rgba(217,164,65,.16)}
+.qup .ic svg{width:1.25em;height:1.25em}
+.qup .tx{padding-top:.15em}
+.qup summary{margin-top:.15em;font-size:.78em;font-weight:600;color:var(--c2);cursor:pointer;list-style:none;width:max-content;border-radius:.3em}
+.qup summary::-webkit-details-marker{display:none}
+.qup summary::after{content:"";display:inline-block;width:.4em;height:.4em;margin:0 .4em .15em 0;border:solid currentColor;border-width:0 .12em .12em 0;transform:rotate(45deg);transition:transform calc(.3s/var(--k)) cubic-bezier(.25,.1,.25,1)}
+.qup details[open] summary::after{transform:rotate(-135deg) translate(-.15em,-.1em)}
+.qup ul{margin:.4em 0 0;padding-inline-start:1.1em;font-size:.78em;color:var(--dim);line-height:1.7;animation:uvqupo calc(.35s/var(--k)) cubic-bezier(.25,.1,.25,1)}
+.qup .go{display:grid;place-items:center;flex:none;min-width:5.6em;height:2.3em;padding:0 .9em;border-radius:2em;font-size:.82em;font-weight:800;color:#1a1206;background:linear-gradient(135deg,var(--c2),var(--c1));transition:min-width calc(.4s/var(--k)) cubic-bezier(.22,1,.36,1),padding calc(.4s/var(--k)) cubic-bezier(.22,1,.36,1)}
+.qup .go>span{grid-area:1/1;transition:opacity calc(.2s/var(--k)) cubic-bezier(.25,.1,.25,1)}
+.qup .go .b,.qup .go .c{opacity:0}
+.qup .go .b i{display:block;width:1.1em;height:1.1em;border-radius:50%;border:.16em solid rgba(26,18,6,.3);border-top-color:#1a1206;animation:uvqup calc(.8s/var(--k)) linear infinite}
+.qup .go .c svg{width:1.2em;height:1.2em}
+.qup .go.ld,.qup .go.ok{min-width:2.3em;padding:0}
+.qup .go.ld .a,.qup .go.ok .a,.qup .go.ok .b{opacity:0}.qup .go.ld .b,.qup .go.ok .c{opacity:1}
+.qup .go.ok{background:#16a34a;color:#fff}
+@keyframes uvqup{to{transform:rotate(1turn)}}@keyframes uvqupo{from{opacity:0;transform:translateY(-.3em)}}
+.qup .go:focus-visible,.qup summary:focus-visible{outline:2px solid var(--c1);outline-offset:3px}
+
+/* ---- ردیف‌ها: دکمه‌ی حذف و نمای فشرده ---- */
+.acts .act.del{color:var(--dim)}
+@media (hover:hover){.acts .act.del:hover{color:#ff7a80;background:rgba(214,69,74,.12)}}
+.list.grid .row .act.del{width:32px;height:32px;background:rgba(0,0,0,.5);color:#ffb3b5}
+.list.grid .row .acts{gap:4px}
+.list.compact{gap:4px}
+.list.compact .row{padding:3px 6px 3px 8px;border-radius:14px}
+.list.compact .cv{width:36px;height:36px;border-radius:10px}.list.compact .cv svg{width:16px;height:16px}
+.list.compact .row-main{gap:10px;padding:2px}
+.list.compact .meta{flex-direction:row;align-items:baseline;gap:8px}.list.compact .meta b{font-size:14px}.list.compact .meta small{flex:none;max-width:42%;font-size:11.5px}
+.list.compact .dur{background:none;padding:0 4px}
+.list.compact .act{width:32px;height:32px}
+.row.flash{animation:rflash 1.6s ease-out}
+@keyframes rflash{0%,40%{box-shadow:0 0 0 2px var(--gold),0 0 30px -4px rgba(217,164,65,.9)}100%{box-shadow:none}}
+.sec-h .vt.dangerT:hover{color:#ff7a80;border-color:rgba(214,69,74,.5)}
+@media (prefers-reduced-motion:reduce){.uvr05-vi *,.uvr04-spt *,.uvr04-whl *,.uvr03-row *,.uv-swp *,.uv-fam *,.uvr01-ply *,.hc *,.kcd,.kcd *,.kp-b,#toast,.gtip{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* ---- حالت تمام‌صفحه: بدون اسکرول و ثابت ---- */
+.sheet.pres .sheet-scroll{overflow:hidden;overscroll-behavior:none;touch-action:none}
+.sheet.pres .art{width:min(100%,max(90px,calc(100dvh - 400px)))}
+body.kzm-lock,html.kzm-lock{overflow:hidden}
+
+/* ---- سقف فضا ---- */
+.storage.lim{flex-direction:column;gap:6px;border-radius:18px!important;padding:11px 20px!important;min-width:min(260px,100%);position:relative}
+.storage .sl{font-weight:700;color:var(--gold2);font-size:12.5px}
+.storage .bar{display:block;width:100%;height:6px;border-radius:6px;background:rgba(255,255,255,.08);overflow:hidden}
+.storage .bar i{display:block;height:100%;width:var(--w,0%);border-radius:6px;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .5s cubic-bezier(.22,1,.36,1)}
+.storage .bar.full i{background:linear-gradient(90deg,var(--red),#ff6b78)}
+.storage .note{font-size:11px;color:var(--dim);display:flex;align-items:center;gap:6px}
+.storage .inf{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;font-size:11px;font-weight:800;font-style:normal;color:var(--gold2);box-shadow:inset 0 0 0 1px rgba(217,164,65,.45);transition:background .2s}
+@media (hover:hover){.storage .inf:hover{background:rgba(217,164,65,.16)}}
+.kp-tx{max-width:250px;font-size:13px;line-height:1.9;color:var(--text);direction:rtl}
+.kp-tx b{display:block;margin-bottom:4px;color:var(--gold2)}
+
+/* ---- ذخیره‌شده‌ها (نشانک) ---- */
+#bSave svg{transition:transform .4s cubic-bezier(.34,1.56,.64,1)}
+#bSave[aria-pressed=true]{color:var(--gold2);background:rgba(217,164,65,.18)}
+#bSave[aria-pressed=true] svg{fill:currentColor;animation:bmk .5s cubic-bezier(.34,1.56,.64,1)}
+@keyframes bmk{0%{transform:translateY(0) scale(1)}35%{transform:translateY(-4px) scale(1.2)}100%{transform:none}}
+
+.uvr12-ch.sub{margin-top:-4px}
+.uvr12-ch.sub .c{padding:.5em .9em;font-size:.82em;background:transparent;box-shadow:0 0 0 .5px rgba(217,164,65,.22)}
+.uvr12-ch.sub .c[aria-pressed=true]{color:var(--gold2);background:rgba(217,164,65,.16);box-shadow:0 0 0 1px var(--gold)}
+
+/* ---- صفحه‌ی بخش‌های کتابخانه ---- */
+.libhome{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0 4px}
+.lc{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:16px 14px 14px;border-radius:22px;text-align:start;overflow:hidden;color:var(--text);
+  background:radial-gradient(120% 90% at 100% 0,var(--lc1,rgba(217,164,65,.2)),transparent 65%),linear-gradient(180deg,#1a150d,#0f0c08);
+  box-shadow:inset 0 0 0 1px var(--line2),0 10px 28px -14px #000;animation:fup .55s var(--d,0ms) cubic-bezier(.22,1,.36,1) both;transition:transform .35s cubic-bezier(.34,1.56,.64,1),box-shadow .25s}
+.lc:active{transform:scale(.97)}
+@media (hover:hover){.lc:hover{transform:translateY(-3px);box-shadow:inset 0 0 0 1px var(--gold),0 16px 34px -14px rgba(0,0,0,.9),0 0 30px -14px var(--gold)}}
+.lc:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.lc.wide{grid-column:1/-1;flex-direction:row;align-items:center;gap:14px;padding:16px;--lc1:rgba(179,38,43,.34)}
+.lc.alt{--lc1:rgba(179,38,43,.28)}
+.lc-i{display:grid;place-items:center;flex:none;width:46px;height:46px;border-radius:50%;color:#1a1206;background:linear-gradient(135deg,var(--gold2),var(--gold));box-shadow:0 8px 18px -8px var(--gold)}
+.lc-i svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.lc-t{display:grid;gap:3px;min-width:0;flex:1}
+.lc-t b{font-size:14.5px;font-weight:800;line-height:1.6}
+.lc-t small{font-size:11.5px;color:var(--dim)}
+.lc-tags{display:flex;flex-wrap:wrap;gap:5px}
+.lc-tags i{font-style:normal;font-size:10.5px;padding:2px 8px;border-radius:99px;background:rgba(255,255,255,.06);color:var(--dim)}
+.lc-go{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;color:var(--gold);box-shadow:inset 0 0 0 1px var(--line2);transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+.lc-go svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+@media (hover:hover){.lc:hover .lc-go{transform:translateX(-3px)}}
+.libbar{display:flex;align-items:center;gap:10px;margin:14px 0 2px}
+.libbar h3{font-size:16px;font-weight:800;color:var(--gold2);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.libbar span{font-size:11.5px;font-weight:700;color:var(--gold2);padding:3px 11px;border-radius:99px;background:rgba(217,164,65,.1);border:1px solid var(--line)}
+#panel-main.home .sec-h,#panel-main.home #list-main{display:none}
+.lc.na .lc-t small{color:var(--gold);opacity:.75}
+.lc.na .lc-i{filter:saturate(.5) brightness(.8)}
+.lc-tags i.z{opacity:.4}
+.uvr12-ch .c.e{opacity:.55}
+.uvr12-ch .c.e[aria-pressed=true]{opacity:1}
+
+/* ===== patch15: پلیر کوچک‌تر + زیباسازی کلی ===== */
+:root{--mini-h:60px}
+.mini{width:min(540px,calc(100% - 28px));bottom:calc(10px + var(--safe-b));border-radius:22px;padding:0 8px 0 10px;gap:6px;
+  background:linear-gradient(180deg,rgba(38,31,19,.97),rgba(14,11,7,.98));
+  box-shadow:0 16px 34px -12px rgba(0,0,0,.9),0 0 0 1px rgba(240,207,134,.16),inset 0 1px 0 rgba(255,255,255,.07)}
+.mini::before{display:none}
+.mcv{width:42px;height:42px;border-radius:50%}
+.mcv::after{inset:2px;border-radius:50%}
+.mini-cv{width:36px;height:36px;border-radius:50%}
+.mini-txt b{font-size:13px;font-weight:700}
+.mini-txt small{font-size:11px}
+.mplay{width:40px;height:40px;box-shadow:0 6px 14px -5px rgba(217,164,65,.8),inset 0 1px 0 rgba(255,255,255,.45)}
+.mplay svg{width:18px;height:18px}
+#miniNext{width:34px;height:34px}
+#miniNext svg{width:18px;height:18px}
+.mini-bar{inset-inline:18px;height:2px;border-radius:2px;filter:none}
+
+/* زیباسازی */
+body::before{background:radial-gradient(120% 50% at 50% -8%,rgba(217,164,65,.26),transparent 62%),radial-gradient(80% 40% at 100% 60%,rgba(179,38,43,.12),transparent 70%),radial-gradient(90% 40% at 0% 100%,rgba(217,164,65,.10),transparent 70%)}
+.lc.na .lc-i{filter:none}
+.lc.na .lc-t b{color:var(--text)}
+.lc small{color:#cdbf9f}
+.row{background:linear-gradient(180deg,rgba(40,33,21,.92),rgba(26,21,14,.92))}
+.chip{color:#e8dcc0;background:rgba(40,33,21,.8)}
+.mini-txt small{color:#d9c48f}
+.sec-h h2{color:var(--gold2)}
+.top{border-bottom:1px solid rgba(217,164,65,.14);box-shadow:0 10px 24px -16px rgba(0,0,0,.9)}
+.tabs{border:1px solid rgba(240,207,134,.16);box-shadow:0 10px 26px -14px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.05)}
+.sec-h h2{font-size:15px;letter-spacing:.2px}
+.sec-h::before{width:4px;height:18px;box-shadow:0 0 10px rgba(217,164,65,.45)}
+.chip{border-color:rgba(240,207,134,.14)}
+.row{border-color:rgba(240,207,134,.10);box-shadow:0 8px 20px -14px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.035);transition:transform .2s,border-color .25s,box-shadow .25s}
+@media (hover:hover){.row:hover{border-color:rgba(240,207,134,.28);transform:translateY(-1px)}}
+.lc{border:1px solid rgba(240,207,134,.16);box-shadow:0 14px 30px -18px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.05);transition:transform .25s var(--spring),border-color .25s,box-shadow .25s}
+@media (hover:hover){.lc:hover{transform:translateY(-3px);border-color:rgba(240,207,134,.4);box-shadow:0 20px 34px -16px rgba(0,0,0,.9),0 0 26px -10px rgba(217,164,65,.5)}}
+.lc:active{transform:scale(.975)}
+.lc.na{opacity:1}
+.drop,.privacy{border-radius:22px}
+::selection{background:rgba(217,164,65,.35);color:#fff}
+html{scrollbar-width:thin;scrollbar-color:rgba(217,164,65,.35) transparent}
+.tab{color:#c9bb9a}.tab.on,.tab[aria-selected=true]{color:#fff}.lc-c i,.lc .sb{color:#b9aa88}
+
+/* ===== patch17 ===== */
+.uvr03-row .bd{position:static;right:auto;top:auto;display:block;min-width:0;height:auto;padding:0;border-radius:0;background:none;box-shadow:none;color:inherit;font-size:inherit;font-weight:inherit;transition:none;text-align:start}
+.uvr03-row .bd b{font-size:15px;color:#fff}
+.uvr03-row .tx{margin-top:2px}
+.kp-ok{display:block;width:100%;margin-top:12px;height:42px;border-radius:14px;border:0;font-weight:800;font-size:14px;color:#1a1206;background:linear-gradient(135deg,var(--gold2),var(--gold) 60%,#b9851f);box-shadow:0 8px 18px -8px rgba(217,164,65,.8);transition:transform .2s}
+.kp-ok:active{transform:scale(.97)}
+.uvr04-whl{display:flex;flex-direction:column;align-items:center}
+/* اعلان بالای پلیر تمام‌صفحه تا روی دکمه‌ها نیفتد */
+body:has(.sheet.open) #toast.toast{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 70px);transform:translate(-50%,-130%) scale(.9)}
+body:has(.sheet.open) #toast.toast.show{transform:translate(-50%,0) scale(1)}
+/* ردیف دکمه‌های زیر پلیر: شبکه‌ی مرتب */
+.extra{display:grid;grid-template-columns:repeat(12,1fr);gap:8px;margin:16px 0 4px;width:100%}
+.extra .chipx{grid-column:span 4;height:40px;padding:0 6px;justify-content:center;white-space:nowrap;font-size:13px;min-width:0}
+.extra #bShuffle,.extra #bRepeat{grid-column:span 2}
+.extra #bRate,.extra #bSleep{grid-column:span 4}
+.extra #bSave,.extra #bQueue,.extra #bTheme{grid-column:span 4}
+
+/* patch18: پلیر بدون اسکرول */
+.sheet-scroll{overflow:hidden;overscroll-behavior:none;touch-action:none;justify-content:flex-start}
+.sheet:not(.pres) .art{width:min(100%,max(110px,calc(100dvh - 575px)))}
+@media (min-width:640px){.sheet:not(.pres) .art{width:min(100%,max(110px,calc(100dvh - 575px - 8vh)))}}
+@media (max-height:640px){.sheet:not(.pres) .art{width:110px}.sheet:not(.pres) .extra{gap:6px;margin-top:8px}.sheet:not(.pres) .extra .chipx{height:34px}}
 </style>
 <script>
 /* ===== تنظیمات کاظمیون مدیا =====
@@ -742,16 +1311,30 @@ window.KZM_MEDIA = {
   <nav class="crumbs" aria-label="بخش‌های کاظمیون مدیا"><ol role="tablist" id="crumbs">
     <li role="presentation"><button type="button" class="cr" role="tab" id="tab-main" aria-controls="panel-main" aria-selected="true" aria-label="موسیقی‌های اصلی"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg><span class="lb"><span>موسیقی‌های اصلی</span></span></button></li>
     <li role="presentation"><span class="sep" aria-hidden="true">/</span><button type="button" class="cr" role="tab" id="tab-mine" aria-controls="panel-mine" aria-selected="false" aria-label="موسیقی‌های من"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span class="lb"><span>موسیقی‌های من</span></span></button></li>
+    <li role="presentation"><span class="sep" aria-hidden="true">/</span><button type="button" class="cr" role="tab" id="tab-pl" aria-controls="panel-pl" aria-selected="false" aria-label="لیست‌های پخش"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg><span class="lb"><span>لیست‌های پخش</span></span></button>
   </ol></nav>
+
+  <div class="resume" id="resume" hidden><img id="rsC" alt=""><div class="rs-t"><small id="rsL">ادامه‌ی پخش</small><b id="rsT"></b><span id="rsS"></span></div><button type="button" class="rs-go" id="rsGo" aria-label="پخش"></button><button type="button" class="rs-x" id="rsX" aria-label="بستن"></button></div>
 
   <!-- بخش ۱: موسیقی‌های اصلی -->
   <section id="panel-main" class="panel" role="tabpanel" aria-labelledby="tab-main">
+    <div class="hero" id="hero" hidden>
+      <img class="hero-bg" id="heroBg" alt="" aria-hidden="true">
+      <div class="hero-in">
+        <img class="hero-cv" id="heroCv" alt="">
+        <div class="hero-tx"><small>کتابخانه‌ی کاظمیون</small><b id="heroT">—</b><span id="heroS"></span></div>
+        <button type="button" class="uvr01-ply kc" id="heroGo" aria-pressed="false" aria-label="پخش"><span class="k" aria-hidden="true"><svg viewBox="0 0 44 44"><circle class="pr" cx="22" cy="22" r="20.5" pathLength="1"/></svg><span class="ic"><i></i><i></i></span></span><span class="w"><span class="t">پخش</span><span class="on">مکث</span></span></button>
+      </div>
+    </div>
     <label class="search">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
       <input type="search" id="q-main" placeholder="جستجو در موسیقی‌های اصلی…" autocomplete="off" enterkeyhint="search">
     </label>
-    <div class="chips" id="chips" role="group" aria-label="دسته‌بندی"></div>
-    <div class="sec-h"><h2>کتابخانه‌ی کاظمیون</h2><i></i><span id="cnt-main">۰</span></div>
+    <div class="libhome" id="libHome" hidden></div>
+    <div class="libbar" id="libBar" hidden><button type="button" class="pl-bk" id="libBk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>کتابخانه</button><h3 id="libT"></h3><span id="libC"></span></div>
+    <div class="uvr12-ch kc" id="chipsW" hidden><button class="ar l" type="button" aria-label="قبلی" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="sc" id="chips" role="group" aria-label="دسته‌بندی"></div><button class="ar r" type="button" aria-label="بعدی"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+<div class="uvr12-ch kc sub" id="subW" hidden><button class="ar l" type="button" aria-label="قبلی" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="sc" id="subChips" role="group" aria-label="دسته‌بندی"></div><button class="ar r" type="button" aria-label="بعدی"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+    <div class="sec-h"><h2>کتابخانه‌ی کاظمیون</h2><i></i><span class="vtools"><button type="button" class="vt" id="favT-main" aria-pressed="false" aria-label="فقط علاقه‌مندی‌ها"></button><span id="viewT-main"></span></span><span id="cnt-main">۰</span></div>
     <ul class="list" id="list-main"></ul>
   </section>
 
@@ -770,21 +1353,44 @@ window.KZM_MEDIA = {
       <span class="drop-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5"/><path d="M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15"/></svg></span>
       <b class="drop-t">فایل‌های صوتی را اینجا بکشید</b>
       <span class="drop-s">یا <u>از دستگاه خود انتخاب کنید</u></span>
-      <span class="drop-h">MP3 ، M4A ، AAC ، OGG ، WAV ، FLAC</span>
+      <span class="drop-h">فقط فرمت MP3</span>
     </div>
     <ul class="ups" id="ups" aria-live="polite"></ul>
-    <input type="file" id="file" accept="audio/*,.mp3,.m4a,.aac,.ogg,.oga,.opus,.wav,.flac,.weba" multiple hidden>
+    <input type="file" id="file" accept=".mp3,audio/mpeg" multiple hidden>
 
     <label class="search" id="search-mine">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
       <input type="search" id="q-mine" placeholder="جستجو در موسیقی‌های من…" autocomplete="off" enterkeyhint="search">
     </label>
-    <div class="sec-h"><h2>آهنگ‌های شما</h2><i></i><span id="cnt-mine">۰</span></div>
+    <div class="sec-h"><h2>آهنگ‌های شما</h2><i></i><span class="vtools"><button type="button" class="vt dangerT" id="delAll-mine" aria-label="حذف همه‌ی موسیقی‌های من" hidden></button><button type="button" class="vt" id="favT-mine" aria-pressed="false" aria-label="فقط علاقه‌مندی‌ها"></button><span id="viewT-mine"></span></span><span id="cnt-mine">۰</span></div>
     <ul class="list" id="list-mine"></ul>
     <p class="storage" id="storage"></p>
   </section>
 
-<footer class="foot"><span>کاظمیون مدیا · هیئت کاظمیون خرم‌آباد</span></footer>
+  <!-- بخش ۳: لیست‌های پخش -->
+  <section id="panel-pl" class="panel" role="tabpanel" aria-labelledby="tab-pl" hidden>
+    <div id="plHome">
+      <div class="sec-h"><h2>لیست‌های پخش من</h2><i></i><span id="cnt-plh">۰</span></div>
+      <ul class="pl-grid" id="plGrid"></ul>
+      <button type="button" class="pl-new" id="plNew"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>لیست پخش جدید</button>
+    </div>
+    <div id="plView" hidden>
+      <div class="pl-head">
+        <button type="button" class="pl-bk" id="plBk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>لیست‌ها</button>
+        <h2 id="plName"></h2>
+        <div class="pl-acts">
+          <button type="button" class="chip" id="plPlay">پخش همه</button>
+          <button type="button" class="chip" id="plShuf">تصادفی</button>
+          <button type="button" class="chip" id="plRen">تغییر نام</button>
+          <button type="button" class="chip" id="plDel">حذف لیست</button>
+        </div>
+      </div>
+      <div class="sec-h"><h2>آهنگ‌ها</h2><i></i><span class="vtools"><span id="viewT-pl"></span></span><span id="cnt-pl">۰</span></div>
+      <ul class="list" id="list-pl"></ul>
+    </div>
+  </section>
+
+  <footer class="foot"><span>کاظمیون مدیا · هیئت کاظمیون خرم‌آباد</span></footer>
 
 </main>
 
@@ -805,6 +1411,7 @@ window.KZM_MEDIA = {
   <div class="sheet-body">
     <div class="stage-bg" aria-hidden="true"><div class="blobs"><i></i><i></i><i></i></div><div class="tint"></div><div class="grain"></div></div>
     <div class="sheet-scroll">
+      <button type="button" class="ib sheet-close sheet-pres" id="presBtn" aria-label="حالت نمایش (تمام‌صفحه)" aria-pressed="false"></button>
       <div class="tipw"><button type="button" class="ib sheet-close" id="sheetClose" aria-label="بستن پخش‌کننده"></button><span class="tip" id="closeTip" role="tooltip">بستن پخش‌کننده</span></div>
       <div class="lg-glass lg-text card" id="card">
         <div class="art" id="art" aria-hidden="true"><span class="spin"></span><img class="cov" alt="" decoding="async" draggable="false"><svg class="note" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div>
@@ -813,7 +1420,8 @@ window.KZM_MEDIA = {
           <div class="np"><h2 id="npTitle">—</h2><p id="npArtist"></p></div>
           <div class="bars" id="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
         </div>
-        <div class="seekw">
+        <div class="seekw wave">
+          <div class="wv" id="wv" aria-hidden="true"><canvas id="wvA"></canvas><canvas id="wvB"></canvas></div>
           <input type="range" class="lgr" id="seek" min="0" max="1000" value="0" step="1" aria-label="موقعیت پخش">
           <div class="times"><span id="tCur">۰:۰۰</span><span id="tDur">۰:۰۰</span></div>
         </div>
@@ -836,8 +1444,14 @@ window.KZM_MEDIA = {
         <button type="button" class="chipx" id="bRepeat" aria-label="تکرار" aria-pressed="false"></button>
         <button type="button" class="chipx" id="bRate" aria-label="سرعت پخش">سرعت <b id="rateV">۱×</b></button>
         <button type="button" class="chipx" id="bSleep" aria-label="زمان‌سنج خاموشی"><svg viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg><b id="sleepV">خاموشی</b></button>
+        <button type="button" class="chipx" id="bSave" aria-pressed="false" aria-label="ذخیره در لیست ذخیره‌شده‌ها"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h12a1 1 0 0 1 1 1V21l-7-4.5L5 21V4.5a1 1 0 0 1 1-1z"/></svg><span>ذخیره</span></button>
+        <button type="button" class="chipx" id="bQueue" aria-label="صف پخش">صف <b id="qN">۰</b></button>
         <button type="button" class="chipx" id="bTheme" aria-label="تغییر ظاهر پلیر">ظاهر <b id="themeV">شیشه‌ای</b></button>
       </div>
+    </div>
+    <div class="qp" id="qp" aria-hidden="true" inert>
+      <div class="qp-h"><button type="button" class="ib qp-bk" id="qpBk" aria-label="بازگشت"></button><b>صف پخش</b><button type="button" class="chipx" id="qpClr">پاک کردن صف</button></div>
+      <div class="qp-b" id="qpBody"></div>
     </div>
   </div>
 </div>
@@ -856,7 +1470,17 @@ window.KZM_MEDIA = {
   </form>
 </div>
 
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="mn" id="mn" hidden>
+  <div class="mn-bg" data-mnx></div>
+  <div class="mn-box" role="dialog" aria-modal="true" aria-labelledby="mnT">
+    <div class="mn-h"><button type="button" class="mn-bk" id="mnBk" hidden aria-label="بازگشت"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><b id="mnT"></b></div>
+    <ul class="mn-ls" id="mnLs"></ul>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"><span class="ic" aria-hidden="true"></span><span class="tx"><b></b><small hidden></small></span><button type="button" class="ta" hidden></button></div>
+<div class="kcd" id="kcd" hidden></div>
+<div class="kpop" id="kpop" hidden><div class="kp-bg"></div><div class="kp-b"></div></div>
 <audio id="audio" preload="metadata"></audio>
 
 <script>
@@ -894,6 +1518,10 @@ var I = {
   repeat1:'<svg viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/><path d="M11 10l1.5-1v6"/></svg>',
   down:'<svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg>',
   edit:'<svg viewBox="0 0 24 24"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>',
+  heart:'<svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.2-9.4C1.6 7.700 3.700 4.500 7 4.500c2 0 3.400 1 5 3 1.600-2 3-3 5-3 3.300 0 5.400 3.200 4.200 6.600C19.500 15.900 12 20.500 12 20.500z"/></svg>',
+  grid:'<svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>',
+  list:'<svg viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>',
+  more:'<svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>',
   trash:'<svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>'
 };
 function icon(name){ return I[name]; }
@@ -901,28 +1529,24 @@ function icon(name){ return I[name]; }
 /* ---------- وضعیت ---------- */
 var audio = $('#audio');
 var S = {
-  tab:'main', cat:'all', q:{ main:'', mine:'' }, mine:[], queue:[], idx:-1, ctx:null,
-  shuffle:false, repeat:0, rate:1, url:null, hist:[], sleepMin:0, sleepT:0, seeking:false, dbOk:true, vol:1, pt:'glass'
+  tab:'main', cat:'all', sub:'all', q:{ main:'', mine:'' }, mine:[], queue:[], idx:-1, ctx:null,
+  shuffle:false, repeat:0, rate:1, url:null, hist:[], sleepMin:0, sleepT:0, seeking:false, dbOk:true, vol:1, pt:'glass', view:'list', favOnly:{ main:false, mine:false }, up:[], plOpen:null, lim:{ main:50, mine:50, pl:50 }, seekOnce:0
 };
 var MAIN = (CFG.tracks || []).map(function(t){ var o = {}; for(var k in t) o[k] = t[k]; o.kind = 'main'; return o; });
 var RATES = [0.75, 1, 1.25, 1.5, 2];
-var SLEEPS = [0, 15, 30, 60];
+var SLEEPS = [0, 5, 10, 15, 30, 45, 60, 120];
 
 (function loadPrefs(){
   try{
     var p = JSON.parse(lsGet('kzm-media-prefs') || '{}');
     S.shuffle = !!p.shuffle; S.repeat = [0, 1, 2].indexOf(p.repeat) > -1 ? p.repeat : 0;
-    S.rate = RATES.indexOf(p.rate) > -1 ? p.rate : 1; S.pt = p.pt === 'soft' ? 'soft' : 'glass'; S.vol = typeof p.vol === 'number' ? Math.max(0, Math.min(1, p.vol)) : 1; if(p.tab === 'mine') S.tab = 'mine';
+    S.rate = RATES.indexOf(p.rate) > -1 ? p.rate : 1; S.pt = p.pt === 'soft' ? 'soft' : 'glass'; S.vol = typeof p.vol === 'number' ? Math.max(0, Math.min(1, p.vol)) : 1; if(p.tab === 'mine') S.tab = 'mine'; if(p.view === 'grid' || p.view === 'compact') S.view = p.view;
   }catch(e){}
 })();
-function savePrefs(){ lsSet('kzm-media-prefs', JSON.stringify({ shuffle:S.shuffle, repeat:S.repeat, rate:S.rate, vol:S.vol, pt:S.pt, tab:S.tab })); }
+function savePrefs(){ lsSet('kzm-media-prefs', JSON.stringify({ shuffle:S.shuffle, repeat:S.repeat, rate:S.rate, vol:S.vol, pt:S.pt, tab:S.tab, view:S.view })); }
 
 /* ---------- پیام ---------- */
 var toastEl = $('#toast'), toastT = 0;
-function toast(msg){
-  toastEl.textContent = msg; toastEl.classList.add('show');
-  clearTimeout(toastT); toastT = setTimeout(function(){ toastEl.classList.remove('show'); }, 2600);
-}
 
 /* ---------- ذخیره‌سازی خصوصی (IndexedDB) ---------- */
 var dbP = null;
@@ -952,59 +1576,139 @@ function tx(mode, fn){
 /* ---------- جستجو و فهرست‌ها ---------- */
 function match(t, q){ q = norm(q).trim(); return !q || norm(t.title).indexOf(q) > -1 || norm(t.artist).indexOf(q) > -1; }
 function visible(ctx){
-  if(ctx === 'main') return MAIN.filter(function(t){ return (S.cat === 'all' || t.cat === S.cat) && match(t, S.q.main); });
-  return S.mine.filter(function(t){ return match(t, S.q.mine); });
+  if(ctx === 'pl') return plTracks(plById(S.plOpen));
+  var fo = S.favOnly[ctx];
+  if(ctx === 'main') return MAIN.filter(function(t){ return (S.cat === 'all' || t.cat === S.cat) && (S.sub === 'all' || t.sub === S.sub) && match(t, S.q.main) && (!fo || isFav(t)); });
+  return S.mine.filter(function(t){ return match(t, S.q.mine) && (!fo || isFav(t)); });
 }
 function cur(){ return S.queue[S.idx] || null; }
+function subT(t){ return t.artist || (t.cat ? t.cat + (t.sub ? ' · ' + t.sub : '') : ''); }
 function keyOf(t){ return t ? t.kind + ':' + t.id : ''; }
 
-function renderChips(){
-  var box = $('#chips'), cats = [];
-  MAIN.forEach(function(t){ if(t.cat && cats.indexOf(t.cat) < 0) cats.push(t.cat); });
-  box.textContent = '';
-  if(cats.length < 2){ box.hidden = true; return; }
-  box.hidden = false;
-  ['all'].concat(cats).forEach(function(c){
-    var b = h('button', 'chip', c === 'all' ? 'همه' : c); b.type = 'button';
-    b.setAttribute('aria-pressed', String(S.cat === c));
-    b.onclick = function(){ S.cat = c; renderChips(); renderList('main'); };
-    box.appendChild(b);
-  });
-}
 
+var CHUNK = 50;
+function makeRow(ctx, t, c, playing){
+  var li = h('li', 'row'), on = c && keyOf(c) === keyOf(t); li.dataset.k = keyOf(t);
+  if(on){ li.classList.add('playing'); if(!playing) li.classList.add('paused'); }
+  var main = h('button', 'row-main'); main.type = 'button';
+  main.setAttribute('aria-label', 'پخش ' + t.title);
+  var cv = h('span', 'cv'); cv.innerHTML = icon('play') + '<span class="eq"><i></i><i></i><i></i></span>'; lazyCover(li, cv, t);
+  var meta = h('span', 'meta'); meta.appendChild(h('b', '', t.title)); meta.appendChild(h('small', '', subT(t)));
+  main.appendChild(cv); main.appendChild(meta);
+  main.onclick = function(){ playFrom(ctx, t); };
+  li.appendChild(main);
+  li.appendChild(h('span', 'dur', t.dur ? fmt(t.dur) : ''));
+  var fb = h('button', 'act fav'); fb.type = 'button'; fb.innerHTML = icon('heart'); fb.setAttribute('aria-pressed', String(isFav(t))); fb.setAttribute('aria-label', 'علاقه‌مندی');
+  fb.onclick = function(){ var f = toggleFav(t); fb.setAttribute('aria-pressed', String(f)); fb.classList.remove('pop'); void fb.offsetWidth; if(f) fb.classList.add('pop'); if(S.favOnly[ctx] && !f) setTimeout(function(){ renderList(ctx); }, 260); };
+  li.appendChild(fb);
+  var acts = h('span', 'acts'), mb = h('button', 'act more'); mb.type = 'button'; mb.innerHTML = icon('more'); mb.setAttribute('aria-label', 'گزینه‌های بیشتر'); mb.setAttribute('aria-haspopup', 'dialog');
+  mb.onclick = function(){ openRowMenu(ctx, t, mb); };
+  if(t.kind === 'mine'){ var db_ = h('button', 'act del'); db_.type = 'button'; db_.innerHTML = icon('trash'); db_.setAttribute('aria-label', 'حذف از دستگاه'); db_.onclick = function(){ removeTrack(t); }; acts.appendChild(db_); }
+  acts.appendChild(mb); li.appendChild(acts);
+  return li;
+}
 function renderList(ctx){
   var ul = $('#list-' + ctx), items = visible(ctx), c = cur(), playing = !audio.paused;
-  ul.textContent = '';
-  var sig = items.map(keyOf).join('|'); if(ul._sig !== sig){ ul._sig = sig; ul.classList.add('fresh'); clearTimeout(ul._ft); ul._ft = setTimeout(function(){ ul.classList.remove('fresh'); }, 900); }
+  ul.textContent = ''; ul.classList.toggle('grid', S.view === 'grid'); ul.classList.toggle('compact', S.view === 'compact'); paintTools();
+  var sig = items.map(keyOf).join('|'); if(ul._sig !== sig){ ul._sig = sig; S.lim[ctx] = CHUNK; ul.classList.add('fresh'); clearTimeout(ul._ft); ul._ft = setTimeout(function(){ ul.classList.remove('fresh'); }, 900); }
   var ce = $('#cnt-' + ctx); if(ce) ce.textContent = fa(items.length);
+  if(ctx === 'main'){ updateHero(); if(libMode(items)) return; }
   if(!items.length){
     var msg;
-    if(ctx === 'main') msg = MAIN.length ? 'موردی پیدا نشد.' : S.listState === 'loading' ? 'در حال بارگذاری فهرست…' : S.listState === 'fail' ? 'فهرست بارگذاری نشد؛ اینترنت را بررسی کنید و صفحه را دوباره باز کنید.' : 'هنوز موسیقی‌ای اضافه نشده است.';
+    if(ctx === 'pl') msg = 'این لیست هنوز موسیقی‌ای ندارد. روی ⋯ کنار هر موسیقی بزنید و «افزودن به لیست پخش» را انتخاب کنید.';
+    else if(S.favOnly[ctx] && !S['q'][ctx] && (ctx === 'main' ? MAIN.length : S.mine.length)) msg = 'هنوز علاقه‌مندی‌ای انتخاب نکرده‌اید. روی قلب کنار هر موسیقی بزنید.';
+    else if(ctx === 'main' && S.cat !== 'all' && !S.q.main && !S.favOnly.main && S.listState === 'ok') msg = 'فعلاً موجود نیست.';
+    else if(ctx === 'main') msg = MAIN.length ? 'موردی پیدا نشد.' : S.listState === 'loading' ? 'در حال بارگذاری فهرست…' : S.listState === 'fail' ? 'فهرست بارگذاری نشد؛ اینترنت را بررسی کنید و صفحه را دوباره باز کنید.' : 'هنوز موسیقی‌ای اضافه نشده است.';
     else msg = !S.dbOk ? 'ذخیره‌سازی در این مرورگر در دسترس نیست (شاید در حالت ناشناس هستید).'
-      : S.mine.length ? 'موردی پیدا نشد.' : 'هنوز چیزی اضافه نکرده‌اید. فایل صوتی را در کادر بالا بکشید یا انتخاب کنید.';
+      : S.mine.length ? 'موردی پیدا نشد.' : 'هنوز چیزی اضافه نکرده‌اید. فایل MP3 را در کادر بالا بکشید یا انتخاب کنید.';
     ul.appendChild(h('li', 'empty', msg)); return;
   }
-  items.forEach(function(t){
-    var li = h('li', 'row'), on = c && keyOf(c) === keyOf(t);
-    if(on){ li.classList.add('playing'); if(!playing) li.classList.add('paused'); }
-    var main = h('button', 'row-main'); main.type = 'button';
-    main.setAttribute('aria-label', 'پخش ' + t.title);
-    var cv = h('span', 'cv'); cv.innerHTML = icon('play') + '<span class="eq"><i></i><i></i><i></i></span>';
-    var meta = h('span', 'meta'); meta.appendChild(h('b', '', t.title)); meta.appendChild(h('small', '', t.artist || (t.cat || '')));
-    main.appendChild(cv); main.appendChild(meta);
-    main.onclick = function(){ playFrom(ctx, t); };
-    li.appendChild(main);
-    li.appendChild(h('span', 'dur', t.dur ? fmt(t.dur) : ''));
-    if(ctx === 'mine'){
-      var acts = h('span', 'acts');
-      var e = h('button', 'act'); e.type = 'button'; e.innerHTML = icon('edit'); e.setAttribute('aria-label', 'ویرایش نام'); e.onclick = function(){ editTrack(t); };
-      var d = h('button', 'act del'); d.type = 'button'; d.innerHTML = icon('trash'); d.setAttribute('aria-label', 'حذف'); d.onclick = function(){ removeTrack(t); };
-      acts.appendChild(e); acts.appendChild(d); li.appendChild(acts);
-    }
-    ul.appendChild(li);
+  var lim = S.lim[ctx] || CHUNK, frag = document.createDocumentFragment();
+  items.slice(0, lim).forEach(function(t){ frag.appendChild(makeRow(ctx, t, c, playing)); });
+  if(items.length > lim){
+    var mo = h('li', 'more'), bt = h('button', '', 'نمایش ' + fa(Math.min(CHUNK, items.length - lim)) + ' مورد بعدی (' + fa(items.length - lim) + ' مورد مانده)'); bt.type = 'button';
+    var go = function(){ S.lim[ctx] = lim + CHUNK; renderList(ctx); };
+    bt.onclick = go; mo.appendChild(bt); frag.appendChild(mo);
+    if(moIO){ mo._go = go; moIO.observe(mo); }
+  }
+  ul.appendChild(frag);
+}
+var moIO = ('IntersectionObserver' in window) ? new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ moIO.unobserve(e.target); e.target._go && e.target._go(); } }); }, { rootMargin:'600px' }) : null;
+function markPlaying(){
+  var c = cur(), k = c ? keyOf(c) : '', pl = !audio.paused;
+  [].forEach.call(document.querySelectorAll('.row[data-k]'), function(r){ var on = r.dataset.k === k; if(r.classList.contains('playing') !== on) r.classList.toggle('playing', on); r.classList.toggle('paused', on && !pl); });
+}
+function renderAll(){ renderList('main'); renderList('mine'); if(S.plOpen) renderList('pl'); updateHero(); }
+
+/* ---------- علاقه‌مندی، کاور لیست، رنگ، بنر ---------- */
+var FAV = {};
+try{ (JSON.parse(lsGet('kzm-media-fav') || '[]') || []).forEach(function(k){ FAV[k] = 1; }); }catch(e){}
+function isFav(t){ return !!FAV[keyOf(t)]; }
+function toggleFav(t){ var k = keyOf(t), on = !FAV[k]; if(on) FAV[k] = 1; else delete FAV[k]; lsSet('kzm-media-fav', JSON.stringify(Object.keys(FAV))); return on; }
+/* صف دانلود کاور (۲ کار هم‌زمان) و بارگذاری تنبل هنگام دیده‌شدن */
+var covQ = [], covBusy = 0;
+function covPump(){
+  while(covBusy < 2 && covQ.length){
+    var j = covQ.shift(); covBusy++;
+    j().then(function(){ covBusy--; covPump(); }, function(){ covBusy--; covPump(); });
+  }
+}
+var covIO = ('IntersectionObserver' in window) ? new IntersectionObserver(function(es){
+  es.forEach(function(e){ if(e.isIntersecting){ covIO.unobserve(e.target); e.target._go && e.target._go(); } });
+}, { rootMargin:'200px' }) : null;
+function applyRowCover(cv, u){
+  if(!u) return;
+  var im = cv.querySelector('.im') || cv.insertBefore(h('img', 'im'), cv.firstChild);
+  im.alt = ''; im.decoding = 'async'; im.onerror = function(){ cv.classList.remove('has-img'); };
+  im.src = u; cv.classList.add('has-img');
+}
+function lazyCover(li, cv, t){
+  var k = keyOf(t);
+  if(COV[k]){ applyRowCover(cv, COV[k]); return; }
+  if(COV[k] === '' ) return;
+  li._go = function(){ if(navigator.connection && navigator.connection.saveData) return; covQ.push(function(){ if(!li.isConnected) return Promise.resolve(); return coverUrl(t).then(function(u){ if(u) applyRowCover(cv, u); updateHero(); }); }); covPump(); };
+  if(covIO) covIO.observe(li); else li._go();
+}
+/* رنگ غالبِ کاور */
+var COL = {};
+function domColor(u){
+  return new Promise(function(res){
+    var im = new Image(); im.onload = function(){
+      try{
+        var c = document.createElement('canvas'); c.width = c.height = 24; var x = c.getContext('2d', { willReadFrequently:true });
+        x.drawImage(im, 0, 0, 24, 24); var d = x.getImageData(0, 0, 24, 24).data, r = 0, g = 0, b = 0, w = 0;
+        for(var i = 0; i < d.length; i += 4){
+          var R = d[i], G = d[i + 1], B = d[i + 2], mx = Math.max(R, G, B), mn = Math.min(R, G, B), sat = mx ? (mx - mn) / mx : 0, lum = (R + G + B) / 3;
+          var wt = sat * sat * (lum > 28 && lum < 235 ? 1 : .1) + .001; r += R * wt; g += G * wt; b += B * wt; w += wt;
+        }
+        r /= w; g /= w; b /= w; var mx2 = Math.max(r, g, b);
+        if(mx2 < 140){ var f = 140 / Math.max(mx2, 1); r = Math.min(255, r * f); g = Math.min(255, g * f); b = Math.min(255, b * f); }
+        res([Math.round(r), Math.round(g), Math.round(b)]);
+      }catch(e){ res(null); }
+    }; im.onerror = function(){ res(null); }; im.src = u;
   });
 }
-function renderAll(){ renderList('main'); renderList('mine'); }
+function rgb(c, k){ return 'rgb(' + c.map(function(v){ return Math.round(Math.max(0, Math.min(255, v * k))); }).join(',') + ')'; }
+function paintColor(t){
+  var k = keyOf(t), sh = $('#sheet');
+  function put(c){ if(!c || keyOf(cur()) !== k) return; sh.style.setProperty('--c0', rgb(c, 1)); sh.style.setProperty('--c1', rgb(c, .55)); sh.style.setProperty('--c2', rgb(c.map(function(v){ return v + (255 - v) * .35; }), 1)); wvQ(); }
+  if(COL[k] !== undefined){ put(COL[k]); return; }
+  var u = COV[k]; if(!u) return;
+  domColor(u).then(function(c){ COL[k] = c; put(c); });
+}
+/* بنر */
+var heroT = null;
+function heroTrack(){ return MAIN.length ? MAIN[MAIN.length - 1] : null; }
+function updateHero(){
+  var hr = $('#hero'), t = heroTrack();
+  if(!t){ hr.hidden = true; return; }
+  hr.hidden = false;
+  heroT = keyOf(t); $('#heroT').textContent = t.title; $('#heroS').textContent = (subT(t)) + (MAIN.length > 1 ? ' · ' + fa(MAIN.length) + ' اثر در کتابخانه' : '');
+  var u = COV[keyOf(t)];
+  if(u){ $('#heroCv').src = u; $('#heroBg').src = u; hr.classList.add('has-img'); }
+  else { $('#heroCv').src = DEF_COVER; if(heroT && COV[keyOf(t)] === undefined){ coverUrl(t).then(function(u2){ if(u2) updateHero(); }); } }
+}
+
 
 /* ---------- پخش ---------- */
 function playFrom(ctx, t){
@@ -1021,7 +1725,8 @@ function load(i, auto){
   audio.src = t.blob ? (S.url = URL.createObjectURL(t.blob)) : t.src;
   audio.defaultPlaybackRate = S.rate; audio.playbackRate = S.rate;
   document.body.classList.remove('no-mini'); $('#mini').hidden = false;
-  updateNow(); setSession(t); renderAll();
+  updateNow(); setSession(t); markPlaying(); paintQN();
+  if(S.seekOnce){ var at = S.seekOnce; S.seekOnce = 0; var f = function(){ audio.removeEventListener('loadedmetadata', f); try{ seekTo(at); }catch(e){} }; audio.addEventListener('loadedmetadata', f); }
   if(auto){ var p = audio.play(); if(p && p.catch) p.catch(function(e){ if(!e || e.name !== 'AbortError') toast('این فایل پخش نشد'); }); }
 }
 function toggle(){
@@ -1031,6 +1736,7 @@ function toggle(){
 function step(dir, fromEnd){
   var n = S.queue.length; if(!n){ toggle(); return; }
   var i;
+  if(dir > 0 && S.up.length){ var ut = S.up.shift(); S.hist.push(S.idx); S.queue.splice(S.idx + 1, 0, ut); load(S.idx + 1, true); return; }
   if(dir > 0){
     if(S.shuffle && n > 1){
       S.hist.push(S.idx);
@@ -1056,8 +1762,8 @@ var miniPlay = $('#miniPlay'), bPlay = $('#bPlay');
 function setBtn(el, name){ el.innerHTML = icon(name); }
 function updateNow(){
   var t = cur(); if(!t) return;
-  $('#miniTitle').textContent = t.title; $('#miniArtist').textContent = t.artist || t.cat || '';
-  $('#npTitle').textContent = t.title; $('#npArtist').textContent = t.artist || t.cat || '';
+  $('#miniTitle').textContent = t.title; $('#miniArtist').textContent = subT(t);
+  $('#npTitle').textContent = t.title; $('#npArtist').textContent = subT(t);
   paintCover(t); paintCoverImg(t); updatePlayState(); updateTime();
 }
 function resetNow(){
@@ -1072,6 +1778,7 @@ function paintCover(t){
   for(var i = 0; i < q.length; i++) k = (k * 31 + q.charCodeAt(i)) >>> 0;
   var c = PAL3[k % PAL3.length];
   sh.style.setProperty('--c0', c[0]); sh.style.setProperty('--c1', c[1]); sh.style.setProperty('--c2', c[2]);
+  wvKey = q; wvQ();
 }
 function updatePlayState(){
   var pl = !audio.paused;
@@ -1080,7 +1787,7 @@ function updatePlayState(){
   $('#art').classList.toggle('on', pl); $('#bars').classList.toggle('on', pl); $('#mini').classList.toggle('playing', pl); $('#sheet').classList.toggle('is-playing', pl);
   $('#npLbl').textContent = pl ? 'در حال پخش' : (cur() ? 'متوقف' : 'آماده‌ی پخش');
   if('mediaSession' in navigator) try{ navigator.mediaSession.playbackState = pl ? 'playing' : 'paused'; }catch(e){}
-  var c = cur();
+  var c = cur(); if(pl) hideCard();
   [].forEach.call(document.querySelectorAll('.row.playing'), function(r){ r.classList.toggle('paused', !pl); });
   return c;
 }
@@ -1116,14 +1823,15 @@ function showCover(u){
 }
 function paintCoverImg(t){
   var tok = ++covTok, k = keyOf(t);
-  if(COV[k] !== undefined){ showCover(COV[k]); return; }
+  if(COV[k] !== undefined){ showCover(COV[k]); paintColor(t); return; }
   showCover('');
-  coverUrl(t).then(function(u){ if(tok !== covTok || keyOf(cur()) !== k) return; showCover(u); if(u) setSession(t); });
+  coverUrl(t).then(function(u){ if(tok !== covTok || keyOf(cur()) !== k) return; showCover(u); if(u){ setSession(t); paintColor(t); } });
 }
 var seek = $('#seek');
-function setP(el, p){ el.style.setProperty('--p', p.toFixed(2) + '%'); }
+function setP(el, p){ el.style.setProperty('--p', p.toFixed(2) + '%'); if(el.id === 'seek') $('#wv').style.setProperty('--p', p.toFixed(2) + '%'); }
 function updateTime(){
   var d = audio.duration, t = audio.currentTime, c = cur();
+  if(c && !audio.paused && t > 5 && Date.now() - lastSave > 4000) saveLast();
   var dur = isFinite(d) && d > 0 ? d : (c && c.dur) || 0;
   var p = dur ? Math.min(100, t / dur * 100) : 0;
   setP($('#miniBar'), p);
@@ -1195,7 +1903,7 @@ function setSession(t){
     var cu = COV[keyOf(t)], src = cu || $('.mini-cv').src;
     navigator.mediaSession.metadata = new MediaMetadata({
       title: t.title, artist: t.artist || 'کاظمیون مدیا', album: 'کاظمیون مدیا',
-      artwork: [{ src: src, sizes:'512x512' }]
+      artwork: [96, 128, 192, 256, 384, 512].map(function(z){ return { src: src, sizes: z + 'x' + z }; })
     });
   }catch(e){}
 }
@@ -1205,6 +1913,7 @@ if('mediaSession' in navigator){
   ms('previoustrack', function(){ step(-1); }); ms('nexttrack', function(){ step(1); });
   ms('seekbackward', function(){ seekBy(-10); });
   ms('seekforward', function(){ seekBy(10); });
+  ms('stop', function(){ audio.pause(); try{ seekTo(0); }catch(e){} });
   ms('seekto', function(e){ if(e && e.seekTime != null) seekTo(e.seekTime); });
 }
 
@@ -1215,13 +1924,10 @@ miniPlay.onclick = toggle; bPlay.onclick = toggle;
 $('#miniNext').onclick = function(){ step(1); }; $('#bNext').onclick = function(){ step(1); }; $('#bPrev').onclick = function(){ step(-1); };
 $('#bShuffle').onclick = function(){ S.shuffle = !S.shuffle; paintModes(); savePrefs(); toast(S.shuffle ? 'پخش تصادفی روشن شد' : 'پخش تصادفی خاموش شد'); };
 $('#bRepeat').onclick = function(){ S.repeat = (S.repeat + 1) % 3; paintModes(); savePrefs(); toast(['تکرار خاموش', 'تکرار همه‌ی فهرست', 'تکرار همین آهنگ'][S.repeat]); };
-$('#bRate').onclick = function(){ S.rate = RATES[(RATES.indexOf(S.rate) + 1) % RATES.length]; applyRate(); savePrefs(); };
-$('#bSleep').onclick = function(){ setSleep(SLEEPS[(SLEEPS.indexOf(S.sleepMin) + 1) % SLEEPS.length]); };
 function applyPT(){
   $('#sheet').setAttribute('data-pt', S.pt);
   $('#themeV').textContent = S.pt === 'soft' ? 'Soft Motion' : 'شیشه‌ای';
 }
-$('#bTheme').onclick = function(){ S.pt = S.pt === 'soft' ? 'glass' : 'soft'; applyPT(); savePrefs(); };
 function paintModes(){
   var sh = $('#bShuffle'), rp = $('#bRepeat');
   sh.setAttribute('aria-pressed', String(S.shuffle));
@@ -1231,13 +1937,14 @@ function applyRate(){
   audio.defaultPlaybackRate = S.rate; audio.playbackRate = S.rate;
   $('#rateV').textContent = fa(S.rate) + '×'; $('#bRate').classList.toggle('active', S.rate !== 1);
 }
-function setSleep(m){
-  S.sleepMin = m; clearTimeout(S.sleepT);
-  $('#sleepV').textContent = m ? fa(m) + ' دقیقه' : 'خاموشی'; $('#bSleep').classList.toggle('active', !!m);
+function setSleep(m, silent){
+  S.sleepMin = m; clearTimeout(S.sleepT); clearTimeout(S.sleepW);
+  $('#sleepV').textContent = m ? sleepLbl(m) : 'خاموشی'; $('#bSleep').classList.toggle('active', !!m);
   if(m){
-    S.sleepT = setTimeout(function(){ audio.pause(); setSleep(0); toast('پخش با زمان‌سنج خاموشی متوقف شد'); }, m * 60000);
-    toast('پخش پس از ' + fa(m) + ' دقیقه متوقف می‌شود');
-  } else toast('زمان‌سنج خاموشی لغو شد');
+    S.sleepT = setTimeout(function(){ audio.pause(); setSleep(0, true); kcdHide(); toast('پخش با زمان‌سنج خاموشی متوقف شد', { ic:'info' }); }, m * 60000);
+    if(m * 60000 > 45000) S.sleepW = setTimeout(sleepWarn, m * 60000 - 30000);
+    if(!silent) toast('پخش پس از ' + sleepLbl(m) + ' متوقف می‌شود', { ic:'info' });
+  } else if(!silent) toast('زمان‌سنج خاموشی لغو شد', { ic:'info' });
 }
 
 /* بلندی صدا (روی iOS سیستم خودش کنترل می‌کند) */
@@ -1313,16 +2020,41 @@ applyVol();
 
 /* بازشدن و بستن پخش‌کننده‌ی کامل */
 var sheet = $('#sheet'), lastFocus = null;
+var RM = window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches, flyEl = null, flyT = 0;
+function flyAnim(from, to, rad0, rad1, rev, done){
+  var src = $('.mini-cv').src, el = h('div', 'flyc');
+  el.style.cssText = 'left:' + to.left + 'px;top:' + to.top + 'px;width:' + to.width + 'px;height:' + to.height + 'px;background-image:url("' + src + '")';
+  if(flyEl) flyEl.remove(); flyEl = el; document.body.appendChild(el);
+  var sx = from.width / to.width, sy = from.height / to.height, dx = from.left - to.left, dy = from.top - to.top;
+  var kf = [{ transform:'translate(' + dx + 'px,' + dy + 'px) scale(' + sx + ',' + sy + ')', borderRadius:rad0 }, { transform:'none', borderRadius:rad1 }]; if(rev) kf.reverse();
+  var a = el.animate(kf, { duration:480, easing:'cubic-bezier(.22,1,.36,1)', fill:'both' });
+  a.onfinish = a.oncancel = function(){ if(flyEl === el){ el.remove(); flyEl = null; } done && done(); };
+}
 function openSheet(){
   if(sheet.classList.contains('open')) return;
   try{ history.pushState({ kzmSheet:1 }, ''); }catch(e){}
   lastFocus = document.activeElement; closeOnc();
+  var mr = !RM && cur() ? $('.mini-cv').getBoundingClientRect() : null, can = mr && mr.width > 0;
+  clearTimeout(flyT);
+  if(can) sheet.classList.add('fly'); else sheet.classList.remove('fly');
   document.documentElement.classList.add('kzm-lock'); sheet.inert = false; sheet.classList.add('open'); sheet.setAttribute('aria-hidden', 'false');
+  var art = $('#art');
+  if(can){
+    var ar = art.getBoundingClientRect();
+    if(ar.width > 0){ art.style.visibility = 'hidden'; flyAnim(mr, ar, '50%', getComputedStyle(art).borderRadius, false, function(){ art.style.visibility = ''; }); }
+  }
+  wvDraw(); var c0 = cur(); if(c0) realPeaks(c0).then(function(){ if(cur() && keyOf(cur()) === keyOf(c0)) wvDraw(); });
   setTimeout(function(){ $('#sheetClose').focus({ preventScroll:true }); }, 60);
 }
 function closeSheet(fromPop){
   if(fromPop !== true && sheet.classList.contains('open') && history.state && history.state.kzmSheet){ try{ history.back(); return; }catch(e){} }
-  tipHide(); document.documentElement.classList.remove('kzm-lock'); sheet.classList.remove('open'); sheet.setAttribute('aria-hidden', 'true'); sheet.inert = true;
+  tipHide(); qpClose(); presSet(false);
+  var art = $('#art'), mr = $('.mini-cv').getBoundingClientRect(), ar = art.getBoundingClientRect();
+  if(sheet.classList.contains('fly') && sheet.classList.contains('open') && !RM && mr.width > 0 && ar.width > 0){
+    art.style.visibility = 'hidden'; flyAnim(mr, ar, '50%', getComputedStyle(art).borderRadius, true, function(){ art.style.visibility = ''; });
+  }
+  document.documentElement.classList.remove('kzm-lock'); sheet.classList.remove('open'); sheet.setAttribute('aria-hidden', 'true'); sheet.inert = true;
+  flyT = setTimeout(function(){ sheet.classList.remove('fly'); art.style.visibility = ''; }, 520);
   if(lastFocus && lastFocus.focus) try{ lastFocus.focus({ preventScroll:true }); }catch(e){}
 }
 $('#miniOpen').onclick = openSheet; $('#sheetClose').onclick = function(){ closeSheet(); }; $('#sheetBg').onclick = function(){ closeSheet(); };
@@ -1330,7 +2062,7 @@ window.addEventListener('popstate', function(){ if(sheet.classList.contains('ope
 
 /* صفحه‌کلید */
 document.addEventListener('keydown', function(e){
-  if(e.key === 'Escape'){ if(document.body.classList.contains('onc-open')){ closeOnc(); return; } if(!$('#modal').hidden) closeModal(null); else if(sheet.classList.contains('open')) closeSheet(); return; }
+  if(e.key === 'Escape'){ if(!$('#mn').hidden){ mnBack(); return; } if(document.body.classList.contains('onc-open')){ closeOnc(); return; } if(!$('#modal').hidden) closeModal(null); else if(qpOpen){ qpClose(); } else if(presOn){ presSet(false); } else if(sheet.classList.contains('open')) closeSheet(); return; }
   var tg = e.target && e.target.tagName;
   if(e.target && e.target.closest && e.target.closest('[role="slider"],[role="tab"],[role="dialog"]')) return;
   if(tg === 'INPUT' || tg === 'TEXTAREA' || (tg === 'BUTTON' && e.key === ' ')) return;
@@ -1370,7 +2102,7 @@ modalForm.addEventListener('submit', function(e){
 /* ---------- افزودن، ویرایش و حذف موسیقی‌های من ---------- */
 var EXT_TYPE = { mp3:'audio/mpeg', m4a:'audio/mp4', aac:'audio/aac', ogg:'audio/ogg', oga:'audio/ogg', opus:'audio/ogg', wav:'audio/wav', flac:'audio/flac', weba:'audio/webm' };
 function extOf(n){ var m = /\.([a-z0-9]+)$/i.exec(n || ''); return m ? m[1].toLowerCase() : ''; }
-function isAudio(f){ return (f.type && f.type.indexOf('audio/') === 0) || !!EXT_TYPE[extOf(f.name)]; }
+function isAudio(f){ return extOf(f.name) === 'mp3' || f.type === 'audio/mpeg'; }
 function cleanName(n){ return String(n).replace(/\.[a-z0-9]+$/i, '').replace(/[_]+/g, ' ').replace(/\s+/g, ' ').trim() || 'بدون عنوان'; }
 function probe(f){
   return new Promise(function(res, rej){
@@ -1412,18 +2144,19 @@ function upCard(name){
 }
 function sortMine(){ S.mine.sort(function(a, b){ return b.added - a.added; }); }
 function addFiles(files){
-  var list = [].slice.call(files || []).filter(isAudio);
-  if(!list.length){ toast('فایل صوتی انتخاب نشد'); return Promise.resolve(); }
-  var ok = 0, bad = 0, quota = false;
+  var all0 = [].slice.call(files || []), list = all0.filter(isAudio), skipped = all0.length - list.length;
+  if(!list.length){ toast('فقط فایل MP3 پذیرفته می‌شود'); return Promise.resolve(); }
+  var ok = 0, bad = 0, quota = false, over = false;
   return list.reduce(function(p, f){
     return p.then(function(){
       var uc = upCard(f.name); uc.set(6);
+      if(mineUsed() + f.size > MINE_MAX){ uc.fail('از سقف ۵۰ مگابایت بیشتر می‌شود'); over = true; bad++; return Promise.resolve(); }
       return probe(f).then(function(d){ uc.set(38); return d; }).then(function(d){
         var type = f.type || EXT_TYPE[extOf(f.name)] || 'audio/mpeg';
         var isMp3 = extOf(f.name) === 'mp3' || type === 'audio/mpeg';
         return (isMp3 ? readBlobHead(f).then(function(b){ return parseId3(b, true); }).catch(function(){ return null; }) : Promise.resolve(null)).then(function(m){
         uc.set(70);
-        var rec = { id:uid(), title:(m && m.t) || cleanName(f.name), artist:(m && m.a) || '', name:f.name, size:f.size, type:type, dur:d, added:Date.now(), blob:f.type ? f : new Blob([f], { type:type }), cover:(m && mkImg(m.pic)) || null };
+        var rec = { kind:'mine', id:uid(), title:(m && m.t) || cleanName(f.name), artist:(m && m.a) || '', name:f.name, size:f.size, type:type, dur:d, added:Date.now(), blob:f.type ? f : new Blob([f], { type:type }), cover:(m && mkImg(m.pic)) || null };
         return tx('readwrite', function(s){ return s.put(rec); }).then(function(){ S.mine.push(rec); ok++; uc.ok(); });
         });
       }).catch(function(e){ var qq = e && (e.name === 'QuotaExceededError' || (e.message && /quota/i.test(e.message))); uc.fail(qq ? 'فضای مرورگر پر است' : 'این فایل قابل استفاده نبود'); if(e && (e.name === 'QuotaExceededError' || (e.message && /quota/i.test(e.message)))) quota = true; bad++; });
@@ -1433,7 +2166,8 @@ function addFiles(files){
     if(ok && navigator.storage && navigator.storage.persist) try{ navigator.storage.persist(); }catch(e){}
     var m = [];
     if(ok) m.push(fa(ok) + ' آهنگ اضافه شد');
-    if(bad) m.push(quota ? 'فضای مرورگر پر است' : fa(bad) + ' فایل قابل استفاده نبود');
+    if(skipped) m.push(fa(skipped) + ' فایل غیر MP3 نادیده گرفته شد');
+    if(bad) m.push(over ? 'سقف ۵۰ مگابایت پر شد' : quota ? 'فضای مرورگر پر است' : fa(bad) + ' فایل قابل استفاده نبود');
     toast(m.join('، '));
   });
 }
@@ -1444,32 +2178,7 @@ function editTrack(t){
     tx('readwrite', function(s){ return s.put(t); }).then(function(){ renderList('mine'); if(cur() && keyOf(cur()) === keyOf(t)) updateNow(); }).catch(function(){ toast('ذخیره نشد'); });
   });
 }
-function removeTrack(t){
-  openModal({ title:'حذف از موسیقی‌های من', msg:'«' + t.title + '» از روی این دستگاه پاک می‌شود.', ok:'حذف', danger:true }).then(function(v){
-    if(!v) return;
-    var keep = cur(), wasCur = keep && keyOf(keep) === keyOf(t);
-    tx('readwrite', function(s){ return s['delete'](t.id); }).then(function(){
-      S.mine = S.mine.filter(function(x){ return x.id !== t.id; });
-      var ck = keyOf(t); if(COV[ck]){ try{ URL.revokeObjectURL(COV[ck]); }catch(e){} } delete COV[ck];
-      S.queue = S.queue.filter(function(x){ return keyOf(x) !== keyOf(t); });
-      if(wasCur){ audio.pause(); releaseUrl(); audio.removeAttribute('src'); S.idx = -1; resetNow(); closeSheet(); }
-      else if(keep){ S.idx = S.queue.indexOf(keep); S.hist = []; }
-      renderAll(); paintStorage(); toast('حذف شد');
-    }).catch(function(){ toast('حذف نشد'); });
-  });
-}
 function mb(n){ return fa((n / 1048576).toFixed(n > 10485760 ? 0 : 1)).replace('.', '٫'); }
-function paintStorage(){
-  var el = $('#storage'); if(!S.dbOk){ el.textContent = ''; return; }
-  var used = S.mine.reduce(function(a, t){ return a + (t.size || 0); }, 0);
-  var txt = S.mine.length ? fa(S.mine.length) + ' آهنگ، ' + mb(used) + ' مگابایت روی این دستگاه' : '';
-  el.textContent = txt;
-  if(S.mine.length && navigator.storage && navigator.storage.estimate){
-    navigator.storage.estimate().then(function(e){
-      if(e && e.quota) el.textContent = txt + ' (از حدود ' + mb(e.quota) + ' مگابایت فضای مجاز)';
-    }).catch(function(){});
-  }
-}
 
 var fileIn = $('#file'), drop = $('#drop');
 drop.onclick = function(){ if(!S.dbOk){ toast('ذخیره‌سازی در این مرورگر در دسترس نیست'); return; } fileIn.click(); };
@@ -1480,10 +2189,267 @@ fileIn.onchange = function(){ var fl = fileIn.files; addFiles(fl).then(function(
 drop.addEventListener('drop', function(e){ if(S.dbOk && e.dataTransfer) addFiles(e.dataTransfer.files); });
 window.addEventListener('dragover', function(e){ e.preventDefault(); }); window.addEventListener('drop', function(e){ if(!drop.contains(e.target)) e.preventDefault(); });
 
+
+/* ---------- لیست پخش، صف، ادامه، اشتراک، موج، ارائه ---------- */
+var PL = [];
+try{ PL = (JSON.parse(lsGet('kzm-media-pl') || '[]') || []).filter(function(p){ return p && p.id && Array.isArray(p.keys); }); }catch(e){}
+function plSave(){ lsSet('kzm-media-pl', JSON.stringify(PL)); }
+function plById(id){ for(var i = 0; i < PL.length; i++) if(PL[i].id === id) return PL[i]; return null; }
+function byKey(k){
+  var m = /^(main|mine):([\s\S]*)$/.exec(k || ''); if(!m) return null;
+  var arr = m[1] === 'main' ? MAIN : S.mine;
+  for(var i = 0; i < arr.length; i++) if(String(arr[i].id) === m[2]) return arr[i];
+  return null;
+}
+function plTracks(p){ var o = []; if(!p) return o; p.keys.forEach(function(k){ var t = byKey(k); if(t) o.push(t); }); return o; }
+function plCount(p){ return plTracks(p).length; }
+var plT = 0;
+function renderPl(){
+  clearTimeout(plT); plT = setTimeout(renderPlNow, 30);
+}
+function renderPlNow(){
+  var home = $('#plHome'), view = $('#plView'), op = plById(S.plOpen);
+  if(S.plOpen && !op) S.plOpen = null;
+  home.hidden = !!S.plOpen; view.hidden = !S.plOpen;
+  if(S.plOpen){
+    $('#plName').textContent = op.name;
+    renderList('pl'); return;
+  }
+  var g = $('#plGrid'); g.textContent = ''; $('#cnt-plh').textContent = fa(PL.length);
+  if(!PL.length){ g.appendChild(h('li', 'empty', 'هنوز لیستی نساخته‌اید. «لیست پخش جدید» را بزنید یا از ⋯ کنار هر موسیقی آن را به یک لیست اضافه کنید.')); return; }
+  PL.forEach(function(p){
+    var li = h('li'), b = h('button', 'plc-main'); b.type = 'button';
+    var cv = h('span', 'plc-cv'); cv.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>';
+    var ts = plTracks(p), first = ts[0];
+    if(first){
+      var u = COV[keyOf(first)];
+      if(u){ var im = h('img'); im.alt = ''; im.src = u; cv.appendChild(im); }
+      else if(u === undefined) coverUrl(first).then(function(u2){ if(u2) renderPl(); });
+    }
+    b.appendChild(cv); b.appendChild(h('b', '', p.name)); b.appendChild(h('small', '', fa(ts.length) + ' آهنگ'));
+    b.onclick = function(){ S.plOpen = p.id; S.lim.pl = CHUNK; renderPlNow(); window.scrollTo(0, 0); };
+    li.appendChild(b); g.appendChild(li);
+  });
+}
+$('#plBk').onclick = function(){ S.plOpen = null; renderPlNow(); };
+function plPlay(shuf){
+  var ts = plTracks(plById(S.plOpen)); if(!ts.length){ toast('این لیست خالی است'); return; }
+  S.queue = ts.slice(); S.ctx = 'pl'; S.hist = [];
+  if(shuf){ S.shuffle = true; paintModes(); savePrefs(); }
+  load(shuf ? Math.floor(Math.random() * ts.length) : 0, true);
+}
+$('#plPlay').onclick = function(){ plPlay(false); }; $('#plShuf').onclick = function(){ plPlay(true); };
+$('#plRen').onclick = function(){
+  var p = plById(S.plOpen); if(!p) return;
+  openModal({ title:'تغییر نام لیست', fields:[{ name:'name', label:'نام لیست', value:p.name }], ok:'ذخیره' }).then(function(v){ if(!v || !v.name) return; p.name = v.name.slice(0, 60); plSave(); renderPlNow(); });
+};
+function newPlaylist(t){
+  return openModal({ title:'لیست پخش جدید', fields:[{ name:'name', label:'نام لیست (مثلاً روضه‌ی شب جمعه)', value:'' }], ok:'ساخت' }).then(function(v){
+    if(!v || !v.name) return; var p = { id:uid(), name:v.name.slice(0, 60), keys:t ? [keyOf(t)] : [] };
+    PL.push(p); plSave(); renderPl(); toast(t ? 'به «' + p.name + '» اضافه شد' : 'لیست ساخته شد');
+  });
+}
+$('#plNew').onclick = function(){ newPlaylist(null); };
+function plAdd(p, t){
+  var k = keyOf(t); if(p.keys.indexOf(k) > -1){ toast('این موسیقی قبلاً در «' + p.name + '» بود'); return; }
+  p.keys.push(k); plSave(); renderPl(); toast('به «' + p.name + '» اضافه شد');
+}
+
+/* منوی عملیات */
+var MI = {
+  next:'<path d="M5 5l8 7-8 7z"/><path d="M17 5v14"/>', queue:'<path d="M4 6h12M4 12h12M4 18h8M18 15v6M15 18h6"/>', plus:'<path d="M12 5v14M5 12h14"/>',
+  share:'<circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.6M8.2 13.2l7.6 4.6"/>',
+  edit:'<path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/>', trash:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/>',
+  list:'<path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/>', minus:'<path d="M5 12h14"/>'
+};
+var mn = $('#mn'), mnStack = [], mnFocus = null;
+function mnSvg(n){ return '<svg viewBox="0 0 24 24" aria-hidden="true">' + MI[n] + '</svg>'; }
+function mnRender(title, items, back){
+  $('#mnT').textContent = title; $('#mnBk').hidden = !back;
+  var ul = $('#mnLs'); ul.textContent = '';
+  items.forEach(function(it){
+    var li = h('li'), b = h('button', 'mn-o' + (it.danger ? ' danger' : '')); b.type = 'button';
+    b.innerHTML = '<span class="ic">' + mnSvg(it.ic) + '</span><span class="t"><b></b><small></small></span>' + (it.sub ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>' : '');
+    b.querySelector('b').textContent = it.t; var sm = b.querySelector('small'); if(it.d) sm.textContent = it.d; else sm.remove();
+    b.onclick = function(){ if(it.sub){ mnStack.push({ title:title, items:items, back:back }); it.sub(); } else { mnClose(); setTimeout(it.fn, 60); } };
+    li.appendChild(b); ul.appendChild(li);
+  });
+  var f = ul.querySelector('button'); if(f) setTimeout(function(){ f.focus({ preventScroll:true }); }, 40);
+}
+function openMenu(title, items, opener){
+  mnStack = []; mnFocus = opener || document.activeElement; mnRender(title, items, false);
+  if(mn.hidden){ mn.hidden = false; void mn.offsetWidth; mn.classList.add('on'); }
+}
+function mnClose(){ mn.classList.remove('on'); setTimeout(function(){ if(!mn.classList.contains('on')) mn.hidden = true; }, 320); if(mnFocus && mnFocus.focus) try{ mnFocus.focus({ preventScroll:true }); }catch(e){} }
+function mnBack(){ var p = mnStack.pop(); if(p) mnRender(p.title, p.items, p.back); else mnClose(); }
+$('#mnBk').onclick = mnBack;
+mn.addEventListener('click', function(e){ if(e.target.hasAttribute('data-mnx')) mnClose(); });
+function openRowMenu(ctx, t, opener){
+  var items = [
+    { ic:'next', t:'پخش بعدی', d:'بعد از آهنگ فعلی', fn:function(){ playNextT(t); } },
+    { ic:'queue', t:'افزودن به صف', d:'در انتهای صف پخش', fn:function(){ addQueueT(t); } },
+    { ic:'plus', t:'افزودن به لیست پخش', d:PL.length ? fa(PL.length) + ' لیست' : 'ساخت اولین لیست', sub:function(){ openPlPicker(t); } }
+  ];
+  if(t.kind === 'main') items.push({ ic:'share', t:'اشتراک‌گذاری', d:'ارسال لینک این موسیقی', fn:function(){ shareTrack(t); } });
+  if(ctx === 'pl' && plById(S.plOpen)) items.push({ ic:'minus', t:'حذف از این لیست', fn:function(){ plRemove(plById(S.plOpen), t); } });
+  if(t.kind === 'mine'){ items.push({ ic:'edit', t:'ویرایش نام', fn:function(){ editTrack(t); } }); items.push({ ic:'trash', t:'حذف از دستگاه', danger:true, fn:function(){ removeTrack(t); } }); }
+  openMenu(t.title, items, opener);
+}
+
+/* صف پخش */
+function paintQN(){ var n = S.up.length; $('#qN').textContent = fa(n); }
+function playNextT(t){
+  if(!cur()){ S.queue = [t]; S.ctx = t.kind; S.hist = []; load(0, true); return; }
+  S.up.unshift(t); paintQN(); toast('بعد از آهنگ فعلی پخش می‌شود');
+}
+function addQueueT(t){
+  if(!cur()){ S.queue = [t]; S.ctx = t.kind; S.hist = []; load(0, true); return; }
+  S.up.push(t); paintQN(); toast('به صف اضافه شد (' + fa(S.up.length) + ')');
+}
+var qp = $('#qp'), qpOpen = false;
+function qiRow(t, cls, onGo, onX){
+  var li = h('li', 'qi ' + (cls || '')), m = h('button', 'qi-m'); m.type = 'button';
+  var im = h('img'); im.alt = ''; im.src = COV[keyOf(t)] || DEF_COVER; var sp = h('span'); sp.appendChild(h('b', '', t.title)); sp.appendChild(h('small', '', subT(t)));
+  m.appendChild(im); m.appendChild(sp); m.onclick = onGo; li.appendChild(m);
+  if(onX){ var x = h('button', 'qi-x'); x.type = 'button'; x.setAttribute('aria-label', 'حذف از صف'); x.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>'; x.onclick = onX; li.appendChild(x); }
+  return li;
+}
+function paintQueue(){
+  var b = $('#qpBody'); b.textContent = ''; var c = cur();
+  if(c){ b.appendChild(h('h4', '', 'در حال پخش')); var u0 = h('ul'); u0.appendChild(qiRow(c, 'now', function(){ qpClose(); }, null)); b.appendChild(u0); }
+  b.appendChild(h('h4', '', 'بعدی در صف' + (S.up.length ? ' (' + fa(S.up.length) + ')' : '')));
+  if(S.up.length){
+    var u1 = h('ul');
+    S.up.forEach(function(t, i){
+      u1.appendChild(qiRow(t, '', function(){ S.up.splice(i, 1); S.hist.push(S.idx); S.queue.splice(S.idx + 1, 0, t); paintQN(); load(S.idx + 1, true); paintQueue(); }, function(){ S.up.splice(i, 1); paintQN(); paintQueue(); }));
+    });
+    b.appendChild(u1);
+  } else b.appendChild(h('p', 'qp-note', 'صف خالی است. از ⋯ کنار هر موسیقی «پخش بعدی» یا «افزودن به صف» را بزنید.'));
+  var rest = S.queue.slice(S.idx + 1, S.idx + 41);
+  if(S.shuffle){ b.appendChild(h('p', 'qp-note', 'پخش تصادفی روشن است؛ ترتیب ادامه‌ی لیست تصادفی انتخاب می‌شود.')); }
+  else if(rest.length){
+    b.appendChild(h('h4', '', 'ادامه‌ی لیست')); var u2 = h('ul');
+    rest.forEach(function(t, i){ u2.appendChild(qiRow(t, '', function(){ S.hist.push(S.idx); load(S.idx + 1 + i, true); paintQueue(); }, null)); });
+    b.appendChild(u2);
+  }
+}
+function qpShow(){ qpOpen = true; paintQueue(); qp.inert = false; qp.classList.add('open'); qp.setAttribute('aria-hidden', 'false'); setTimeout(function(){ $('#qpBk').focus({ preventScroll:true }); }, 60); }
+function qpClose(){ if(!qpOpen) return; qpOpen = false; qp.classList.remove('open'); qp.setAttribute('aria-hidden', 'true'); qp.inert = true; try{ $('#bQueue').focus({ preventScroll:true }); }catch(e){} }
+$('#bQueue').onclick = qpShow; $('#qpBk').onclick = qpClose; $('#qpBk').innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>';
+$('#qpClr').onclick = function(){ S.up.length = 0; paintQN(); paintQueue(); toast('صف پاک شد'); };
+
+/* ادامه‌ی پخش و اشتراک‌گذاری */
+var rsEl = $('#resume'), rsT = null, rsAt = 0, lastSave = 0, rsDone = false, incDone = false;
+var INC = (/^#t=(.+)$/.exec(location.hash) || [])[1] || ''; try{ INC = decodeURIComponent(INC); }catch(e){}
+$('#rsGo').innerHTML = icon('play'); $('#rsX').innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>';
+function showCard(t, label, at){
+  rsT = t; rsAt = at || 0; $('#rsL').textContent = label; $('#rsT').textContent = t.title;
+  $('#rsS').textContent = (subT(t)) + (at > 1 ? ' · از ' + fmt(at) : '');
+  var u = COV[keyOf(t)]; $('#rsC').src = u || DEF_COVER; rsEl.hidden = false;
+  if(!u) coverUrl(t).then(function(u2){ if(u2 && rsT === t) $('#rsC').src = u2; });
+}
+function hideCard(){ rsEl.hidden = true; rsT = null; }
+$('#rsX').onclick = function(){ hideCard(); };
+$('#rsGo').onclick = function(){
+  var t = rsT; if(!t) return; var at = rsAt; hideCard();
+  var arr = t.kind === 'mine' ? S.mine : MAIN; S.queue = arr.slice(); S.ctx = t.kind; S.hist = []; S.seekOnce = at > 1 ? at : 0;
+  load(S.queue.indexOf(t), true);
+};
+function saveLast(){
+  lastSave = Date.now(); var c = cur(); if(!c) return;
+  var d = audio.duration; lsSet('kzm-media-last', JSON.stringify({ k:keyOf(c), t:Math.floor(audio.currentTime), d:isFinite(d) ? Math.floor(d) : 0 }));
+}
+audio.addEventListener('pause', function(){ if(cur() && audio.currentTime > 5 && !audio.ended) saveLast(); });
+window.addEventListener('pagehide', function(){ if(cur() && !audio.paused) saveLast(); });
+function tryResume(){
+  if(rsDone || cur() || !rsEl.hidden || (INC && !incDone)) return;
+  var L = null; try{ L = JSON.parse(lsGet('kzm-media-last') || 'null'); }catch(e){}
+  if(!L || !L.k || L.t < 5) return; var t = byKey(L.k); if(!t) return;
+  if(L.d && L.t > L.d - 8) return;
+  rsDone = true; showCard(t, 'ادامه‌ی پخش', L.t);
+}
+function checkIncoming(){
+  if(!INC || incDone) return; var t = null;
+  for(var i = 0; i < MAIN.length; i++) if(MAIN[i].id === INC){ t = MAIN[i]; break; }
+  if(!t) return; incDone = true; showCard(t, 'موسیقی اشتراکی برای شما', 0);
+  try{ history.replaceState(history.state, '', location.pathname + location.search); }catch(e){}
+}
+function copyText(t, msg){
+  var done = function(){ toast(msg || 'کپی شد'); };
+  if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, function(){ fbCopy(t); done(); }); else { fbCopy(t); done(); }
+}
+function fbCopy(t){ var x = document.createElement('textarea'); x.value = t; x.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(x); x.select(); try{ document.execCommand('copy'); }catch(e){} x.remove(); }
+function shareTrack(t){
+  var url = location.href.split('#')[0] + '#t=' + encodeURIComponent(t.id);
+  if(navigator.share){ navigator.share({ title:t.title, text:t.title + (t.artist ? ' — ' + t.artist : ''), url:url }).catch(function(){}); return; }
+  copyText(url, 'لینک موسیقی کپی شد');
+}
+
+/* موج صدا */
+var WV = $('#wv'), wvA = $('#wvA'), wvB = $('#wvB'), PEAKS = {}, PKC = {}, wvKey = '', wvRaf = 0, NB = 64;
+try{ PKC = JSON.parse(lsGet('kzm-media-pk') || '{}') || {}; }catch(e){}
+function pseudoPeaks(k){
+  var r = 2166136261; for(var i = 0; i < k.length; i++) r = Math.imul(r ^ k.charCodeAt(i), 16777619) >>> 0;
+  var a = [], ph = (r % 628) / 100;
+  for(var j = 0; j < NB; j++){ r = (Math.imul(r, 1664525) + 1013904223) >>> 0; var n = r / 4294967296, env = .45 + .35 * Math.sin(j / NB * Math.PI * 2.4 + ph) + .2 * Math.sin(j * .9 + ph); a.push(Math.max(.14, Math.min(1, env * (.55 + .6 * n)))); }
+  return a;
+}
+function curPeaks(){ var c = cur(), k = c ? keyOf(c) : wvKey; var e = PEAKS[k]; return e ? e.a : pseudoPeaks(k || 'x'); }
+function wvQ(){ if(wvRaf) return; wvRaf = requestAnimationFrame(function(){ wvRaf = 0; wvDraw(); }); }
+function wvDraw(){
+  var W = WV.clientWidth, H = WV.clientHeight; if(!W || !H) return;
+  var dpr = Math.min(2, window.devicePixelRatio || 1), pk = curPeaks(), soft = $('#sheet').getAttribute('data-pt') === 'soft';
+  var c0 = getComputedStyle($('#sheet')).getPropertyValue('--c0').trim() || '#d9a441';
+  [wvA, wvB].forEach(function(cv, idx){
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    var x = cv.getContext('2d'); x.scale(dpr, dpr); x.fillStyle = idx ? (soft ? c0 : '#fff') : (soft ? 'rgba(255,255,255,.16)' : 'rgba(255,255,255,.3)');
+    var bw = W / NB, w = Math.max(2, bw * .58);
+    for(var i = 0; i < NB; i++){ var hh = Math.max(4, pk[i] * (H - 4)), xx = i * bw + (bw - w) / 2, yy = (H - hh) / 2; x.beginPath(); if(x.roundRect) x.roundRect(xx, yy, w, hh, w / 2); else x.rect(xx, yy, w, hh); x.fill(); }
+  });
+}
+window.addEventListener('resize', wvQ);
+function realPeaks(t){
+  var k = keyOf(t);
+  if((PEAKS[k] && PEAKS[k].real) || (navigator.connection && navigator.connection.saveData)) return Promise.resolve();
+  if(PKC[k]){ PEAKS[k] = { a:PKC[k].map(function(v){ return v / 100; }), real:true }; return Promise.resolve(); }
+  var Ctx = window.OfflineAudioContext || window.webkitOfflineAudioContext; if(!Ctx || (t.size && t.size > 25 * 1048576)) return Promise.resolve();
+  var src = t.blob ? t.blob.arrayBuffer() : fetch(t.src).then(function(r){ if(!r.ok) throw new Error('x'); return r.arrayBuffer(); });
+  return src.then(function(buf){
+    return new Promise(function(res, rej){
+      var oc; try{ oc = new Ctx(1, 1, 8000); }catch(e){ try{ oc = new Ctx(1, 1, 22050); }catch(e2){ return rej(e2); } }
+      var r = oc.decodeAudioData(buf, res, rej); if(r && r.then) r.then(res, rej);
+    });
+  }).then(function(ab){
+    var ch = ab.getChannelData(0), n = ch.length, a = [], mx = 1e-6;
+    for(var i = 0; i < NB; i++){ var s0 = Math.floor(i * n / NB), e0 = Math.floor((i + 1) * n / NB), sum = 0, step = Math.max(1, Math.floor((e0 - s0) / 400)), cnt = 0; for(var j = s0; j < e0; j += step){ sum += ch[j] * ch[j]; cnt++; } var v = Math.sqrt(sum / Math.max(1, cnt)); a.push(v); if(v > mx) mx = v; }
+    a = a.map(function(v){ return Math.max(.08, Math.pow(v / mx, .75)); });
+    PEAKS[k] = { a:a, real:true };
+    PKC[k] = a.map(function(v){ return Math.round(v * 100); }); var ks = Object.keys(PKC); if(ks.length > 60) delete PKC[ks[0]]; lsSet('kzm-media-pk', JSON.stringify(PKC));
+  }).catch(function(){});
+}
+
+/* حالت نمایش (ارائه) */
+var presOn = false, wakeL = null, presBtn = $('#presBtn');
+presBtn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
+function presSet(on){
+  if(on === presOn) return; presOn = on; sheet.classList.toggle('pres', on); presBtn.setAttribute('aria-pressed', String(on));
+  if(on){
+    try{ var de = document.documentElement; if(de.requestFullscreen) de.requestFullscreen({ navigationUI:'hide' }).catch(function(){}); }catch(e){}
+    try{ if(navigator.wakeLock) navigator.wakeLock.request('screen').then(function(l){ wakeL = l; }).catch(function(){}); }catch(e){}
+  } else {
+    try{ if(document.fullscreenElement) document.exitFullscreen(); }catch(e){}
+    if(wakeL){ try{ wakeL.release(); }catch(e){} wakeL = null; }
+  }
+  setTimeout(wvQ, 60);
+}
+presBtn.onclick = function(){ presSet(!presOn); };
+document.addEventListener('fullscreenchange', function(){ if(!document.fullscreenElement && presOn) presSet(false); });
+paintQN();
+
 /* ---------- تب‌ها و جستجو ---------- */
-var CR = [$('#tab-main'), $('#tab-mine')], crPeek = -1, crHint = true;
+var CR = [$('#tab-main'), $('#tab-mine'), $('#tab-pl')], crPeek = -1, crHint = true, TABI = { main:0, mine:1, pl:2 };
 function paintCrumbs(){
-  var ai = S.tab === 'mine' ? 1 : 0;
+  var ai = TABI[S.tab] || 0;
   CR.forEach(function(el, i){
     el.classList.toggle('named', i === ai || crPeek === i || crHint);
     el.classList.toggle('ahead', i > ai);
@@ -1499,13 +2465,16 @@ CR.forEach(function(el, i){
 $('#crumbs').addEventListener('pointerleave', function(){ crPeek = -1; paintCrumbs(); });
 function setTab(t, silent){
   S.tab = t;
-  ['main', 'mine'].forEach(function(k){ $('#panel-' + k).hidden = k !== t; });
+  ['main', 'mine', 'pl'].forEach(function(k){ $('#panel-' + k).hidden = k !== t; });
+  if(t === 'pl') renderPl();
   paintCrumbs();
   if(!silent) savePrefs();
 }
-$('#tab-main').onclick = function(){ setTab('main'); }; $('#tab-mine').onclick = function(){ setTab('mine'); };
-$('#q-main').addEventListener('input', function(e){ S.q.main = e.target.value; renderList('main'); });
-$('#q-mine').addEventListener('input', function(e){ S.q.mine = e.target.value; renderList('mine'); });
+$('#tab-main').onclick = function(){ setTab('main'); }; $('#tab-mine').onclick = function(){ setTab('mine'); }; $('#tab-pl').onclick = function(){ setTab('pl'); };
+var qT = {};
+function qIn(c){ return function(e){ S.q[c] = e.target.value; clearTimeout(qT[c]); qT[c] = setTimeout(function(){ renderList(c); }, 120); }; }
+$('#q-main').addEventListener('input', qIn('main'));
+$('#q-mine').addEventListener('input', qIn('mine'));
 
 /* ---------- اعلان‌ها ---------- */
 var NOTICES = (CFG.notices || []).filter(function(n){ return n && n.id && n.t; });
@@ -1581,29 +2550,42 @@ function ghDir(info, path){
   var u = 'https://api.github.com/repos/' + info.owner + '/' + info.name + '/contents/' + path.split('/').map(encodeURIComponent).join('/') + (info.branch ? '?ref=' + encodeURIComponent(info.branch) : '');
   return fetch(u, { headers:{ Accept:'application/vnd.github+json' } }).then(function(r){ if(!r.ok) throw new Error('gh' + r.status); return r.json(); });
 }
-function scanAudio(info){
-  return ghDir(info, info.folder).then(function(items){
-    var files = [], dirs = [];
+var SUBORD = ['روضه', 'شور', 'تک', 'مدح', 'ذکر'];
+function scanWalk(info, path, rel){
+  return ghDir(info, path).then(function(items){
+    var out = [], jobs = [];
     items.forEach(function(it){
-      if(it.type === 'dir') dirs.push(it);
-      else if(it.type === 'file' && AUDIO_EXT.test(it.name)) files.push({ it:it, cat:'' });
+      if(it.type === 'dir' && rel.length < 2) jobs.push(scanWalk(info, it.path, rel.concat(it.name)).catch(function(){ return []; }));
+      else if(it.type === 'file' && AUDIO_EXT.test(it.name)) out.push({ it:it, cat:rel[0] || '', sub:rel[1] || '' });
     });
-    return Promise.all(dirs.map(function(d){
-      return ghDir(info, d.path).then(function(l){
-        return l.filter(function(x){ return x.type === 'file' && AUDIO_EXT.test(x.name); }).map(function(x){ return { it:x, cat:d.name }; });
-      }).catch(function(){ return []; });
-    })).then(function(parts){ return files.concat([].concat.apply([], parts)); });
+    return Promise.all(jobs).then(function(parts){ return out.concat([].concat.apply([], parts)); });
   });
+}
+function scanAudio(info){
+  var u = 'https://api.github.com/repos/' + info.owner + '/' + info.name + '/git/trees/' + (info.branch ? encodeURIComponent(info.branch) : 'HEAD') + '?recursive=1';
+  return fetch(u, { headers:{ Accept:'application/vnd.github+json' } }).then(function(r){ if(!r.ok) throw new Error('t' + r.status); return r.json(); }).then(function(j){
+    if(!j || !j.tree || !j.tree.length || j.truncated) throw new Error('tree');
+    var pre = info.folder + '/', out = [];
+    j.tree.forEach(function(x){
+      if(x.type !== 'blob' || x.path.indexOf(pre) !== 0 || !AUDIO_EXT.test(x.path)) return;
+      var rel = x.path.slice(pre.length).split('/'), name = rel.pop();
+      out.push({ it:{ name:name, path:x.path, sha:x.sha, size:x.size || 0, type:'file' }, cat:rel[0] || '', sub:rel[1] || '' });
+    });
+    return out;
+  }).catch(function(){ return scanWalk(info, info.folder, []); });
 }
 function fromEntry(e){
   var it = e.it, base = it.name.replace(/\.[a-z0-9]+$/i, '').replace(/_+/g, ' ').replace(/\s+/g, ' ').trim();
   var parts = base.split(/\s+[-–—]\s+/), artist = '', title = base;
   if(parts.length > 1){ artist = parts[0]; title = parts.slice(1).join(' - '); }
-  var t = { id:'gh:' + it.path, kind:'main', title:title, artist:artist, cat:e.cat, src:it.path.split('/').map(encodeURIComponent).join('/'), sha:it.sha, size:it.size, dur:0, ext:(/\.([a-z0-9]+)$/i.exec(it.name) || [,''])[1].toLowerCase() };
+  var t = { id:'gh:' + it.path, kind:'main', title:title, artist:artist, cat:e.cat, sub:e.sub || '', src:it.path.split('/').map(encodeURIComponent).join('/'), sha:it.sha, size:it.size, dur:0, ext:(/\.([a-z0-9]+)$/i.exec(it.name) || [,''])[1].toLowerCase() };
   var m = META[it.sha]; if(m){ if(m.t) t.title = m.t; if(m.a) t.artist = m.a; t.dur = m.d || 0; t.id3 = !!m.i; }
   return t;
 }
-function natCmp(a, b){ return (a.cat || '').localeCompare(b.cat || '', 'fa') || a.title.localeCompare(b.title, 'fa', { numeric:true }); }
+function subIx(x){ var i = SUBORD.indexOf(x); return i < 0 ? 99 : i; }
+function natCmp(a, b){
+  return ((a.cat === 'دعاها') - (b.cat === 'دعاها')) || (a.cat || '').localeCompare(b.cat || '', 'fa') || (subIx(a.sub) - subIx(b.sub)) || (a.sub || '').localeCompare(b.sub || '', 'fa') || a.title.localeCompare(b.title, 'fa', { numeric:true });
+}
 
 /* خواندن عنوان و نام مداح از ID3 فایل mp3 (فقط ۲۵۶ کیلوبایت اول فایل) */
 function decText(a, enc){
@@ -1680,9 +2662,10 @@ function mkImg(pic){ return pic ? new Blob([pic.data], { type:pic.type }) : null
 function readId3(src){ return readHead(src, 262144).then(function(all){ return parseId3(all, false); }); }
 function enrich(list){
   var q = list.filter(function(t){ return t.ext === 'mp3' && !META[t.sha]; }), run = 0, pend = 0;
-  function flush(){ if(pend){ pend = 0; MAIN.sort(natCmp); renderChips(); renderList('main'); } }
+  var fT = 0;
+  function flush(force){ if(!pend) return; if(!force){ if(fT) return; fT = setTimeout(function(){ fT = 0; flush(true); }, 1500); return; } clearTimeout(fT); fT = 0; pend = 0; MAIN.sort(natCmp); renderChips(); renderList('main'); renderPl(); }
   function next(){
-    var t = q.shift(); if(!t){ if(!--run) flush(); return; }
+    var t = q.shift(); if(!t){ if(!--run) flush(true); return; }
     readId3(t.src).then(function(m){
       if(m && (m.t || m.a)){ if(m.t) t.title = m.t; if(m.a) t.artist = m.a; t.id3 = true; pend++; }
       saveMeta(t);
@@ -1693,20 +2676,488 @@ function enrich(list){
 function applyList(arr){
   var extra = (CFG.tracks || []).filter(function(t){ return !arr.some(function(a){ return a.src === t.src; }); }).map(function(t){ var o = {}; for(var k in t) o[k] = t[k]; o.kind = 'main'; return o; });
   MAIN.length = 0; arr.concat(extra).forEach(function(t){ MAIN.push(t); });
-  if(MAIN.some(function(t){ return t.cat; })) MAIN.forEach(function(t){ if(!t.cat) t.cat = 'سایر'; });
+  MAIN.forEach(function(t){ if(!t.cat) t.cat = 'سایر'; });
   MAIN.sort(natCmp);
-  renderChips(); renderList('main');
+  renderChips(); renderList('main'); renderPl(); checkIncoming(); tryResume(); checkNew();
 }
 function loadAuto(){
   var info = repoInfo(); if(!info){ S.listState = 'ok'; renderList('main'); return; }
-  var cached = null; try{ cached = JSON.parse(lsGet('kzm-media-list') || 'null'); }catch(e){}
+  var cached = null; try{ cached = JSON.parse(lsGet('kzm-media-list2') || 'null'); }catch(e){}
   if(cached && cached.files){ applyList(cached.files.map(fromEntry)); }
   if(cached && Date.now() - cached.at < 60000){ S.listState = 'ok'; return; }      /* یک دقیقه کش (محدودیت درخواست GitHub) */
   S.listState = MAIN.length ? 'ok' : 'loading'; renderList('main');
   scanAudio(info).then(function(files){
-    lsSet('kzm-media-list', JSON.stringify({ at:Date.now(), files:files.map(function(e){ return { cat:e.cat, it:{ name:e.it.name, path:e.it.path, sha:e.it.sha, size:e.it.size, type:'file' } }; }) }));
+    lsSet('kzm-media-list2', JSON.stringify({ at:Date.now(), files:files.map(function(e){ return { cat:e.cat, sub:e.sub || '', it:{ name:e.it.name, path:e.it.path, sha:e.it.sha, size:e.it.size, type:'file' } }; }) }));
     var arr = files.map(fromEntry); S.listState = 'ok'; applyList(arr); enrich(arr);
   }).catch(function(){ S.listState = MAIN.length ? 'ok' : (CFG.tracks && CFG.tracks.length ? 'ok' : 'fail'); renderList('main'); });
+}
+
+/* ===================== کامپوننت‌های تازه ===================== */
+var HOVER = !!(window.matchMedia && matchMedia('(hover:hover)').matches);
+function SV(p, w){ return '<svg viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:' + (w || 1.9) + ';stroke-linecap:round;stroke-linejoin:round">' + p + '</svg>'; }
+var TRASH_P = '<path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/>';
+var CHECK_P = '<path d="M5 12.5l4.5 4.5L19 7.5"/>';
+function clamp(v, a, b){ return Math.max(a, Math.min(b, v)); }
+
+/* ---- راهنمای شناور ---- */
+var gtip = h('div', 'gtip'); gtip.setAttribute('role', 'tooltip'); document.body.appendChild(gtip);
+var gtT = 0, gtEl = null;
+function gtHide(){ clearTimeout(gtT); gtEl = null; gtip.classList.remove('on'); }
+function gtShow(el){
+  var tx = el.getAttribute('data-tip') || el.getAttribute('aria-label'); if(!tx || el.disabled) return;
+  gtEl = el; gtip.textContent = tx; gtip.classList.remove('dn'); gtip.style.left = '0px'; gtip.style.top = '0px';
+  var r = el.getBoundingClientRect(), w = gtip.offsetWidth, hh = gtip.offsetHeight;
+  var x = clamp(r.left + r.width / 2 - w / 2, 8, innerWidth - w - 8), y = r.top - hh - 10, dn = false;
+  if(y < 8){ y = r.bottom + 10; dn = true; }
+  gtip.classList.toggle('dn', dn); gtip.style.setProperty('--ax', (r.left + r.width / 2 - x) + 'px');
+  gtip.style.left = Math.round(x) + 'px'; gtip.style.top = Math.round(y) + 'px'; gtip.classList.add('on');
+}
+var TIPSEL = '[data-tip],.act,.vt,.ib,.chipx,.ar,.uvr05-vi label';
+if(HOVER){
+  document.addEventListener('mouseover', function(e){
+    var el = e.target.closest ? e.target.closest(TIPSEL) : null; if(el === gtEl) return;
+    gtHide(); if(el) gtT = setTimeout(function(){ gtShow(el); }, 380);
+  });
+  document.addEventListener('pointerdown', gtHide, true); window.addEventListener('scroll', gtHide, true);
+}
+document.addEventListener('focusin', function(e){ var el = e.target.closest ? e.target.closest(TIPSEL) : null; try{ if(el && el.matches(':focus-visible')) gtShow(el); }catch(x){} });
+document.addEventListener('focusout', gtHide);
+
+/* ---- پیام ---- */
+var TI = { ok:CHECK_P, warn:'<path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4M12 17v.01"/>', info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/>', music:'<path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/>' };
+function toast(msg, o){
+  o = o || {};
+  var v = o.v || (/نشد|خطا|نیست|ناموفق/.test(msg) ? 'warn' : 'ok');
+  toastEl.setAttribute('data-v', v);
+  toastEl.querySelector('.ic').innerHTML = SV(TI[o.ic || v] || TI.ok, 2);
+  toastEl.querySelector('b').textContent = msg;
+  var sm = toastEl.querySelector('small'); sm.textContent = o.s || ''; sm.hidden = !o.s;
+  var ab = toastEl.querySelector('.ta'); ab.hidden = !o.act; toastEl.classList.toggle('act', !!o.act);
+  if(o.act){ ab.textContent = o.act.t; ab.onclick = function(){ clearTimeout(toastT); toastEl.classList.remove('show'); o.act.fn(); }; }
+  toastEl.classList.add('show'); clearTimeout(toastT);
+  toastT = setTimeout(function(){ toastEl.classList.remove('show'); toastEl.classList.remove('act'); }, o.ms || (o.act ? 5600 : 2600));
+}
+
+/* ---- پاپ‌اور لنگردار ---- */
+var kpop = $('#kpop'), kpB = $('#kpop .kp-b'), kpA = null, kpT = 0;
+function popPlace(){
+  if(!kpA) return;
+  var r = kpA.getBoundingClientRect(), w = kpB.offsetWidth, hh = kpB.offsetHeight;
+  var x = clamp(r.left + r.width / 2 - w / 2, 10, innerWidth - w - 10), y = r.top - hh - 12, up = true;
+  if(y < 10){ y = Math.min(r.bottom + 12, innerHeight - hh - 10); up = false; }
+  kpB.style.left = Math.round(x) + 'px'; kpB.style.top = Math.round(Math.max(10, y)) + 'px';
+  kpB.style.transformOrigin = Math.round(r.left + r.width / 2 - x) + 'px ' + (up ? '100%' : '0%');
+}
+function popOpen(anchor, node){
+  clearTimeout(kpT); gtHide(); kpA = anchor; kpB.textContent = ''; kpB.appendChild(node);
+  kpop.hidden = false; kpop.classList.remove('on'); popPlace(); void kpop.offsetWidth; kpop.classList.add('on');
+  var f = kpB.querySelector('input:checked') || kpB.querySelector('input,button'); if(f) setTimeout(function(){ try{ f.focus({ preventScroll:true }); }catch(e){} }, 60);
+}
+function popClose(){
+  if(kpop.hidden) return; kpop.classList.remove('on'); var a = kpA; kpA = null;
+  clearTimeout(kpT); kpT = setTimeout(function(){ if(!kpop.classList.contains('on')) kpop.hidden = true; }, 260);
+  if(a && a.focus) try{ a.focus({ preventScroll:true }); }catch(e){}
+}
+$('#kpop .kp-bg').addEventListener('pointerdown', popClose);
+document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !kpop.hidden){ e.stopPropagation(); popClose(); } }, true);
+window.addEventListener('resize', popPlace);
+
+/* سرعت پخش (uvr04-spt) */
+function rateLbl(r){ return fa(r).replace('.', '٫') + '×'; }
+function openRatePop(a){
+  var fs = h('fieldset', 'uvr04-spt kc'), i0 = Math.max(0, RATES.indexOf(S.rate));
+  fs.innerHTML = '<legend>سرعت پخش</legend><div class="br"><span class="ln" aria-hidden="true"></span>' + RATES.map(function(r, i){ return '<label><input type="radio" name="kspt" value="' + i + '"' + (i === i0 ? ' checked' : '') + '><span>' + rateLbl(r) + '</span></label>'; }).join('') + '</div>';
+  fs.style.setProperty('--i', i0);
+  var br = fs.querySelector('.br');
+  br.addEventListener('pointermove', function(e){ var r = br.getBoundingClientRect(); br.style.setProperty('--x', (e.clientX - r.left) / r.width * 100 + '%'); br.style.setProperty('--y', (e.clientY - r.top) / r.height * 100 + '%'); });
+  [].forEach.call(fs.querySelectorAll('input'), function(inp, i){ inp.addEventListener('change', function(){ fs.style.setProperty('--i', i); S.rate = RATES[i]; applyRate(); savePrefs(); setTimeout(popClose, 420); }); });
+  popOpen(a, fs);
+}
+
+/* زمان‌سنج خاموشی (uvr04-whl) */
+function sleepLbl(m){ return !m ? 'خاموش' : m === 60 ? '۱ ساعت' : m === 120 ? '۲ ساعت' : fa(m) + ' دقیقه'; }
+function openSleepPop(a){
+  var fs = h('fieldset', 'uvr04-whl kc'), i0 = Math.max(0, SLEEPS.indexOf(S.sleepMin)), idx = i0, tm = 0;
+  fs.innerHTML = '<legend>زمان‌سنج خاموشی</legend><div class="wh"><span class="bd" aria-hidden="true"></span><div class="ls">' + SLEEPS.map(function(m, i){ return '<label style="--n:' + i + '"><input type="radio" name="kwhl" value="' + i + '"' + (i === i0 ? ' checked' : '') + '><span>' + sleepLbl(m) + '</span></label>'; }).join('') + '</div></div>';
+  fs.style.setProperty('--i', i0);
+  var inputs = [].slice.call(fs.querySelectorAll('input')), wh = fs.querySelector('.wh');
+  var ok = h('button', 'kp-ok'); ok.type = 'button'; ok.textContent = 'بدون تغییر'; fs.appendChild(ok);
+  ok.addEventListener('click', function(){ setSleep(SLEEPS[idx]); popClose(); });
+  function go(j){
+    j = clamp(j, 0, inputs.length - 1); if(j === idx) return; idx = j; inputs[j].checked = true; fs.style.setProperty('--i', j);
+    ok.textContent = idx === i0 && SLEEPS[idx] === S.sleepMin ? 'بدون تغییر' : (SLEEPS[idx] ? 'تنظیم: ' + sleepLbl(SLEEPS[idx]) : 'خاموش کردن زمان‌سنج');
+  }
+  inputs.forEach(function(inp, j){ inp.addEventListener('change', function(){ go(j); }); });
+  var lt = 0; wh.addEventListener('wheel', function(e){ e.preventDefault(); var n = Date.now(); if(n - lt < 110) return; lt = n; go(idx + (e.deltaY > 0 ? 1 : -1)); }, { passive:false });
+  var py = null, moved = false;
+  wh.addEventListener('pointerdown', function(e){ py = e.clientY; moved = false; });
+  wh.addEventListener('pointermove', function(e){ if(py == null) return; var d = e.clientY - py; if(Math.abs(d) >= 34){ moved = true; go(idx + (d < 0 ? 1 : -1)); py = e.clientY; } });
+  var up = function(){ py = null; }; wh.addEventListener('pointerup', up); wh.addEventListener('pointercancel', up); wh.addEventListener('pointerleave', up);
+  wh.addEventListener('click', function(e){
+    e.preventDefault(); e.stopPropagation();
+    if(moved){ moved = false; return; }
+    if(e.detail === 0) return;
+    var r = wh.getBoundingClientRect(), rh = inputs[0].parentNode.offsetHeight || 37;
+    go(idx + Math.round((e.clientY - (r.top + r.height / 2)) / rh));
+  }, true);
+  popOpen(a, fs);
+}
+
+/* ظاهر پلیر (uvr03-row) */
+function openThemePop(a){
+  var l = h('label', 'uvr03-row kc');
+  l.innerHTML = '<input type="checkbox" role="switch"' + (S.pt === 'soft' ? ' checked' : '') + '><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.2 6.3 6.3 2.2-6.3 2.2L12 19.5l-2.2-6.3L3.500 11l6.300-2.200z"/><path d="M19 15l.9 2.1L22 18l-2.100.9L19 21l-.9-2.100L16 18l2.100-.9z"/></svg></span><span class="bd"><b>ظاهر پلیر</b><span class="tx" aria-hidden="true"><i class="off">شیشه‌ای</i><i class="on">Soft Motion</i></span></span><span class="tr" aria-hidden="true"><span class="th"></span></span>';
+  var inp = l.querySelector('input');
+  inp.addEventListener('change', function(){ S.pt = inp.checked ? 'soft' : 'glass'; applyPT(); savePrefs(); wvQ(); setTimeout(popClose, 700); });
+  popOpen(a, l);
+}
+$('#bRate').onclick = function(){ openRatePop(this); };
+$('#bSleep').onclick = function(){ openSleepPop(this); };
+$('#bTheme').onclick = function(){ openThemePop(this); };
+
+/* ---- پنجره‌های تأیید ---- */
+function ovOpen(ov){ document.body.appendChild(ov); void ov.offsetWidth; ov.classList.add('on'); }
+function ovClose(ov, fb){ ov.classList.remove('on'); setTimeout(function(){ if(ov.parentNode) ov.parentNode.removeChild(ov); }, 260); if(fb && fb.focus) try{ fb.focus({ preventScroll:true }); }catch(e){} }
+function ovKeys(ov, cancel){
+  ov.addEventListener('keydown', function(e){
+    if(e.key === 'Escape'){ e.preventDefault(); e.stopPropagation(); cancel(); return; }
+    if(e.key !== 'Tab') return;
+    var f = [].slice.call(ov.querySelectorAll('button:not([disabled])')); if(!f.length) return;
+    if(!ov.contains(document.activeElement)){ e.preventDefault(); f[0].focus(); }
+    else if(e.shiftKey && document.activeElement === f[0]){ e.preventDefault(); f[f.length - 1].focus(); }
+    else if(!e.shiftKey && document.activeElement === f[f.length - 1]){ e.preventDefault(); f[0].focus(); }
+  });
+}
+/* نگه‌دارید تا تأیید شود */
+function holdConfirm(o){
+  return new Promise(function(res){
+    var fb = document.activeElement, HOLD = o.ms || 1500, p = 0, holding = false, done = false, raf = 0, t0 = 0, p0 = 0, ct = 0;
+    var ov = h('div', 'hc'); if(o.color) ov.style.setProperty('--hc', o.color);
+    ov.innerHTML = '<div class="hc-bg"></div><div class="hc-p" role="alertdialog" aria-modal="true"><div class="hc-h"><span class="hc-i">' + SV(TRASH_P, 1.6) + '</span><h2></h2></div><p></p><button type="button" class="hc-hold"><span class="hc-l"></span><span class="hc-f" aria-hidden="true"><span class="hc-l"></span></span></button><button type="button" class="hc-x" data-autofocus>انصراف</button></div>';
+    ov.querySelector('h2').textContent = o.title; var pp = ov.querySelector('.hc-p > p'); pp.textContent = o.msg || ''; pp.hidden = !o.msg;
+    var btn = ov.querySelector('.hc-hold'), ls = ov.querySelectorAll('.hc-l');
+    btn.setAttribute('aria-label', (o.label || 'برای حذف نگه دارید') + ' (فشار و نگه‌داشتن)');
+    function paint(st){ var tx = st === 'done' ? (o.done || 'حذف شد') : st === 'hold' ? 'همین‌طور نگه دارید…' : (o.label || 'برای حذف نگه دارید'); [].forEach.call(ls, function(l){ l.innerHTML = SV(st === 'done' ? CHECK_P : TRASH_P, 1.8) + '<span></span>'; l.lastChild.textContent = tx; }); btn.classList.toggle('holding', st === 'hold'); }
+    function set(v){ btn.style.setProperty('--p', v.toFixed(4)); }
+    function frame(now){ if(!holding) return; p = Math.min(1, p0 + (now - t0) / HOLD); set(p); if(p >= 1) complete(); else raf = requestAnimationFrame(frame); }
+    function start(){ if(done || holding) return; holding = true; p0 = p; t0 = performance.now(); paint('hold'); cancelAnimationFrame(raf); raf = requestAnimationFrame(frame); }
+    function cancel(){
+      if(done || !holding) return; holding = false; cancelAnimationFrame(raf); paint('idle');
+      var from = p, s = performance.now();
+      (function back(now){ if(holding || done) return; var k = Math.min(1, (now - s) / 380), e = 1 - Math.pow(1 - k, 3); p = from * (1 - e); set(p); if(k < 1) raf = requestAnimationFrame(back); })(s);
+    }
+    function complete(){
+      done = true; holding = false; p = 1; set(1); paint('done'); try{ navigator.vibrate && navigator.vibrate(30); }catch(e){}
+      res(true); ct = setTimeout(function(){ ovClose(ov, null); }, 800);
+    }
+    function dismiss(){ if(done) return; cancelAnimationFrame(raf); res(false); ovClose(ov, fb); }
+    paint('idle'); set(0);
+    btn.addEventListener('pointerdown', function(e){ if(e.button === 0 || e.pointerType !== 'mouse') start(); });
+    ['pointerup', 'pointerleave', 'pointercancel'].forEach(function(n){ btn.addEventListener(n, cancel); });
+    btn.addEventListener('contextmenu', function(e){ e.preventDefault(); });
+    btn.addEventListener('keydown', function(e){ if((e.key === ' ' || e.key === 'Enter') && !e.repeat){ e.preventDefault(); start(); } });
+    btn.addEventListener('keyup', function(e){ if(e.key === ' ' || e.key === 'Enter') cancel(); });
+    ov.querySelector('.hc-x').onclick = dismiss; ov.querySelector('.hc-bg').onclick = dismiss; ovKeys(ov, dismiss);
+    ovOpen(ov); setTimeout(function(){ var x = ov.querySelector('[data-autofocus]'); if(x) x.focus({ preventScroll:true }); }, 60);
+  });
+}
+/* کشیدن برای تأیید */
+function slideConfirm(o){
+  return new Promise(function(res){
+    var fb = document.activeElement, ov = h('div', 'hc'), ct = 0, fin = false;
+    ov.innerHTML = '<div class="hc-bg"></div><div class="hc-p" role="alertdialog" aria-modal="true"><div class="hc-h"><span class="hc-i">' + SV(TRASH_P, 1.6) + '</span><h2></h2></div><p></p><div class="uv-swp"><span class="tx"></span><span class="ok"></span><button class="kn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button></div><button type="button" class="hc-x" data-autofocus>انصراف</button></div>';
+    ov.querySelector('h2').textContent = o.title; var pp = ov.querySelector('.hc-p > p'); pp.textContent = o.msg || ''; pp.hidden = !o.msg;
+    var el = ov.querySelector('.uv-swp'), k = el.querySelector('.kn'); el.querySelector('.tx').textContent = o.label || 'برای حذف به چپ بکشید'; el.querySelector('.ok').textContent = o.done || 'حذف شد';
+    k.setAttribute('aria-label', o.label || 'تأیید حذف');
+    var sx = 0, dr = false, max = 0, p = 0, sc = 1;
+    function set(v){ p = clamp(v, 0, 1); el.style.setProperty('--p', p.toFixed(3)); el.style.setProperty('--x', (p * max).toFixed(1) + 'px'); }
+    function measure(){ max = el.clientWidth - k.offsetWidth - parseFloat(getComputedStyle(el).paddingLeft) * 2; sc = el.getBoundingClientRect().width / el.offsetWidth || 1; }
+    function done(){ if(fin) return; fin = true; measure(); el.classList.add('is-done'); set(1); try{ navigator.vibrate && navigator.vibrate(30); }catch(e){} res(true); ct = setTimeout(function(){ ovClose(ov, null); }, 900); }
+    k.addEventListener('pointerdown', function(e){ if(fin) return; measure(); dr = true; sx = e.clientX; try{ k.setPointerCapture(e.pointerId); }catch(x){} el.classList.add('is-drag'); });
+    k.addEventListener('pointermove', function(e){ if(dr) set((sx - e.clientX) / sc / max); });
+    var up = function(){ if(!dr) return; dr = false; el.classList.remove('is-drag'); if(p > .85) done(); else set(0); };
+    k.addEventListener('pointerup', up); k.addEventListener('pointercancel', up);
+    k.addEventListener('keydown', function(e){ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); done(); } });
+    function dismiss(){ if(fin) return; res(false); ovClose(ov, fb); }
+    ov.querySelector('.hc-x').onclick = dismiss; ov.querySelector('.hc-bg').onclick = dismiss; ovKeys(ov, dismiss);
+    ovOpen(ov); setTimeout(function(){ var x = ov.querySelector('[data-autofocus]'); if(x) x.focus({ preventScroll:true }); }, 60);
+  });
+}
+
+/* ---- دسته‌بندی (uvr12-ch) ---- */
+function mkChipRow(wid, sid){
+  var w = $('#' + wid), sc = $('#' + sid), bh = function(){ return reduceMo ? 'auto' : 'smooth'; };
+  function up(){
+    if(w.hidden) return; var max = sc.scrollWidth - sc.clientWidth, s = Math.abs(sc.scrollLeft), a = s > 4, b = s < max - 4;
+    w.classList.toggle('fr', a); w.classList.toggle('fl', b); w.querySelector('.ar.r').tabIndex = a ? 0 : -1; w.querySelector('.ar.l').tabIndex = b ? 0 : -1;
+  }
+  w.querySelector('.ar.r').onclick = function(){ sc.scrollBy({ left:sc.clientWidth * .6, behavior:bh() }); };
+  w.querySelector('.ar.l').onclick = function(){ sc.scrollBy({ left:-sc.clientWidth * .6, behavior:bh() }); };
+  sc.addEventListener('scroll', up, { passive:true });
+  if(window.ResizeObserver) new ResizeObserver(up).observe(sc);
+  return { fill:function(list, cur, pick){
+    sc.textContent = ''; if(!list.length){ w.hidden = true; return; } w.hidden = false;
+    list.forEach(function(c){
+      var b = h('button', 'c', c === 'all' ? 'همه' : c); b.type = 'button'; b.setAttribute('aria-pressed', String(cur === c));
+      b.onclick = function(){
+        [].forEach.call(sc.children, function(x){ x.setAttribute('aria-pressed', String(x === b)); });
+        var r = b.getBoundingClientRect(), r0 = sc.getBoundingClientRect(); sc.scrollBy({ left:(r.left + r.width / 2) - (r0.left + r0.width / 2), behavior:bh() });
+        pick(c);
+      };
+      sc.appendChild(b);
+    }); up();
+  } };
+}
+var rowCat = mkChipRow('chipsW', 'chips'), rowSub = mkChipRow('subW', 'subChips');
+var LIB_FIXED = ['دعاها', 'کربلایی رضا دارایی', 'کربلایی عرفان سلیمی'];
+function subsOf(cat){
+  var l = (cat !== 'دعاها' && LIB_FIXED.indexOf(cat) > -1) ? SUBORD.slice() : [];
+  MAIN.forEach(function(t){ if(t.cat === cat && t.sub && l.indexOf(t.sub) < 0) l.push(t.sub); });
+  return l.sort(function(a, b){ return subIx(a) - subIx(b) || a.localeCompare(b, 'fa'); });
+}
+function renderSubs(){
+  var subs = S.cat !== 'all' ? subsOf(S.cat) : [];
+  if(!subs.length) S.sub = 'all';
+  var have = {}; MAIN.forEach(function(t){ if(t.cat === S.cat && t.sub) have[t.sub] = 1; });
+  rowSub.fill(subs.length ? ['all'].concat(subs) : [], S.sub, function(c){ S.sub = c; renderList('main'); });
+  [].forEach.call($('#subChips').children, function(b){ var n = b.textContent; if(n !== 'همه' && !have[n]) b.classList.add('e'); });
+}
+function renderChips(){
+  var lc = libCats();
+  if(S.cat !== 'all' && lc.cats.indexOf(S.cat) < 0){ S.cat = 'all'; S.sub = 'all'; }
+  rowCat.fill([], 'all', function(){});
+  renderSubs();
+}
+
+/* ---- ۳حالته‌ی نما (uvr05-vi) ---- */
+var VWN = ['grid', 'list', 'compact'], VWL = ['کاشی', 'لیست', 'فشرده'];
+['main', 'mine', 'pl'].forEach(function(c){
+  var el = $('#viewT-' + c); if(!el) return;
+  el.className = 'uvr05-vi'; el.setAttribute('role', 'radiogroup'); el.setAttribute('aria-label', 'نوع نمایش');
+  el.innerHTML = '<span class="sg">' + VWN.map(function(n, i){ return '<label data-tip="' + VWL[i] + '"><input type="radio" name="vw-' + c + '" class="v' + i + '" aria-label="' + VWL[i] + '"><span class="g g' + i + '" aria-hidden="true"><i></i><i></i><i></i><i></i></span></label>'; }).join('') + '<span class="th" aria-hidden="true"><span class="g"><i></i><i></i><i></i><i></i></span></span></span>';
+  [].forEach.call(el.querySelectorAll('input'), function(inp, i){ inp.addEventListener('change', function(){ if(S.view === VWN[i]) return; S.view = VWN[i]; savePrefs(); renderAll(); if(S.plOpen) renderPlNow(); }); });
+});
+function paintTools(){
+  ['main', 'mine'].forEach(function(c){ var f = $('#favT-' + c); if(f){ f.innerHTML = icon('heart'); f.setAttribute('aria-pressed', String(S.favOnly[c])); } });
+  var vi = Math.max(0, VWN.indexOf(S.view));
+  ['main', 'mine', 'pl'].forEach(function(c){ var r = $('#viewT-' + c + ' .v' + vi); if(r && !r.checked) r.checked = true; });
+  var da = $('#delAll-mine'); if(da){ da.innerHTML = icon('trash'); da.hidden = !S.mine.length; }
+}
+['main', 'mine'].forEach(function(c){ $('#favT-' + c).onclick = function(){ S.favOnly[c] = !S.favOnly[c]; renderList(c); }; });
+
+/* ---- حذف از «موسیقی‌های من» ---- */
+function removeTrack(t){
+  holdConfirm({ title:'«' + t.title + '» پاک شود؟', msg:'این موسیقی از روی همین دستگاه پاک می‌شود و راه برگشتی ندارد.', label:'برای حذف نگه دارید', done:'حذف شد' }).then(function(v){
+    if(!v) return;
+    var keep = cur(), wasCur = keep && keyOf(keep) === keyOf(t);
+    tx('readwrite', function(s){ return s['delete'](t.id); }).then(function(){
+      S.mine = S.mine.filter(function(x){ return x.id !== t.id; });
+      var ck = keyOf(t); if(COV[ck]){ try{ URL.revokeObjectURL(COV[ck]); }catch(e){} } delete COV[ck];
+      S.queue = S.queue.filter(function(x){ return keyOf(x) !== keyOf(t); }); S.up = S.up.filter(function(x){ return keyOf(x) !== keyOf(t); });
+      if(wasCur){ audio.pause(); releaseUrl(); audio.removeAttribute('src'); S.idx = -1; resetNow(); closeSheet(); }
+      else if(keep){ S.idx = S.queue.indexOf(keep); S.hist = []; }
+      paintQN(); renderAll(); renderPl(); paintStorage(); toast('حذف شد', { s:'«' + t.title + '»', ic:'ok' });
+    }).catch(function(){ toast('حذف نشد'); });
+  });
+}
+function removeAllMine(){
+  if(!S.mine.length) return;
+  holdConfirm({ title:'همه‌ی موسیقی‌های من پاک شود؟', msg:fa(S.mine.length) + ' موسیقی از روی همین دستگاه پاک می‌شود و راه برگشتی ندارد.', label:'برای حذف همه نگه دارید', done:'همه پاک شد', ms:2000 }).then(function(v){
+    if(!v) return;
+    var c = cur(), wasCur = c && c.kind === 'mine', gone = S.mine.slice();
+    tx('readwrite', function(s){ return s.clear(); }).then(function(){
+      gone.forEach(function(t){ var ck = keyOf(t); if(COV[ck]){ try{ URL.revokeObjectURL(COV[ck]); }catch(e){} } delete COV[ck]; });
+      S.mine = [];
+      S.queue = S.queue.filter(function(x){ return x.kind !== 'mine'; }); S.up = S.up.filter(function(x){ return x.kind !== 'mine'; });
+      if(wasCur){ audio.pause(); releaseUrl(); audio.removeAttribute('src'); S.idx = -1; resetNow(); closeSheet(); }
+      else if(c){ S.idx = S.queue.indexOf(c); S.hist = []; }
+      paintQN(); renderAll(); renderPl(); paintStorage(); toast('همه‌ی موسیقی‌های من پاک شد', { s:fa(gone.length) + ' مورد', ic:'ok' });
+    }).catch(function(){ toast('حذف نشد'); });
+  });
+}
+$('#delAll-mine').onclick = removeAllMine;
+
+/* حذف لیست پخش با کشیدن */
+$('#plDel').onclick = function(){
+  var p = plById(S.plOpen); if(!p) return;
+  slideConfirm({ title:'لیست «' + p.name + '» پاک شود؟', msg:'فقط خود لیست پاک می‌شود؛ موسیقی‌ها سر جایشان می‌مانند.', label:'برای حذف به چپ بکشید', done:'لیست حذف شد' }).then(function(v){
+    if(!v) return; var i = PL.indexOf(p);
+    setTimeout(function(){
+      PL = PL.filter(function(x){ return x !== p; }); plSave(); S.plOpen = null; renderPlNow();
+      toast('لیست حذف شد', { s:'«' + p.name + '»', act:{ t:'بازگرداندن', fn:function(){ PL.splice(Math.min(i, PL.length), 0, p); plSave(); renderPlNow(); toast('لیست برگشت'); } } });
+    }, 700);
+  });
+};
+function plRemove(p, t){
+  var k = keyOf(t), i = p.keys.indexOf(k); p.keys = p.keys.filter(function(x){ return x !== k; }); plSave(); renderPlNow();
+  toast('از لیست برداشته شد', { s:'«' + t.title + '»', act:{ t:'بازگرداندن', fn:function(){ if(p.keys.indexOf(k) < 0){ p.keys.splice(Math.min(i, p.keys.length), 0, k); plSave(); renderPlNow(); } } } });
+}
+
+/* ---- انتخاب چندلیستی (uv-fam) ---- */
+function mnCustom(title, node){
+  $('#mnT').textContent = title; $('#mnBk').hidden = false;
+  var ul = $('#mnLs'); ul.textContent = ''; var li = h('li'); li.appendChild(node); ul.appendChild(li);
+}
+function openPlPicker(t){
+  var k = keyOf(t), fs = h('fieldset', 'uv-fam kc'), g;
+  fs.innerHTML = '<legend>افزودن به لیست‌های پخش</legend><div class="gr"></div><p class="ct"><span class="n"></span> <span>لیست انتخاب شده</span></p>';
+  g = fs.querySelector('.gr');
+  PL.forEach(function(p){
+    var l = h('label'), on = p.keys.indexOf(k) > -1;
+    l.innerHTML = '<input type="checkbox"' + (on ? ' checked' : '') + '><span class="tl">' + SV('<path d="M8 6h12M8 12h12M8 18h8M4 6h.01M4 12h.01M4 18h.01"/>', 1.8) + '<span class="nm"><span></span><small></small></span><b aria-hidden="true"></b></span>';
+    l.querySelector('.nm > span').textContent = p.name; l.querySelector('small').textContent = fa(plCount(p)) + ' آهنگ';
+    l._p = p; g.appendChild(l);
+  });
+  var nw = h('button', 'nw'); nw.type = 'button'; nw.innerHTML = '<span class="tl">' + SV('<path d="M12 5v14M5 12h14"/>', 1.8) + '<span class="nm">لیست جدید</span></span>';
+  nw.onclick = function(){ mnClose(); setTimeout(function(){ newPlaylist(t); }, 80); }; g.appendChild(nw);
+  var sv = h('button', 'btn', 'ذخیره'); sv.type = 'button'; fs.appendChild(sv);
+  sv.onclick = function(){
+    var add = 0, rem = 0;
+    [].forEach.call(g.querySelectorAll('label'), function(l){
+      var p = l._p, want = l.querySelector('input').checked, has = p.keys.indexOf(k) > -1;
+      if(want && !has){ p.keys.push(k); add++; } else if(!want && has){ p.keys = p.keys.filter(function(x){ return x !== k; }); rem++; }
+    });
+    plSave(); renderPl(); if(S.plOpen) renderList('pl'); mnClose();
+    if(add || rem) toast('لیست‌ها به‌روز شد', { s:(add ? fa(add) + ' افزوده' : '') + (add && rem ? ' · ' : '') + (rem ? fa(rem) + ' برداشته' : ''), ic:'music' }); 
+  };
+  mnCustom('افزودن به لیست پخش', fs);
+}
+
+/* ---- دکمه‌ی پخش قرصی در بنر (uvr01-ply) ---- */
+var heroGo = $('#heroGo'), heroPr = heroGo.querySelector('.pr'), hgRaf = 0, hgLast = -1;
+function paintHeroGo(){
+  hgRaf = 0; var t = heroTrack(), c = cur(), is = !!(t && c && keyOf(c) === keyOf(t)), pl = is && !audio.paused;
+  heroGo.setAttribute('aria-pressed', String(pl));
+  var f = is && audio.duration > 0 ? audio.currentTime / audio.duration : 0; f = Math.round(clamp(f, 0, 1) * 200) / 200;
+  if(f !== hgLast){ hgLast = f; heroPr.style.strokeDashoffset = String(1 - f); heroPr.style.opacity = f > 0 ? '1' : '0'; }
+}
+function hgQ(){ if(!hgRaf) hgRaf = requestAnimationFrame(paintHeroGo); }
+['timeupdate', 'play', 'pause', 'ended', 'loadedmetadata', 'emptied'].forEach(function(n){ audio.addEventListener(n, hgQ); });
+heroGo.onclick = function(){ var t = heroTrack(); if(!t) return; var c = cur(); if(c && keyOf(c) === keyOf(t)) toggle(); else playFrom('main', t); };
+
+/* ---- هشدار پایان زمان‌سنج (uv-qbt) و موسیقی تازه (uv-qup) ---- */
+var kcd = $('#kcd'), kcdT = 0;
+function kcdShow(node, ms){
+  clearTimeout(kcdT); kcd.className = 'kcd ' + node.cls; kcd.textContent = ''; kcd.appendChild(node.el); kcd.hidden = false; void kcd.offsetWidth; kcd.classList.add('in');
+  if(ms) kcdT = setTimeout(kcdHide, ms);
+}
+function kcdHide(){ clearTimeout(kcdT); kcd.classList.remove('in'); setTimeout(function(){ if(!kcd.classList.contains('in')) kcd.hidden = true; }, 600); }
+function sleepWarn(){
+  if(!S.sleepMin || audio.paused) return;
+  var f = document.createDocumentFragment(), w = h('div');
+  w.style.display = 'contents';
+  w.innerHTML = '<span class="bt" aria-hidden="true"><i></i></span><span class="tx"><b>زمان‌سنج خاموشی</b><small>پخش تا ۳۰ ثانیه‌ی دیگر متوقف می‌شود</small></span><label class="sw"><span>۱۰ دقیقه بیشتر</span><input type="checkbox" role="switch"><i></i></label>';
+  w.querySelector('input').addEventListener('change', function(e){ if(e.target.checked){ setSleep(10, true); toast('۱۰ دقیقه‌ی دیگر تمدید شد', { ic:'info' }); setTimeout(kcdHide, 900); } });
+  kcd.setAttribute('role', 'alert'); kcdShow({ cls:'qbt', el:w }, 12000);
+}
+function showNew(nw){
+  var w = h('div'); w.style.display = 'contents';
+  w.innerHTML = '<span class="ic" aria-hidden="true">' + SV('<path d="M12 3v12M7.500 10.500L12 15l4.500-4.500"/><path d="M4 17v1.500A2.500 2.500 0 0 0 6.500 21h11a2.500 2.500 0 0 0 2.500-2.500V17"/>', 1.8) + '</span><div class="tx"><b></b><details><summary>چه چیزهایی؟</summary><ul></ul></details></div><button type="button" class="go"><span class="a">مشاهده</span><span class="b"><i></i></span><span class="c">' + SV(CHECK_P, 3) + '</span></button>';
+  w.querySelector('b').textContent = fa(nw.length) + ' موسیقی تازه اضافه شد';
+  var ul = w.querySelector('ul'); nw.slice(0, 4).forEach(function(t){ ul.appendChild(h('li', '', t.title)); }); if(nw.length > 4) ul.appendChild(h('li', '', 'و ' + fa(nw.length - 4) + ' مورد دیگر…'));
+  var go = w.querySelector('.go'); kcd.setAttribute('role', 'status');
+  go.onclick = function(){
+    if(go.classList.contains('ld') || go.classList.contains('ok')) return; go.classList.add('ld');
+    setTimeout(function(){
+      go.classList.remove('ld'); go.classList.add('ok'); go.setAttribute('aria-label', 'انجام شد');
+      setTimeout(function(){
+        kcdHide(); setTab('main'); S.cat = nw[0].cat || 'all'; S.sub = 'all'; renderChips(); S.favOnly.main = false; $('#q-main').value = ''; S.q.main = ''; S.lim.main = Math.max(S.lim.main || CHUNK, MAIN.length); renderList('main');
+        var r = document.querySelector('.row[data-k="' + keyOf(nw[0]) + '"]'); if(r){ r.scrollIntoView({ block:'center', behavior:reduceMo ? 'auto' : 'smooth' }); r.classList.add('flash'); setTimeout(function(){ r.classList.remove('flash'); }, 1700); }
+      }, 700);
+    }, 900);
+  };
+  kcdShow({ cls:'qup', el:w }, 14000);
+}
+function checkNew(){
+  if(!MAIN.length) return;
+  var keys = MAIN.map(keyOf), seen = null; try{ seen = JSON.parse(lsGet('kzm-media-seen') || 'null'); }catch(e){}
+  if(seen && seen.length && !S.newShown){
+    var set = {}; seen.forEach(function(k){ set[k] = 1; });
+    var nw = MAIN.filter(function(t){ return !set[keyOf(t)]; });
+    if(nw.length){ S.newShown = 1; setTimeout(function(){ showNew(nw); }, 1400); }
+  }
+  lsSet('kzm-media-seen', JSON.stringify(keys));
+}
+
+
+/* ===== سقف ۵۰ مگابایت برای «موسیقی‌های من» ===== */
+var MINE_MAX = 50 * 1048576;
+function mineUsed(){ return S.mine.reduce(function(a, t){ return a + (t.size || 0); }, 0); }
+function paintStorage(){
+  var el = $('#storage'); if(!S.dbOk){ el.textContent = ''; el.classList.remove('lim'); return; }
+  var used = mineUsed(), pc = Math.min(100, used / MINE_MAX * 100);
+  el.classList.add('lim');
+  el.innerHTML = '<span class="sl"></span><span class="bar"><i></i></span><span class="note"><span class="nt"></span><button type="button" class="inf" aria-label="توضیح محدودیت">؟</button></span>';
+  el.querySelector('.sl').textContent = (S.mine.length ? fa(S.mine.length) + ' آهنگ · ' : '') + mb(used) + ' از ' + fa(50) + ' مگابایت';
+  var bar = el.querySelector('.bar'); bar.style.setProperty('--w', pc.toFixed(1) + '%'); bar.classList.toggle('full', pc >= 95);
+  el.querySelector('.nt').textContent = 'حداکثر ۵۰ مگابایت برای هر نفر، به علت محدودیت';
+  el.querySelector('.inf').onclick = function(){
+    var d = h('div', 'kp-tx'); d.textContent = 'به علت محدودیت‌های سایت';
+    popOpen(this, d);
+  };
+}
+
+/* ===== ذخیره‌شده‌ها (نشانک در پلیر) ===== */
+var bSave = $('#bSave');
+function savedPl(create){
+  var p = null; PL.forEach(function(x){ if(x.id === 'saved') p = x; });
+  if(!p && create){ p = { id:'saved', name:'ذخیره‌شده‌ها', keys:[] }; PL.unshift(p); }
+  return p;
+}
+function paintSave(){
+  var c = cur(), p = savedPl(false), on = !!(c && p && p.keys.indexOf(keyOf(c)) > -1);
+  bSave.setAttribute('aria-pressed', String(on)); bSave.querySelector('span').textContent = on ? 'ذخیره شد' : 'ذخیره';
+}
+bSave.onclick = function(){
+  var c = cur(); if(!c) return; var p = savedPl(true), k = keyOf(c), i = p.keys.indexOf(k);
+  if(i > -1){ p.keys.splice(i, 1); toast('از ذخیره‌شده‌ها برداشته شد', { ic:'info' }); }
+  else { p.keys.push(k); toast('در «ذخیره‌شده‌ها» نگه داشته شد', { ic:'music' }); }
+  plSave(); renderPl(); if(S.plOpen) renderList('pl'); paintSave();
+};
+audio.addEventListener('loadstart', paintSave); audio.addEventListener('emptied', paintSave);
+
+
+
+/* ===== صفحه‌ی بخش‌ها: دعاها، مداحان ===== */
+var libPanel = $('#panel-main'), libHome = $('#libHome'), libBar = $('#libBar');
+function libCats(){
+  var cats = LIB_FIXED.slice(), cnt = {}; LIB_FIXED.forEach(function(c){ cnt[c] = 0; });
+  MAIN.forEach(function(t){ if(!t.cat) return; if(cats.indexOf(t.cat) < 0){ cats.push(t.cat); cnt[t.cat] = 0; } cnt[t.cat]++; });
+  return { cats:cats, cnt:cnt };
+}
+function libGo(cat){
+  S.cat = cat; S.sub = 'all'; renderChips(); renderList('main');
+  try{ history.pushState({ kzmLib:1 }, ''); }catch(e){}
+  var t = $('#libBar'); if(t && t.scrollIntoView && !reduceMo) { var y = libBar.getBoundingClientRect().top; if(y < 0 || y > innerHeight * .6) window.scrollTo({ top:window.scrollY + y - 80, behavior:'smooth' }); }
+}
+function libHomeGo(fromPop){
+  if(!fromPop && history.state && history.state.kzmLib){ try{ history.back(); return; }catch(e){} }
+  S.cat = 'all'; S.sub = 'all'; renderChips(); renderList('main');
+}
+$('#libBk').onclick = function(){ libHomeGo(false); };
+window.addEventListener('popstate', function(){ if(S.cat !== 'all' && !(history.state && (history.state.kzmLib || history.state.kzmSheet))) libHomeGo(true); });
+var LIB_ICON = { 'دعاها':'<path d="M12 3.5l1.9 5 5.3.4-4.1 3.4 1.3 5.2L12 14.800 7.600 17.500l1.300-5.200L4.800 8.900l5.300-.4z"/>', mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/>' };
+function libMode(items){
+  var lc = libCats(), home = S.cat === 'all' && !S.q.main && !S.favOnly.main;
+  libPanel.classList.toggle('home', home); libHome.hidden = !home; libBar.hidden = S.cat === 'all';
+  if(!libBar.hidden){ $('#libT').textContent = S.cat; $('#libC').textContent = fa(items.length) + ' موسیقی'; }
+  if(home){
+    var sig = S.listState + '#' + lc.cats.map(function(c){ return c + lc.cnt[c]; }).join('|');
+    if(libHome._sig !== sig){
+      libHome._sig = sig; libHome.textContent = ''; var alt = 0;
+      lc.cats.forEach(function(c, i){
+        var wide = c === 'دعاها', b = h('button', 'lc' + (wide ? ' wide' : (alt++ % 2 ? ' alt' : ''))); b.type = 'button'; b.style.setProperty('--d', (i * 70) + 'ms');
+        var subs = subsOf(c), sc = {}; MAIN.forEach(function(t){ if(t.cat === c && t.sub) sc[t.sub] = (sc[t.sub] || 0) + 1; });
+        b.innerHTML = '<span class="lc-i" aria-hidden="true"></span><span class="lc-t"><b></b><small></small>' + (!wide && subs.length ? '<span class="lc-tags"></span>' : '') + '</span>' + (wide ? '<span class="lc-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></span>' : '');
+        b.querySelector('.lc-i').innerHTML = SV(LIB_ICON[wide ? c : 'mic'], 1.8);
+        var n = lc.cnt[c]; b.classList.toggle('na', !n);
+        b.querySelector('b').textContent = c; b.querySelector('small').textContent = n ? fa(n) + (wide ? ' دعا' : ' موسیقی') : (S.listState === 'loading' ? 'در حال بارگذاری…' : 'فعلاً موجود نیست');
+        var tg = b.querySelector('.lc-tags'); if(tg) subs.forEach(function(x){ var e = h('i', sc[x] ? '' : 'z', x + (sc[x] ? ' ' + fa(sc[x]) : '')); tg.appendChild(e); });
+        b.setAttribute('aria-label', c + '، ' + (n ? fa(n) + ' مورد' : 'فعلاً موجود نیست')); b.onclick = function(){ libGo(c); }; libHome.appendChild(b);
+      });
+    }
+  }
+  return home;
 }
 
 if(CFG.home) $('#backLink').href = CFG.home;
@@ -1716,7 +3167,10 @@ sizeHeader(); setTab(S.tab, true); renderAll(); loadAuto();
 if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ sizeHeader(); });
 setTimeout(function(){ crHint = false; paintCrumbs(); }, 2800);
 db().then(function(){ return tx('readonly', function(s){ return s.getAll(); }); }).then(function(all){
-  S.mine = all || []; sortMine(); renderList('mine'); paintStorage();
+  S.mine = (all || []).map(function(t){ t.kind = 'mine'; return t; }); sortMine();
+  /* مهاجرت کلیدهای قدیمی (علاقه‌مندی/لیست پخش) که به‌جای mine با undefined ذخیره شده بودند */
+  (function(){ var ch = false; Object.keys(FAV).forEach(function(k){ if(k.indexOf('undefined:') === 0){ delete FAV[k]; FAV['mine:' + k.slice(10)] = 1; ch = true; } }); if(ch) lsSet('kzm-media-fav', JSON.stringify(Object.keys(FAV)));
+    var c2 = false; PL.forEach(function(p){ p.keys = p.keys.map(function(k){ if(k.indexOf('undefined:') === 0){ c2 = true; return 'mine:' + k.slice(10); } return k; }); }); if(c2) plSave(); })(); renderList('mine'); paintStorage(); renderPl(); tryResume();
 }).catch(function(){ S.dbOk = false; renderList('mine'); drop.style.opacity = '.5'; });
 
 })();
