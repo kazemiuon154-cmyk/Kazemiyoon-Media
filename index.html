@@ -1317,6 +1317,21 @@ body:has(.sheet.open) #toast.toast.show{transform:translate(-50%,0) scale(1)}
 @keyframes eqbo{from{transform:scaleY(.3)}to{transform:scaleY(1)}}
 body:has(.mini.playing) #bEq:not(.rt) .eqb s{animation:eqbo .7s ease-in-out var(--d,0s) infinite alternate}
 @media (prefers-reduced-motion:reduce){body:has(.mini.playing) #bEq:not(.rt) .eqb s{animation:none}}
+
+/* patch23: صفحه‌های خیلی کوچک و افقی */
+@media (max-width:360px){
+  .mini{padding:0 6px 0 8px;gap:3px}
+  .mini-txt{min-width:0;flex:1}
+  .mini-txt b{font-size:12px}.mini-txt small{font-size:10.5px}
+  .mcv{width:38px;height:38px}.mini-cv{width:32px;height:32px}
+  .mplay{width:36px;height:36px}#miniNext{width:30px;height:30px}
+}
+.mini-txt b,.mini-txt small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (max-height:600px){
+  .sheet-scroll,.sheet.pres .sheet-scroll{overflow-y:auto;touch-action:pan-y;overscroll-behavior:contain}
+  .sheet:not(.pres) .art{width:84px!important;height:84px!important}
+}
+.eqp{max-height:calc(100dvh - 24px);overflow-y:auto;overscroll-behavior:contain}
 </style>
 <script>
 /* ===== تنظیمات کاظمیون مدیا =====
@@ -2625,7 +2640,13 @@ function ghDir(info, path){
   var u = 'https://api.github.com/repos/' + info.owner + '/' + info.name + '/contents/' + path.split('/').map(encodeURIComponent).join('/') + (info.branch ? '?ref=' + encodeURIComponent(info.branch) : '');
   return fetch(u, { headers:{ Accept:'application/vnd.github+json' } }).then(function(r){ if(!r.ok) throw new Error('gh' + r.status); return r.json(); });
 }
-var SUBORD = ['روضه', 'شور', 'تک', 'مدح', 'ذکر'];
+var SUBORD = ['روضه', 'شور', 'تک', 'مدح', 'ذکر', 'Ai', 'هیئت کاظمیون'];
+var MISC = 'مداحی متفرقه', AICAT = 'Ai';
+/* یکسان‌سازی نام پوشه‌ها: ی/ک عربی، نیم‌فاصله، «مداحی‌های متفرقه» و … */
+function nrm(x){ return String(x || '').replace(/ي/g, 'ی').replace(/ك/g, 'ک').replace(/[\u200c\u200f_]+/g, ' ').replace(/\s+/g, ' ').trim(); }
+function isAi(x){ var n = nrm(x).replace(/هیأت|هیت/, 'هیئت'); return /^a\.?i\.?$/i.test(n) || /^a\.?i\.?\b/i.test(n) || (/^هیئت/.test(n) && /کاظمیون/.test(n)); }
+function canonCat(c){ var n = nrm(c); if(isAi(c)) return AICAT; if(/^مداحی/.test(n) && /متفرقه/.test(n)) return MISC; return c; }
+function canonSub(x){ return x; }
 function scanWalk(info, path, rel){
   return ghDir(info, path).then(function(items){
     var out = [], jobs = [];
@@ -2653,7 +2674,7 @@ function fromEntry(e){
   var it = e.it, base = it.name.replace(/\.[a-z0-9]+$/i, '').replace(/_+/g, ' ').replace(/\s+/g, ' ').trim();
   var parts = base.split(/\s+[-–—]\s+/), artist = '', title = base;
   if(parts.length > 1){ artist = parts[0]; title = parts.slice(1).join(' - '); }
-  var t = { id:'gh:' + it.path, kind:'main', title:title, artist:artist, cat:e.cat, sub:e.sub || '', src:it.path.split('/').map(encodeURIComponent).join('/'), sha:it.sha, size:it.size, dur:0, ext:(/\.([a-z0-9]+)$/i.exec(it.name) || [,''])[1].toLowerCase() };
+  var t = { id:'gh:' + it.path, kind:'main', title:title, artist:artist, cat:(canonCat(e.cat) === MISC && isAi(e.sub || '')) ? AICAT : canonCat(e.cat), sub:((canonCat(e.cat) === MISC || canonCat(e.cat) === AICAT) ? ((canonCat(e.cat) === MISC && isAi(e.sub || '')) || canonCat(e.cat) === AICAT && isAi(e.sub || '') ? '' : (e.sub || '')) : (e.sub || '')), src:it.path.split('/').map(encodeURIComponent).join('/'), sha:it.sha, size:it.size, dur:0, ext:(/\.([a-z0-9]+)$/i.exec(it.name) || [,''])[1].toLowerCase() };
   var m = META[it.sha]; if(m){ if(m.t) t.title = m.t; if(m.a) t.artist = m.a; t.dur = m.d || 0; t.id3 = !!m.i; }
   return t;
 }
@@ -2925,8 +2946,10 @@ function eqBuild(){
   var AC = window.AudioContext || window.webkitAudioContext; if(!AC || !eqSafe()) return null;
   try{
     var c = new AC(), src = c.createMediaElementSource(audio), fl = EQF.map(function(f, i){ var x = c.createBiquadFilter(); x.type = EQT[i]; x.frequency.value = f; if(EQT[i] === 'peaking') x.Q.value = 1; return x; });
-    var pre = c.createGain(), lim = c.createDynamicsCompressor(), an = c.createAnalyser();
-    lim.threshold.value = -4; lim.knee.value = 0; lim.ratio.value = 14; lim.attack.value = .003; lim.release.value = .2;
+    var pre = c.createGain(), lim = c.createWaveShaper(), an = c.createAnalyser(), cv = new Float32Array(2049);
+    /* محافظ نرم: تا ۰٫۸ کاملاً شفاف (بدون تغییر بلندی)، فقط قله‌های بالاتر نرم می‌شوند */
+    for(var q = 0; q < 2049; q++){ var xx = q / 1024 - 1, ax = Math.abs(xx); cv[q] = ax < .8 ? xx : (xx < 0 ? -1 : 1) * (.8 + .2 * Math.tanh((ax - .8) / .2)); }
+    lim.curve = cv;
     an.fftSize = 128; an.smoothingTimeConstant = .72;
     src.connect(fl[0]); for(var i = 0; i < 4; i++) fl[i].connect(fl[i + 1]);
     fl[4].connect(pre); pre.connect(lim); lim.connect(an); lim.connect(c.destination);
@@ -2957,7 +2980,7 @@ function eqApply(){
   var g = eqGains(), t = eqG.c.currentTime, mx = Math.max(0, g[0], g[1], g[2], g[3], g[4]);
   if(eqG.c.state === 'suspended') eqG.c.resume().catch(function(){});
   eqG.fl.forEach(function(x, i){ x.gain.setTargetAtTime(g[i], t, .08); });
-  eqG.pre.gain.setTargetAtTime(Math.pow(10, -mx * .6 / 20), t, .08);
+  eqG.pre.gain.setTargetAtTime(Math.pow(10, -mx * .75 / 20), t, .08);
   eqWatch();
 }
 /* پاسخ فرکانسی (RBJ) برای رسم منحنی */
@@ -3146,9 +3169,9 @@ function mkChipRow(wid, sid){
   } };
 }
 var rowCat = mkChipRow('chipsW', 'chips'), rowSub = mkChipRow('subW', 'subChips');
-var LIB_FIXED = ['دعاها', 'کربلایی رضا دارایی', 'کربلایی عرفان سلیمی'];
+var LIB_FIXED = ['دعاها', 'کربلایی رضا دارایی', 'کربلایی عرفان سلیمی', MISC, AICAT];
 function subsOf(cat){
-  var l = (cat !== 'دعاها' && LIB_FIXED.indexOf(cat) > -1) ? SUBORD.slice() : [];
+  var l = (cat !== 'دعاها' && cat !== MISC && cat !== AICAT && LIB_FIXED.indexOf(cat) > -1) ? SUBORD.slice(0, 5) : [];
   MAIN.forEach(function(t){ if(t.cat === cat && t.sub && l.indexOf(t.sub) < 0) l.push(t.sub); });
   return l.sort(function(a, b){ return subIx(a) - subIx(b) || a.localeCompare(b, 'fa'); });
 }
@@ -3373,11 +3396,11 @@ function libHomeGo(fromPop){
 }
 $('#libBk').onclick = function(){ libHomeGo(false); };
 window.addEventListener('popstate', function(){ if(S.cat !== 'all' && !(history.state && (history.state.kzmLib || history.state.kzmSheet))) libHomeGo(true); });
-var LIB_ICON = { 'دعاها':'<path d="M12 3.5l1.9 5 5.3.4-4.1 3.4 1.3 5.2L12 14.800 7.600 17.500l1.300-5.200L4.800 8.900l5.300-.4z"/>', mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/>' };
+var LIB_ICON = { ai:'<path d="M12 3l1.8 4.7L18.500 9.500l-4.700 1.800L12 16l-1.800-4.700L5.500 9.500l4.700-1.800z"/><path d="M18.500 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/>', misc:'<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>', 'دعاها':'<path d="M12 3.5l1.9 5 5.3.4-4.1 3.4 1.3 5.2L12 14.800 7.600 17.500l1.300-5.200L4.800 8.900l5.300-.4z"/>', mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/>' };
 function libMode(items){
   var lc = libCats(), home = S.cat === 'all' && !S.q.main && !S.favOnly.main;
   libPanel.classList.toggle('home', home); libHome.hidden = !home; libBar.hidden = S.cat === 'all';
-  if(!libBar.hidden){ $('#libT').textContent = S.cat; $('#libC').textContent = fa(items.length) + ' موسیقی'; }
+  if(!libBar.hidden){ $('#libT').textContent = S.cat === AICAT ? 'Ai / هیئت کاظمیون' : S.cat; $('#libC').textContent = fa(items.length) + ' موسیقی'; }
   if(home){
     var sig = S.listState + '#' + lc.cats.map(function(c){ return c + lc.cnt[c]; }).join('|');
     if(libHome._sig !== sig){
@@ -3386,9 +3409,9 @@ function libMode(items){
         var wide = c === 'دعاها', b = h('button', 'lc' + (wide ? ' wide' : (alt++ % 2 ? ' alt' : ''))); b.type = 'button'; b.style.setProperty('--d', (i * 70) + 'ms');
         var subs = subsOf(c), sc = {}; MAIN.forEach(function(t){ if(t.cat === c && t.sub) sc[t.sub] = (sc[t.sub] || 0) + 1; });
         b.innerHTML = '<span class="lc-i" aria-hidden="true"></span><span class="lc-t"><b></b><small></small>' + (!wide && subs.length ? '<span class="lc-tags"></span>' : '') + '</span>' + (wide ? '<span class="lc-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></span>' : '');
-        b.querySelector('.lc-i').innerHTML = SV(LIB_ICON[wide ? c : 'mic'], 1.8);
+        b.querySelector('.lc-i').innerHTML = SV(LIB_ICON[c === MISC ? 'misc' : c === AICAT ? 'ai' : (wide ? c : 'mic')], 1.8);
         var n = lc.cnt[c]; b.classList.toggle('na', !n);
-        b.querySelector('b').textContent = c; b.querySelector('small').textContent = n ? fa(n) + (wide ? ' دعا' : ' موسیقی') : (S.listState === 'loading' ? 'در حال بارگذاری…' : 'فعلاً موجود نیست');
+        b.querySelector('b').textContent = c === AICAT ? 'Ai / هیئت کاظمیون' : c; b.querySelector('small').textContent = n ? fa(n) + (c === 'دعاها' ? ' دعا' : ' موسیقی') : (S.listState === 'loading' ? 'در حال بارگذاری…' : 'فعلاً موجود نیست');
         var tg = b.querySelector('.lc-tags'); if(tg) subs.forEach(function(x){ var e = h('i', sc[x] ? '' : 'z', x + (sc[x] ? ' ' + fa(sc[x]) : '')); tg.appendChild(e); });
         b.setAttribute('aria-label', c + '، ' + (n ? fa(n) + ' مورد' : 'فعلاً موجود نیست')); b.onclick = function(){ libGo(c); }; libHome.appendChild(b);
       });
