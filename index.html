@@ -1732,8 +1732,8 @@ function applyRowCover(cv, u){
 function lazyCover(li, cv, t){
   var k = keyOf(t);
   if(COV[k]){ applyRowCover(cv, COV[k]); return; }
-  if(COV[k] === '' ) return;
-  li._go = function(){ if(navigator.connection && navigator.connection.saveData) return; covQ.push(function(){ if(!li.isConnected) return Promise.resolve(); return coverUrl(t).then(function(u){ if(u) applyRowCover(cv, u); updateHero(); }); }); covPump(); };
+  if(COV[k] === ''){ applyRowCover(cv, DEF_COVER); return; }
+  li._go = function(){ if(navigator.connection && navigator.connection.saveData) return; covQ.push(function(){ if(!li.isConnected) return Promise.resolve(); return coverUrl(t).then(function(u){ applyRowCover(cv, u || DEF_COVER); updateHero(); }); }); covPump(); };
   if(covIO) covIO.observe(li); else li._go();
 }
 /* رنگ غالبِ کاور */
@@ -2675,6 +2675,7 @@ function fromEntry(e){
   var parts = base.split(/\s+[-–—]\s+/), artist = '', title = base;
   if(parts.length > 1){ artist = parts[0]; title = parts.slice(1).join(' - '); }
   var t = { id:'gh:' + it.path, kind:'main', title:title, artist:artist, cat:(canonCat(e.cat) === MISC && isAi(e.sub || '')) ? AICAT : canonCat(e.cat), sub:((canonCat(e.cat) === MISC || canonCat(e.cat) === AICAT) ? ((canonCat(e.cat) === MISC && isAi(e.sub || '')) || canonCat(e.cat) === AICAT && isAi(e.sub || '') ? '' : (e.sub || '')) : (e.sub || '')), src:it.path.split('/').map(encodeURIComponent).join('/'), sha:it.sha, size:it.size, dur:0, ext:(/\.([a-z0-9]+)$/i.exec(it.name) || [,''])[1].toLowerCase() };
+  if(!t.title || !/[^\s_.\-–—]/.test(t.title)) t.title = 'بدون عنوان';
   var m = META[it.sha]; if(m){ if(m.t) t.title = m.t; if(m.a) t.artist = m.a; t.dur = m.d || 0; t.id3 = !!m.i; }
   return t;
 }
@@ -2779,6 +2780,10 @@ function applyList(arr){
     if(!t.cat && g.some(function(o){ return o !== t && o.cat; })) return false;
     var k = (t.cat || '') + '/' + (t.sub || ''); return g.find(function(o){ return (o.cat || '') + '/' + (o.sub || '') === k; }) === t;
   });
+  /* نسخه‌ی قدیمی بیرون از پوشه‌ها با همان نام فایلِ نسخه‌ی داخل پوشه (مثلاً فشرده‌شده) حذف می‌شود */
+  var bn = function(t){ try{ return decodeURIComponent(t.src.split('/').pop()).toLowerCase(); }catch(e){ return t.src.split('/').pop().toLowerCase(); } }, named = {};
+  all.forEach(function(t){ if(t.cat){ named[bn(t)] = 1; } });
+  all = all.filter(function(t){ return t.cat || !named[bn(t)]; });
   MAIN.length = 0; all.forEach(function(t){ MAIN.push(t); });
   MAIN.forEach(function(t){ if(!t.cat) t.cat = 'دعاها'; });
   MAIN.sort(natCmp);
