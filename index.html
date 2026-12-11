@@ -3372,13 +3372,14 @@ function eqBuild(){
     for(var q = 0; q < 2049; q++){ var xx = q / 1024 - 1, ax = Math.abs(xx); cv[q] = ax < .8 ? xx : (xx < 0 ? -1 : 1) * (.8 + .2 * Math.tanh((ax - .8) / .2)); }
     lim.curve = cv;
     an.fftSize = 128; an.smoothingTimeConstant = .72;
-    src.connect(fl[0]); for(var i = 0; i < 4; i++) fl[i].connect(fl[i + 1]);
+    src.connect(c.destination); for(var i = 0; i < 4; i++) fl[i].connect(fl[i + 1]);   /* پیش‌فرض: مسیر مستقیم و بدون تغییر */
     fl[4].connect(pre); pre.connect(lim); lim.connect(an); lim.connect(c.destination);
-    eqG = { c:c, src:src, fl:fl, pre:pre, an:an, dead:false };
+    eqG = { c:c, src:src, fl:fl, pre:pre, an:an, dead:false, active:false };
     eqBins = new Uint8Array(an.frequencyBinCount);
   }catch(e){ eqG = null; return null; }
   return eqG;
 }
+function eqRoute(on){ if(!eqG || eqG.dead || eqG.active === on) return; try{ eqG.src.disconnect(); eqG.src.connect(on ? eqG.fl[0] : eqG.c.destination); eqG.active = on; }catch(e){} }
 function eqBypass(){
   if(!eqG || eqG.dead) return; eqG.dead = true;
   try{ eqG.src.disconnect(); eqG.src.connect(eqG.c.destination); }catch(e){}
@@ -3401,7 +3402,8 @@ function eqApply(){
   var g = eqGains(), t = eqG.c.currentTime, mx = Math.max(0, g[0], g[1], g[2], g[3], g[4]);
   if(eqG.c.state === 'suspended') eqG.c.resume().catch(function(){});
   eqG.fl.forEach(function(x, i){ x.gain.setTargetAtTime(g[i], t, .08); });
-  eqG.pre.gain.setTargetAtTime(Math.pow(10, -mx * .75 / 20), t, .08);
+  eqG.pre.gain.setTargetAtTime(Math.pow(10, -mx * .45 / 20), t, .08);
+  eqRoute(g.some(function(v){ return v; }));   /* همه‌ی باندها صفر = بدون پردازش */
   eqWatch();
 }
 /* پاسخ فرکانسی (RBJ) برای رسم منحنی */
@@ -3448,7 +3450,7 @@ function eqBars(bins){
   }
 }
 function openEqPop(a){
-  if(!eqBuild() && eqSafe() === false) toast('اکولایزر برای این فایل در دسترس نیست', { v:'warn' });
+  if(eqSafe() === false) toast('اکولایزر برای این فایل در دسترس نیست', { v:'warn' });   /* فقط با انتخاب حالت، مسیر صدا ساخته می‌شود */
   var box = h('div', 'eqp'), cur = eqGains().slice();
   box.innerHTML = '<div class="eqp-h">اکولایزر صدا</div><div class="eqp-pre">' + EQK.map(function(k){ return '<button type="button" data-k="' + k + '">' + EQP[k].n + '</button>'; }).join('') +
     '</div><div class="eqp-vis"><canvas width="300" height="100"></canvas><svg viewBox="0 0 300 100" preserveAspectRatio="none" aria-hidden="true"><path class="z" d="M0 50H300"/><path class="c" d=""/></svg></div>' +
