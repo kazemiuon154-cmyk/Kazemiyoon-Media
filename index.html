@@ -3044,7 +3044,7 @@ function ghDir(info, path){
   var u = 'https://api.github.com/repos/' + info.owner + '/' + info.name + '/contents/' + path.split('/').map(encodeURIComponent).join('/') + (info.branch ? '?ref=' + encodeURIComponent(info.branch) : '');
   return fetch(u, { headers:{ Accept:'application/vnd.github+json' } }).then(function(r){ if(!r.ok) throw new Error('gh' + r.status); return r.json(); });
 }
-var SUBORD = ['روضه', 'شور', 'تک', 'مدح', 'ذکر', 'Ai', 'هیئت کاظمیون'];
+var SUBORD = ['روضه', 'شور', 'تک', 'مدح', 'ذکر', 'Ai', 'هیئت کاظمیون', 'شب اول محرم', 'شب دوم محرم', 'شب سوم محرم', 'شب چهارم محرم', 'شب پنجم محرم', 'شب ششم محرم', 'شب هفتم محرم', 'شب هشتم محرم', 'شب تاسوعا', 'شب عاشورا', 'شام غریبان'];
 var MISC = 'مداحی متفرقه', AICAT = 'Ai';
 /* یکسان‌سازی نام پوشه‌ها: ی/ک عربی، نیم‌فاصله، «مداحی‌های متفرقه» و … */
 function nrm(x){ return String(x || '').replace(/ي/g, 'ی').replace(/ك/g, 'ک').replace(/[\u200c\u200f_]+/g, ' ').replace(/\s+/g, ' ').trim(); }
