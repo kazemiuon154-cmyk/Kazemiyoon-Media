@@ -1665,7 +1665,7 @@ window.KZM_MEDIA = {
       <img class="hero-bg" id="heroBg" alt="" aria-hidden="true">
       <div class="hero-in">
         <img class="hero-cv" id="heroCv" alt="">
-        <div class="hero-tx"><small>کتابخانه‌ی کاظمیون</small><b id="heroT">—</b><span id="heroS"></span></div>
+        <div class="hero-tx"><small>آخرین پخش‌شده</small><b id="heroT">—</b><span id="heroS"></span></div>
         <button type="button" class="uvr01-ply kc" id="heroGo" aria-pressed="false" aria-label="پخش"><span class="k" aria-hidden="true"><svg viewBox="0 0 44 44"><circle class="pr" cx="22" cy="22" r="20.5" pathLength="1"/></svg><span class="ic"><i></i><i></i></span></span><span class="w"><span class="t">پخش</span><span class="on">مکث</span></span></button>
       </div>
     </div>
@@ -2075,15 +2075,23 @@ function paintColor(t){
 }
 /* بنر */
 var heroT = null;
-function heroTrack(){ return MAIN.length ? MAIN[MAIN.length - 1] : null; }
+function heroTrack(){ var k = lsGet('kzm-media-recent'), t = k ? byKey(k) : null; return (t && t.kind === 'main') ? t : null; }
+function resumeAt(t){
+  var L = null; try{ L = JSON.parse(lsGet('kzm-media-last') || 'null'); }catch(e){}
+  if(!L || !t || L.k !== keyOf(t) || !(L.t >= 5)) return 0;
+  if(L.d && L.t > L.d - 8) return 0;
+  return L.t;
+}
 function updateHero(){
   var hr = $('#hero'), t = heroTrack();
-  if(!t){ hr.hidden = true; return; }
+  if(!t || (typeof rsEl !== 'undefined' && rsEl && !rsEl.hidden && rsT && keyOf(rsT) === keyOf(t))){ hr.hidden = true; return; }
   hr.hidden = false;
-  heroT = keyOf(t); $('#heroT').textContent = t.title; $('#heroS').textContent = (subT(t)) + (MAIN.length > 1 ? ' · ' + fa(MAIN.length) + ' اثر در کتابخانه' : '');
+  heroT = keyOf(t); $('#heroT').textContent = t.title; var c0 = cur(), at0 = (c0 && keyOf(c0) === keyOf(t)) ? 0 : resumeAt(t);
+  $('#heroS').textContent = subT(t) + (at0 > 1 ? ' · از ' + fmt(at0) : '');
+  var lb = hr.querySelector('.hero-tx small'); if(lb) lb.textContent = at0 > 1 ? 'ادامه‌ی پخش' : 'آخرین پخش‌شده';
   var u = COV[keyOf(t)];
   if(u){ $('#heroCv').src = u; $('#heroBg').src = u; hr.classList.add('has-img'); }
-  else { $('#heroCv').src = DEF_COVER; if(heroT && COV[keyOf(t)] === undefined){ coverUrl(t).then(function(u2){ if(u2) updateHero(); }); } }
+  else { $('#heroCv').src = DEF_COVER; hr.classList.remove('has-img'); $('#heroBg').removeAttribute('src'); if(heroT && COV[keyOf(t)] === undefined){ coverUrl(t).then(function(u2){ if(u2) updateHero(); }); } }
 }
 
 
@@ -2098,7 +2106,7 @@ function releaseUrl(){ var pt = S.curT; if(pt && pt._bu){ try{ URL.revokeObjectU
   if(S.url){ try{ URL.revokeObjectURL(S.url); }catch(e){} S.url = null; } }
 function load(i, auto){
   var t = S.queue[i]; if(!t) return;
-  releaseUrl(); S.idx = i; S.curT = t; S.fetching = false; S.seeking = false; S.dragging = false; S.pend = null;
+  releaseUrl(); S.idx = i; S.curT = t; if(t.kind === 'main'){ lsSet('kzm-media-recent', keyOf(t)); setTimeout(updateHero, 0); } S.fetching = false; S.seeking = false; S.dragging = false; S.pend = null;
   audio.src = t.blob ? (S.url = URL.createObjectURL(t.blob)) : t.src;
   audio.defaultPlaybackRate = S.rate; audio.playbackRate = S.rate;
   document.body.classList.remove('no-mini'); $('#mini').hidden = false;
@@ -2747,10 +2755,10 @@ $('#rsGo').innerHTML = icon('play'); $('#rsX').innerHTML = '<svg viewBox="0 0 24
 function showCard(t, label, at){
   rsT = t; rsAt = at || 0; $('#rsL').textContent = label; $('#rsT').textContent = t.title;
   $('#rsS').textContent = (subT(t)) + (at > 1 ? ' · از ' + fmt(at) : '');
-  var u = COV[keyOf(t)]; $('#rsC').src = u || DEF_COVER; rsEl.hidden = false;
+  var u = COV[keyOf(t)]; $('#rsC').src = u || DEF_COVER; rsEl.hidden = false; updateHero();
   if(!u) coverUrl(t).then(function(u2){ if(u2 && rsT === t) $('#rsC').src = u2; });
 }
-function hideCard(){ rsEl.hidden = true; rsT = null; }
+function hideCard(){ rsEl.hidden = true; rsT = null; updateHero(); }
 $('#rsX').onclick = function(){ hideCard(); };
 $('#rsGo').onclick = function(){
   var t0 = rsT; if(!t0) return; var at = rsAt; hideCard();
@@ -2764,9 +2772,10 @@ function saveLast(){
   lastSave = Date.now(); var c = cur(); if(!c) return;
   var d = audio.duration; lsSet('kzm-media-last', JSON.stringify({ k:keyOf(c), t:Math.floor(audio.currentTime), d:isFinite(d) ? Math.floor(d) : 0 }));
 }
-audio.addEventListener('pause', function(){ if(cur() && audio.currentTime > 5 && !audio.ended) saveLast(); });
+audio.addEventListener('pause', function(){ if(cur() && audio.currentTime > 5 && !audio.ended){ saveLast(); updateHero(); } });
 window.addEventListener('pagehide', function(){ if(cur() && !audio.paused) saveLast(); });
 function tryResume(){
+  updateHero(); return;   /* کارت «ادامه‌ی پخش» حذف شد؛ این قابلیت در بنر پایین است */
   if(rsDone || cur() || !rsEl.hidden || (INC && !incDone)) return;
   var L = null; try{ L = JSON.parse(lsGet('kzm-media-last') || 'null'); }catch(e){}
   if(!L || !L.k || L.t < 5) return; var t = byKey(L.k); if(!t) return;
@@ -3044,7 +3053,9 @@ function ghDir(info, path){
   var u = 'https://api.github.com/repos/' + info.owner + '/' + info.name + '/contents/' + path.split('/').map(encodeURIComponent).join('/') + (info.branch ? '?ref=' + encodeURIComponent(info.branch) : '');
   return fetch(u, { headers:{ Accept:'application/vnd.github+json' } }).then(function(r){ if(!r.ok) throw new Error('gh' + r.status); return r.json(); });
 }
-var SUBORD = ['روضه', 'شور', 'تک', 'مدح', 'ذکر', 'Ai', 'هیئت کاظمیون', 'شب اول محرم', 'شب دوم محرم', 'شب سوم محرم', 'شب چهارم محرم', 'شب پنجم محرم', 'شب ششم محرم', 'شب هفتم محرم', 'شب هشتم محرم', 'شب تاسوعا', 'شب عاشورا', 'شام غریبان'];
+var YR_NIGHT = '۱۴۰۵', NIGHT_NAMES = ['شب اول محرم', 'شب دوم محرم', 'شب سوم محرم', 'شب چهارم محرم', 'شب پنجم محرم', 'شب ششم محرم', 'شب هفتم محرم', 'شب هشتم محرم', 'شب تاسوعا', 'شب عاشورا', 'شام غریبان'];
+function yrSub(x){ return NIGHT_NAMES.indexOf(x) > -1 ? x + ' ' + YR_NIGHT : x; }
+var SUBORD = ['روضه', 'شور', 'تک', 'مدح', 'ذکر', 'Ai', 'هیئت کاظمیون'].concat(NIGHT_NAMES.map(yrSub));
 var MISC = 'مداحی متفرقه', AICAT = 'Ai';
 /* یکسان‌سازی نام پوشه‌ها: ی/ک عربی، نیم‌فاصله، «مداحی‌های متفرقه» و … */
 function nrm(x){ return String(x || '').replace(/ي/g, 'ی').replace(/ك/g, 'ک').replace(/[\u200c\u200f_]+/g, ' ').replace(/\s+/g, ' ').trim(); }
@@ -3079,6 +3090,7 @@ function fromEntry(e){
   var parts = base.split(/\s+[-–—]\s+/), artist = '', title = base;
   if(parts.length > 1){ artist = parts[0]; title = parts.slice(1).join(' - '); }
   var t = { id:'gh:' + it.path, kind:'main', title:title, artist:artist, cat:(canonCat(e.cat) === MISC && isAi(e.sub || '')) ? AICAT : canonCat(e.cat), sub:((canonCat(e.cat) === MISC || canonCat(e.cat) === AICAT) ? ((canonCat(e.cat) === MISC && isAi(e.sub || '')) || canonCat(e.cat) === AICAT && isAi(e.sub || '') ? '' : (e.sub || '')) : (e.sub || '')), src:it.path.split('/').map(encodeURIComponent).join('/'), sha:it.sha, size:it.size, dur:0, ext:(/\.([a-z0-9]+)$/i.exec(it.name) || [,''])[1].toLowerCase() };
+  t.sub = yrSub(t.sub);
   if(!t.title || !/[^\s_.\-–—]/.test(t.title)) t.title = 'بدون عنوان';
   var m = META[it.sha]; if(m){ if(m.t) t.title = m.t; if(m.a) t.artist = m.a; t.dur = m.d || 0; t.id3 = !!m.i; }
   return t;
@@ -3580,7 +3592,7 @@ function mkChipRow(wid, sid){
 var rowCat = mkChipRow('chipsW', 'chips'), rowSub = mkChipRow('subW', 'subChips');
 var LIB_FIXED = ['دعاها', 'کربلایی رضا دارایی', 'کربلایی عرفان سلیمی', MISC, AICAT];
 function subsOf(cat){
-  var l = (cat !== 'دعاها' && cat !== MISC && cat !== AICAT && LIB_FIXED.indexOf(cat) > -1) ? SUBORD.slice(0, 5) : [];
+  var l = [];
   MAIN.forEach(function(t){ if(t.cat === cat && t.sub && l.indexOf(t.sub) < 0) l.push(t.sub); });
   return l.sort(function(a, b){ return subIx(a) - subIx(b) || a.localeCompare(b, 'fa'); });
 }
@@ -3702,7 +3714,14 @@ function paintHeroGo(){
 }
 function hgQ(){ if(!hgRaf) hgRaf = requestAnimationFrame(paintHeroGo); }
 ['timeupdate', 'play', 'pause', 'ended', 'loadedmetadata', 'emptied'].forEach(function(n){ audio.addEventListener(n, hgQ); });
-heroGo.onclick = function(){ var t = heroTrack(); if(!t) return; var c = cur(); if(c && keyOf(c) === keyOf(t)) toggle(); else playFrom('main', t); };
+heroGo.onclick = function(){
+  var t = heroTrack(); if(!t) return; var c = cur();
+  if(c && keyOf(c) === keyOf(t)){ toggle(); return; }
+  var at = resumeAt(t); S.queue = MAIN.slice(); S.ctx = 'main'; S.hist = []; S.seekOnce = at > 1 ? at : 0;
+  var ix = S.queue.indexOf(t); if(ix < 0) ix = S.queue.findIndex(function(x){ return keyOf(x) === keyOf(t); });
+  if(ix < 0){ S.seekOnce = 0; toast('این آهنگ دیگر در کتابخانه نیست', { v:'warn' }); return; }
+  load(ix, true);
+};
 
 /* ---- هشدار پایان زمان‌سنج (uv-qbt) و موسیقی تازه (uv-qup) ---- */
 var kcd = $('#kcd'), kcdT = 0;
