@@ -2106,13 +2106,22 @@ function releaseUrl(){ var pt = S.curT; if(pt && pt._bu){ try{ URL.revokeObjectU
   if(S.url){ try{ URL.revokeObjectURL(S.url); }catch(e){} S.url = null; } }
 function load(i, auto){
   var t = S.queue[i]; if(!t) return;
+  if(S._sf){ audio.removeEventListener('loadedmetadata', S._sf); S._sf = null; }
   releaseUrl(); S.idx = i; S.curT = t; if(t.kind === 'main'){ lsSet('kzm-media-recent', keyOf(t)); setTimeout(updateHero, 0); } S.fetching = false; S.seeking = false; S.dragging = false; S.pend = null;
   audio.src = t.blob ? (S.url = URL.createObjectURL(t.blob)) : t.src;
   audio.defaultPlaybackRate = S.rate; audio.playbackRate = S.rate;
   document.body.classList.remove('no-mini'); $('#mini').hidden = false;
   updateNow(); setSession(t); markPlaying(); paintQN();
-  if(S.seekOnce){ var at = S.seekOnce; S.seekOnce = 0; var f = function(){ audio.removeEventListener('loadedmetadata', f); try{ seekTo(at); }catch(e){} }; audio.addEventListener('loadedmetadata', f); }
-  if(auto){ var p = audio.play(); if(p && p.catch) p.catch(function(e){ if(!e || e.name !== 'AbortError') toast('این فایل پخش نشد'); }); }
+  var seekAt = S.seekOnce || 0; S.seekOnce = 0;
+  if(seekAt > 1){
+    var f = function(){
+      audio.removeEventListener('loadedmetadata', f); S._sf = null;
+      if(cur() !== t) return;               /* آهنگ عوض شده؛ جست‌وجو برای آهنگ دیگر اعمال نشود */
+      if(auto){ var p0 = audio.play(); if(p0 && p0.catch) p0.catch(function(e){ if(!e || e.name !== 'AbortError') toast('این فایل پخش نشد'); }); }
+      try{ seekTo(seekAt); }catch(e){}
+    };
+    S._sf = f; audio.addEventListener('loadedmetadata', f);
+  } else if(auto){ var p = audio.play(); if(p && p.catch) p.catch(function(e){ if(!e || e.name !== 'AbortError') toast('این فایل پخش نشد'); }); }
 }
 function toggle(){
   if(!cur()){ var l = visible(S.tab); if(l.length) playFrom(S.tab, l[0]); else toast('آهنگی برای پخش وجود ندارد'); return; }
@@ -2774,6 +2783,7 @@ function saveLast(){
 }
 audio.addEventListener('pause', function(){ if(cur() && audio.currentTime > 5 && !audio.ended){ saveLast(); updateHero(); } });
 window.addEventListener('pagehide', function(){ if(cur() && !audio.paused) saveLast(); });
+document.addEventListener('visibilitychange', function(){ if(document.hidden && cur() && !audio.paused && audio.currentTime > 5) saveLast(); });
 function tryResume(){
   updateHero(); return;   /* کارت «ادامه‌ی پخش» حذف شد؛ این قابلیت در بنر پایین است */
   if(rsDone || cur() || !rsEl.hidden || (INC && !incDone)) return;
